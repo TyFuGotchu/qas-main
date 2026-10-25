@@ -324,18 +324,10 @@ export function websiteJsonLd(params?: {
     name: params?.name ?? "Quicksilver Algo Systems",
     description:
       params?.description ??
-      "Prop firm challenge tools, 7-day playbook, Chart Academy, and TradeLocker Quant Protocol.",
+      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month.",
     url: SITE_URL,
     inLanguage: "en-US",
     publisher: PUBLISHER,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/solutions?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -353,17 +345,16 @@ export function organizationJsonLd() {
       height: 512,
     },
     description:
-      "TradeLocker risk desk for traders and white-label Arsenals for prop firms. Educational software. High risk. No guaranteed pass or payout.",
+      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Educational software. High risk. No guarantees of profit. Quicksilver is not a broker or prop firm.",
     email: "supportteam@quicksilveralgo.com",
     foundingDate: "2024",
     areaServed: "Worldwide",
     knowsAbout: [
-      "TradeLocker risk desk",
-      "hard flatten",
-      "prop firm rule packs",
-      "TradingView webhook TradeLocker",
-      "risk management",
-      "funded trader tools",
+      "TradeLocker bot",
+      "TradeLocker automated trading",
+      "TradeLocker algo",
+      "Quicksilver Quant Protocol",
+      "automated bot TradeLocker",
     ],
     sameAs: FOUNDER_SAME_AS,
     founder: {

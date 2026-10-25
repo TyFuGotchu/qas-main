@@ -12,7 +12,6 @@ import {
   DISCOUNT_FIRST_MONTH_PRICE_NUMBER,
   getCheckoutUrl,
 } from "@/lib/pricing-constants";
-import { HOME_PRICING } from "@/lib/homepage-copy";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -143,7 +142,7 @@ export function ChooseTierForm() {
           Select Your <span className="text-cyan-terminal">Access Tier</span>
         </h1>
         <p className="mx-auto mt-3 max-w-xl font-mono text-sm text-slate-500">
-          Tools $39.99, Copy $99, Full $119.99. Bot is a separate Desk flag. See /pricing.
+          One price. Quicksilver Quant Protocol on TradeLocker is {PREMIUM_PRICE} per month.
         </p>
       </div>
 
@@ -206,15 +205,12 @@ export function ChooseTierForm() {
                       className="w-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        handlePremiumCheckout("discount");
+                        handlePremiumCheckout("premium");
                       }}
                     >
-                      {HOME_PRICING.discount.cta}
+                      Start for {PREMIUM_PRICE}
                       <ExternalLink className="h-3.5 w-3.5" />
                     </Button>
-                    <p className="text-center font-mono text-[10px] text-slate-500">
-                      {HOME_PRICING.trial.body}
-                    </p>
                   </div>
                 ) : (
                   <p className="text-center font-mono text-[10px] uppercase tracking-widest text-slate-600">
@@ -250,24 +246,9 @@ export function ChooseTierForm() {
           {loading
             ? "Activating..."
             : selectedTier === "Premium Quant"
-              ? HOME_PRICING.discount.cta
-              : selectedTier === "Free"
-                ? "Continue with Free Access"
-                : "Select a Plan"}
+              ? `Start for ${PREMIUM_PRICE}`
+              : "Select a Plan"}
         </Button>
-        {selectedTier !== "Free" && (
-          <Button
-            variant="ghost"
-            size="lg"
-            disabled={loading}
-            onClick={() => {
-              setSelectedTier("Free");
-              void handleFreeContinue();
-            }}
-          >
-            Start Free Preview Instead
-          </Button>
-        )}
       </div>
     </div>
   );

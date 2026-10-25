@@ -1,65 +1,58 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SupportContactPanel } from "@/components/support/SupportContactPanel";
-import { FaqSection } from "@/components/support/FaqSection";
-import { Badge } from "@/components/ui/Badge";
-import { SUPPORT_EMAIL, SUPPORT_HOURS } from "@/lib/support";
-import { faqJsonLd } from "@/lib/seo/json-ld";
-import { JsonLdScript } from "@/components/seo/JsonLdScript";
-import { SITE_FAQS } from "@/lib/support";
+import { SUPPORT_EMAIL, SUPPORT_HOURS, SUPPORT_MAILTO, SUPPORT_TOPICS } from "@/lib/support";
+import { LEGAL_FOOTER } from "@/lib/site-ia";
 
 export const metadata: Metadata = {
-  title: "Support — Quicksilver Algo",
-  description: `Contact Quicksilver support at ${SUPPORT_EMAIL}. Billing, TradeLocker, Chart Academy, and technical help. ${SUPPORT_HOURS}.`,
+  title: "Support",
+  description: `Contact Quicksilver about the TradeLocker bot, billing, or login. Email ${SUPPORT_EMAIL}. ${SUPPORT_HOURS}.`,
+  alternates: { canonical: "/support" },
 };
 
 export default function SupportPage() {
-  const jsonLd = faqJsonLd(
-    SITE_FAQS.slice(0, 8).map((f) => ({
-      question: f.question,
-      answer: f.answer,
-    }))
-  );
-
   return (
-    <div className="space-y-12">
-      <JsonLdScript data={jsonLd} />
+    <article>
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
+        Support
+      </p>
+      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#F3F5F7]">
+        Help with the TradeLocker bot
+      </h1>
+      <p className="mt-4 text-base leading-relaxed text-[#C9C2D6]">
+        Email{" "}
+        <a href={SUPPORT_MAILTO} className="text-[#7FE7DC] hover:underline">
+          {SUPPORT_EMAIL}
+        </a>
+        . {SUPPORT_HOURS}. Official support is email only.
+      </p>
 
-      <header>
-        <Badge variant="success" className="mb-3">
-          Email support only
-        </Badge>
-        <h1 className="font-mono text-3xl font-bold text-slate-100 sm:text-4xl">
-          Quicksilver <span className="text-cyan-terminal">Support</span>
-        </h1>
-        <p className="mt-3 max-w-2xl text-slate-400">
-          Official contact is email only — not Discord, Telegram, or DMs. Write{" "}
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="text-cyan-accent hover:underline"
-          >
-            {SUPPORT_EMAIL}
-          </a>
-          . Choose a topic below or browse the FAQ for instant answers.
-        </p>
-      </header>
+      <ul className="mt-10 space-y-4">
+        {SUPPORT_TOPICS.map((topic) => (
+          <li key={topic.subject} className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-5">
+            <h2 className="text-lg font-semibold text-[#F3F5F7]">{topic.title}</h2>
+            <p className="mt-2 text-sm text-[#C9C2D6]">{topic.description}</p>
+          </li>
+        ))}
+      </ul>
 
-      <SupportContactPanel />
-
-      <section>
-        <div className="mb-6 flex items-center justify-between gap-4">
-          <h2 className="font-mono text-lg font-bold text-slate-200">
-            Common questions
-          </h2>
-          <Link
-            href="/faq"
-            className="font-mono text-xs text-cyan-accent hover:underline"
-          >
-            Full FAQ →
-          </Link>
-        </div>
-        <FaqSection showCategories={false} limitPerCategory={2} />
-      </section>
-    </div>
+      <p className="mt-8 text-sm text-[#9AA3B2]">
+        <Link href="/bot" className="text-[#7FE7DC] hover:underline">
+          Bot
+        </Link>
+        {" · "}
+        <Link href="/pricing" className="text-[#7FE7DC] hover:underline">
+          Pricing
+        </Link>
+        {" · "}
+        <Link href="/login" className="text-[#7FE7DC] hover:underline">
+          Login
+        </Link>
+        {" · "}
+        <Link href="/legal" className="text-[#7FE7DC] hover:underline">
+          Legal
+        </Link>
+      </p>
+      <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">{LEGAL_FOOTER}</p>
+    </article>
   );
 }

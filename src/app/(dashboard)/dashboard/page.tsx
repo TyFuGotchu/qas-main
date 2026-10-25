@@ -1,176 +1,50 @@
 import { getFreshSession } from "@/lib/access-control";
-import { canAccessToolsBySubscription } from "@/lib/tiers";
-import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
-import { AnnouncementBanner } from "@/components/announcements/AnnouncementBanner";
-import { PlaybookChallengeWidget } from "@/components/playbook/PlaybookChallengeWidget";
-import { TOOL_COUNT } from "@/lib/tools-registry";
+import { QUANT_PROTOCOL } from "@/lib/trading-bots";
+import { ACCESS_PRICE } from "@/lib/site-ia";
 import { SUPPORT_EMAIL } from "@/lib/support";
-import {
-  LineChart,
-  Wrench,
-  TrendingUp,
-  AlertTriangle,
-  BookOpen,
-  Users,
-  HelpCircle,
-  Shield,
-  BookMarked,
-  Target,
-} from "lucide-react";
 
 export default async function DashboardPage() {
   const user = await getFreshSession();
-  const hasPremium = user ? canAccessToolsBySubscription(user.subscriptionTier) : false;
-
-  const quickLinks = [
-    {
-      href: "/dashboard/e8",
-      label: "E8 Execution Center",
-      icon: Shield,
-      desc: "Exclusive prop partner — rules, signup, E8 risk presets",
-    },
-    {
-      href: "/dashboard/playbook",
-      label: "7-Day Playbook",
-      icon: Target,
-      desc: "Track your E8 evaluation day-by-day",
-    },
-    {
-      href: "/dashboard/academy",
-      label: "Chart Academy",
-      icon: BookOpen,
-      desc: "89 lessons — freemium previews, full access by tier",
-    },
-    {
-      href: "/dashboard/trade-together",
-      label: "Trade Together",
-      icon: Users,
-      desc: "Community threads — discuss setups and markets with other traders",
-    },
-    {
-      href: "/dashboard/bot",
-      label: "Trading",
-      icon: LineChart,
-      desc: "Live terminal, signals & manual orders with pre-trade gate",
-    },
-    {
-      href: "/dashboard/live-growth",
-      label: "Live Growth",
-      icon: TrendingUp,
-      desc: "Scale your own live account — milestones, compounding & edge",
-    },
-    {
-      href: "/dashboard/prop-command",
-      label: "Prop OS",
-      icon: Shield,
-      desc: "Risk guard, firm presets & challenge survival outlook",
-    },
-    {
-      href: "/dashboard/journal",
-      label: "Trade Journal",
-      icon: BookMarked,
-      desc: "Log trades, import CSV & Alpha Durability from history",
-    },
-    {
-      href: "/dashboard/tools",
-      label: "Trading Tools",
-      icon: Wrench,
-      desc: `${TOOL_COUNT} engines for E8 evaluation planning and live growth`,
-    },
-    {
-      href: "/dashboard/support",
-      label: "Support",
-      icon: HelpCircle,
-      desc: `Email ${SUPPORT_EMAIL} — billing, tools, and technical help`,
-    },
-  ];
 
   return (
-    <div className="space-y-8">
-      <div className="qs-glass-panel qs-panel-shine relative overflow-hidden rounded-xl border-cyan-500/10 px-6 py-5">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-qs-header-line opacity-70" />
+    <div className="mx-auto max-w-3xl space-y-8">
+      <div>
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-400/80">
-          Institutional Terminal
+          Quicksilver Quant Protocol
         </p>
-        <h2 className="mt-1 font-mono text-2xl font-bold text-slate-100">
-          Command Center
-        </h2>
-        <p className="mt-1 font-mono text-sm text-slate-500">
-          Welcome back, {user?.name ?? user?.email}
+        <h1 className="mt-2 text-3xl font-semibold text-slate-100">
+          Your TradeLocker bot
+        </h1>
+        <p className="mt-2 text-sm text-slate-400">
+          Welcome back, {user?.name ?? user?.email}. Full access is {ACCESS_PRICE} per month.
         </p>
       </div>
 
-      <AnnouncementBanner />
+      <section className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-6">
+        <h2 className="text-xl font-semibold text-slate-100">{QUANT_PROTOCOL.name}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-slate-400">
+          {QUANT_PROTOCOL.description} More bots are being built and will be included for
+          the same subscribers.
+        </p>
+        <Link
+          href={QUANT_PROTOCOL.dashboardPath}
+          className="mt-5 inline-flex h-11 items-center rounded-[6px] border border-white/[0.12] px-5 text-sm text-[#7FE7DC] hover:border-[#7FE7DC]/40"
+        >
+          Open the bot
+        </Link>
+      </section>
 
-      <PlaybookChallengeWidget variant="compact" />
-
-      {user && !hasPremium && (
-        <Card className="border-amber-500/30 bg-amber-500/5">
-          <CardContent className="flex items-center gap-4 py-4">
-            <AlertTriangle className="h-6 w-6 shrink-0 text-amber-400" />
-            <div className="flex-1">
-              <p className="font-mono text-sm text-amber-300">
-                Free tier — preview 1 lesson, 1 guide & Setup Scorer
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Tools $39.99, Copy $99, Full $119.99. Quant Protocol is a separate
-                Desk flag. E8 is optional.
-              </p>
-            </div>
-            <Link href="/pricing">
-              <Button variant="primary" size="sm">
-                See pricing
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
-      )}
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { label: "Active Sessions", value: "1", status: "online" },
-          { label: "Bot Status", value: "Ready", status: "online" },
-          { label: "Tools Available", value: hasPremium ? String(TOOL_COUNT) : "0", status: hasPremium ? "online" : "warning" },
-          { label: "Account Tier", value: user?.accountTier ?? "—", status: "online" },
-        ].map((stat) => (
-          <Card key={stat.label}>
-            <CardContent className="py-4">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-slate-600">
-                {stat.label}
-              </p>
-              <p className="mt-2 font-mono text-xl font-bold text-cyan-terminal">
-                {stat.value}
-              </p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {quickLinks.map((link) => {
-          const Icon = link.icon;
-          return (
-            <Link key={link.href} href={link.href}>
-              <Card className="h-full transition-all hover:border-cyan-500/30 hover:bg-obsidian-900">
-                <CardHeader className="flex flex-row items-center gap-3">
-                  <Icon className="h-5 w-5 text-cyan-400" />
-                  <div className="flex-1">
-                    <h3 className="font-mono text-sm font-semibold text-slate-200">
-                      {link.label}
-                    </h3>
-                  </div>
-                  <TrendingUp className="h-4 w-4 text-slate-600" />
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-slate-500">{link.desc}</p>
-                </CardContent>
-              </Card>
-            </Link>
-          );
-        })}
-      </div>
+      <p className="text-sm text-slate-500">
+        Billing questions: {SUPPORT_EMAIL}.{" "}
+        <Link href="/pricing" className="text-[#7FE7DC] hover:underline">
+          Pricing
+        </Link>
+        {" · "}
+        <Link href="/support" className="text-[#7FE7DC] hover:underline">
+          Support
+        </Link>
+      </p>
     </div>
   );
 }

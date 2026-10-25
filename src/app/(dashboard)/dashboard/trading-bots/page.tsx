@@ -23,9 +23,8 @@ export default function TradingBotsHubPage() {
           Trading Bots
         </h2>
         <p className="mt-2 max-w-2xl font-mono text-sm text-slate-500">
-          Marketplace bots, direct TradeLocker links, and recommended settings — all in one
-          place. Start with Quicksilver Quant Protocol, then use the live terminal to monitor
-          execution.
+          Quicksilver Quant Protocol runs on TradeLocker. More bots will be added here for
+          the same subscribers.
         </p>
       </div>
 

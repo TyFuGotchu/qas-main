@@ -14,12 +14,11 @@ function isNavLinkActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const navLinks = [...PUBLIC_NAV];
-
 export function PublicNav() {
   const pathname = usePathname();
   const { user } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navLinks = PUBLIC_NAV.filter((link) => !(user && link.href === "/login"));
 
   useEffect(() => {
     setMobileOpen(false);
@@ -64,38 +63,12 @@ export function PublicNav() {
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {user ? (
-              <>
-                <Link href="/dashboard/academy" className="hidden sm:block">
-                  <Button variant="ghost" size="sm">
-                    Chart Academy
-                  </Button>
-                </Link>
-                <Link href="/dashboard">
-                  <Button variant="primary" size="sm">
-                    <span className="sm:hidden">Dashboard</span>
-                    <span className="hidden sm:inline">My Dashboard</span>
-                  </Button>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link href="/login" className="hidden sm:block">
-                  <Button variant="ghost" size="sm">
-                    Login
-                  </Button>
-                </Link>
-                <Link href="/register" className="hidden sm:block">
-                  <Button variant="ghost" size="sm">
-                    Create Profile
-                  </Button>
-                </Link>
-                <Link href="/pricing">
-                  <Button variant="gold" size="sm">
-                    Pricing
-                  </Button>
-                </Link>
-              </>
-            )}
+              <Link href="/dashboard">
+                <Button variant="primary" size="sm">
+                  Dashboard
+                </Button>
+              </Link>
+            ) : null}
             <button
               type="button"
               className="rounded-lg border border-slate-700/50 p-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 md:hidden"
@@ -135,47 +108,14 @@ export function PublicNav() {
               </Link>
             ))}
             {user ? (
-              <>
-                <Link
-                  href="/dashboard/academy"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-widest text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
-                >
-                  Chart Academy
-                </Link>
-                <Link
-                  href="/dashboard"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-widest text-cyan-400 hover:bg-slate-800/50"
-                >
-                  My Dashboard
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-widest text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
-                >
-                  Login
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-widest text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
-                >
-                  Create Profile
-                </Link>
-                <Link
-                  href="/pricing"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-widest text-gold-soft hover:bg-slate-800/50"
-                >
-                  Pricing
-                </Link>
-              </>
-            )}
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-4 py-3 font-mono text-sm uppercase tracking-widest text-cyan-400 hover:bg-slate-800/50"
+              >
+                Dashboard
+              </Link>
+            ) : null}
           </nav>
         </div>
       )}

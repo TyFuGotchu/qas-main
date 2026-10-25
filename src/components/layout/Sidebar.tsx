@@ -4,19 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-import {
-  LayoutDashboard,
-  LineChart,
-  Wrench,
-  Zap,
-  BookOpen,
-  Users,
-  Target,
-  Trophy,
-  Building2,
-  ChevronDown,
-  X,
-} from "lucide-react";
+import { LayoutDashboard, Zap, ChevronDown, X } from "lucide-react";
 import { TRADING_BOTS_NAV } from "@/lib/trading-bots";
 import { E8_DASHBOARD_PATH } from "@/lib/e8-partner";
 
@@ -37,58 +25,15 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { id: "dashboard", href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "dashboard", href: "/dashboard", label: "Home", icon: LayoutDashboard },
   {
-    id: "desk",
-    href: "/dashboard/desk",
-    label: "Desk",
-    icon: LineChart,
-    children: [
-      { href: "/dashboard/desk", label: "Hard flatten" },
-      { href: `${E8_DASHBOARD_PATH}?tab=rules`, label: "Rule Desk", tab: "rules" },
-      { href: `${E8_DASHBOARD_PATH}?tab=presets`, label: "Presets", tab: "presets" },
-      { href: "/dashboard/journal", label: "Journal" },
-      { href: "/dashboard/bot", label: "Live terminal" },
-      { href: "/dashboard/copy", label: "Master Suite / Copy" },
-      { href: TRADING_BOTS_NAV.quantProtocol, label: "Quant Protocol" },
-    ],
+    id: "bot",
+    href: TRADING_BOTS_NAV.quantProtocol,
+    label: "Bot",
+    icon: Zap,
   },
-  { id: "tournaments", href: "/dashboard/tournaments", label: "Tournaments", icon: Trophy },
-  {
-    id: "arsenal",
-    href: "/dashboard/arsenal",
-    label: "Arsenal",
-    icon: Target,
-    children: [
-      { href: "/arsenal", label: "What firms get" },
-      { href: "/arsenal/modules", label: "Modules" },
-      { href: "/dashboard/arsenal", label: "Request a pack" },
-    ],
-  },
-  {
-    id: "firms",
-    href: "/dashboard/firms",
-    label: "Firms",
-    icon: Building2,
-    children: [
-      { href: "/dashboard/firms", label: "Overview" },
-      { href: E8_DASHBOARD_PATH, label: "E8 Markets" },
-      { href: "/dashboard/arsenal", label: "Add firm" },
-    ],
-  },
-  { id: "academy", href: "/dashboard/academy", label: "Chart Academy", icon: BookOpen },
-  { id: "together", href: "/dashboard/trade-together", label: "Trade Together", icon: Users },
-  {
-    id: "account",
-    href: "/dashboard/upgrade",
-    label: "Account",
-    icon: Wrench,
-    children: [
-      { href: "/pricing", label: "Billing" },
-      { href: "/login", label: "Access" },
-      { href: "/dashboard/support", label: "Support" },
-    ],
-  },
+  { id: "pricing", href: "/pricing", label: "Pricing", icon: LayoutDashboard },
+  { id: "support", href: "/support", label: "Support", icon: LayoutDashboard },
 ];
 
 function pathActive(pathname: string, href: string): boolean {
@@ -257,7 +202,7 @@ export function Sidebar({ mobileOpen = false, onNavigate }: SidebarProps) {
               QS<span className="text-cyan-400">.ALGO</span>
             </span>
             <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">
-              Terminal OS
+              TradeLocker bot
             </span>
           </div>
         </div>

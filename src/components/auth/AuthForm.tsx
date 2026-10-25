@@ -165,8 +165,8 @@ export function AuthForm({ mode }: AuthFormProps) {
         </h1>
         <p className="mt-1 font-mono text-xs text-slate-500">
           {mode === "login"
-            ? "Quicksilver Algo Terminal Access"
-            : "Register your profile to begin onboarding"}
+            ? "Log in to your Quicksilver account"
+            : "Create your Quicksilver account"}
         </p>
       </CardHeader>
 

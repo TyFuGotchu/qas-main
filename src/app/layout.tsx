@@ -23,25 +23,22 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Quicksilver Algo Systems | TradeLocker Desk & Prop Firm Arsenals",
+    default: "TradeLocker Bot | Quicksilver Quant Protocol Automated Trading",
     template: "%s | Quicksilver Algo",
   },
   description:
-    "TradeLocker risk desk for traders. Arsenals for prop firms. Tools $39.99, Copy $99, Full $119.99. Educational software. High risk.",
+    "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month. More bots are included for subscribers as they are released.",
   applicationName: "Quicksilver Algo Systems",
   authors: [{ name: "Quicksilver Algo Systems", url: siteUrl }],
   creator: "Quicksilver Algo Systems",
   publisher: "Quicksilver Algo Systems",
   category: "Finance",
   keywords: [
-    "prop firm challenge",
-    "pass prop firm challenge",
     "TradeLocker bot",
+    "TradeLocker automated trading",
+    "TradeLocker algo",
     "Quicksilver Quant Protocol",
-    "7 day prop firm playbook",
-    "FTMO challenge plan",
-    "break of structure",
-    "prop firm consistency rule",
+    "automated bot TradeLocker",
   ],
   icons: {
     icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
@@ -53,24 +50,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Quicksilver Algo Systems",
-    title: "TradeLocker Prop-Challenge OS | Quicksilver Algo",
+    title: "TradeLocker Bot | Quicksilver Quant Protocol Automated Trading",
     description:
-      "Playbook, risk tools, Chart Academy, and optional Quant Protocol on TradeLocker Desktop. Educational tools — not a pass guarantee.",
+      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month.",
     images: [
       {
         url: "/og?v=default",
         width: 1200,
         height: 630,
-        alt: "Quicksilver Algo — full trader arsenal",
+        alt: "Quicksilver Quant Protocol automated trading bot for TradeLocker",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TradeLocker Prop-Challenge OS | Quicksilver Algo",
+    title: "TradeLocker Bot | Quicksilver Quant Protocol",
     description:
-      "Prop firm playbook, risk tools, academy, live terminal — Premium Quant stack.",
+      "Automated trading bot for TradeLocker. Quicksilver Quant Protocol is $199 per month.",
     images: ["/og?v=default"],
   },
   robots: {

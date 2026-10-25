@@ -3,14 +3,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FOUNDER } from "@/lib/founder-social";
-import { FounderSocialIcons } from "@/components/marketing/FounderSocialIcons";
-import { E8AffiliateLink } from "@/components/e8/E8AffiliateLink";
-import { E8_PUBLIC_PATH } from "@/lib/e8-partner";
 import { FOOTER_NAV, LEGAL_FOOTER } from "@/lib/site-ia";
 import { useSession } from "@/providers/SessionProvider";
-
-const PRODUCT_LINKS = FOOTER_NAV;
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -25,95 +19,51 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t border-white/[0.08] bg-[#07080C]">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-6 lg:gap-10 lg:px-10">
-        <FooterColumn title="Product">
-          {PRODUCT_LINKS.map((link) => (
-            <FooterLink key={link.href} href={link.href}>
-              {link.label}
-            </FooterLink>
-          ))}
-        </FooterColumn>
-
-        <FooterColumn title="Account">
-          <FooterLink href="/dashboard">Dashboard</FooterLink>
-          <FooterLink href="/dashboard/upgrade">Upgrade Tier</FooterLink>
-          <FooterLink href="/support">Support</FooterLink>
-          {user ? (
-            <button
-              type="button"
-              onClick={() => void handleLogout()}
-              className="flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]"
-            >
-              Logout
-            </button>
-          ) : (
-            <FooterLink href="/login">Login</FooterLink>
-          )}
-        </FooterColumn>
-
-        <FooterColumn title="Firms">
-          <FooterLink href={E8_PUBLIC_PATH}>E8 Markets pack</FooterLink>
-          <E8AffiliateLink className="flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#C8ACFF]">
-            Open E8 account
-          </E8AffiliateLink>
-        </FooterColumn>
-
+      <div className="mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:px-8 md:grid-cols-2">
         <div>
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
-            Founder
+            Quicksilver Algo
           </p>
-          <p className="mt-3 text-[13px] font-medium tracking-tight text-[#F3F5F7]">
-            {FOUNDER.legalName}
-          </p>
-          <p className="mt-0.5 text-xs text-[#9AA3B2]">{FOUNDER.company}</p>
-          <FounderSocialIcons className="mt-3 flex-wrap" />
+          <div className="mt-3 space-y-1">
+            {FOOTER_NAV.map((link) =>
+              user && link.href === "/login" ? (
+                <button
+                  key={link.href}
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  className="flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]"
+                >
+                  Logout
+                </button>
+              ) : (
+                <FooterLink key={link.href} href={link.href}>
+                  {link.label}
+                </FooterLink>
+              )
+            )}
+          </div>
         </div>
-
-        <div className="lg:col-span-2">
+        <div>
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
             Legal
           </p>
           <p className="mt-3 text-[11px] leading-5 text-[#9AA3B2]">{LEGAL_FOOTER}</p>
         </div>
       </div>
-
-      <div className="border-t border-white/[0.08] px-6 py-3.5 sm:px-8 lg:px-10">
+      <div className="border-t border-white/[0.08] px-6 py-3.5 sm:px-8">
         <p className="text-center font-mono text-[10px] tracking-wide text-[#9AA3B2]/70">
-          © {year} Quicksilver Algo Systems · Founded by {FOUNDER.legalName} · quicksilveralgo.com
+          © {year} Quicksilver Algo Systems · quicksilveralgo.com
         </p>
       </div>
     </footer>
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div>
-      <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
-        {title}
-      </p>
-      <div className="mt-3 space-y-1">{children}</div>
-    </div>
-  );
-}
-
-function FooterLink({
-  href,
-  children,
-  accent = "mint",
-}: {
-  href: string;
-  children: ReactNode;
-  accent?: "mint" | "e8";
-}) {
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
       href={href}
-      className={
-        accent === "e8"
-          ? "flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#C8ACFF]"
-          : "flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]"
-      }
+      className="flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]"
     >
       {children}
     </Link>

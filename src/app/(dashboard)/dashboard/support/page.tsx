@@ -62,11 +62,11 @@ export default async function DashboardSupportPage() {
             Quick answers
           </h3>
           <Link
-            href="/faq"
+            href="/legal"
             target="_blank"
             className="font-mono text-xs text-cyan-accent hover:underline"
           >
-            Open full FAQ
+            Legal
           </Link>
         </div>
         <FaqSection showCategories={false} limitPerCategory={1} />

@@ -1,11 +1,14 @@
 /** Base pricing constants — no imports from tools-registry or marketing (avoids circular deps) */
 
-export const PREMIUM_CHECKOUT_URL =
-  "https://buy.stripe.com/fZufZhcWo4XY4L7727co00c";
+/** Single public offer: Quicksilver Quant Protocol on TradeLocker. */
+export const ACCESS_CHECKOUT_URL =
+  "https://buy.stripe.com/14A3cv3lO6222CZdqvco00k";
 
-/** Full plan — Tools + Copy. Prefer CONSUMER_PLANS in new UI. */
-export const PREMIUM_PRICE = "$119.99";
-export const PREMIUM_PRICE_NUMBER = 119.99;
+export const PREMIUM_CHECKOUT_URL = ACCESS_CHECKOUT_URL;
+
+/** Full access to the TradeLocker bot. */
+export const PREMIUM_PRICE = "$199";
+export const PREMIUM_PRICE_NUMBER = 199;
 export const TOOLS_PRICE = "$39.99";
 export const COPY_PRICE = "$99";
 

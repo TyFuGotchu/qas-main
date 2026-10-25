@@ -19,9 +19,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/e8", destination: "/firms/e8", permanent: true },
-      { source: "/e8-execution-center", destination: "/firms/e8", permanent: true },
-      { source: "/dashboard/e8", destination: "/dashboard/firms/e8", permanent: true },
+      { source: "/quant-protocol", destination: "/bot", permanent: true },
+      { source: "/quant-protocol/:path*", destination: "/bot", permanent: true },
+      { source: "/faq", destination: "/legal", permanent: true },
+      { source: "/faq/:path*", destination: "/legal", permanent: true },
     ];
   },
   async rewrites() {

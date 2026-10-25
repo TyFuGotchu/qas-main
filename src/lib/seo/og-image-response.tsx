@@ -10,28 +10,28 @@ const COPY: Record<
   { eyebrow: string; title: string; subtitle: string; pills: string[] }
 > = {
   default: {
-    eyebrow: "QUICKSILVER ALGO SYSTEMS",
-    title: "Full trader arsenal",
-    subtitle: "Playbook · Tools · Academy · Terminal · Guidance",
-    pills: ["Prop firm ready", "Premium Quant", "quicksilveralgo.com"],
+    eyebrow: "QUICKSILVER ALGO",
+    title: "TradeLocker bot",
+    subtitle: "Quicksilver Quant Protocol · automated trading · $199/month",
+    pills: ["TradeLocker bot", "Quant Protocol", "quicksilveralgo.com"],
   },
   "quant-protocol": {
-    eyebrow: "PREMIUM QUANT · TRADELOCKER DESKTOP",
-    title: "Quant Protocol + full stack",
-    subtitle: "Bot access with playbook, risk tools, academy & live terminal",
-    pills: ["Not bot-only", "Desktop required", "quicksilveralgo.com"],
+    eyebrow: "QUICKSILVER QUANT PROTOCOL",
+    title: "Automated trading bot for TradeLocker",
+    subtitle: "One bot now. More bots included as they are released.",
+    pills: ["TradeLocker algo", "$199/month", "quicksilveralgo.com"],
   },
   launch: {
-    eyebrow: "7-DAY PROP FIRM PLAYBOOK",
-    title: "Pass with process",
-    subtitle: "Daily caps · consistency rules · challenge tracker",
-    pills: ["Prop firm", "Risk system", "quicksilveralgo.com"],
+    eyebrow: "QUICKSILVER QUANT PROTOCOL",
+    title: "TradeLocker automated trading",
+    subtitle: "The Quicksilver Quant Protocol bot. $199 per month.",
+    pills: ["TradeLocker bot", "$199/month", "quicksilveralgo.com"],
   },
   stack: {
     eyebrow: "ONE SUBSCRIPTION",
-    title: "The full Quicksilver stack",
-    subtitle: "Automation optional — the system is the product",
-    pills: ["Playbook", "Tools", "Academy", "Terminal"],
+    title: "Quicksilver Quant Protocol",
+    subtitle: "Automated trading bot for TradeLocker. $199 per month.",
+    pills: ["TradeLocker bot", "More bots coming", "$199/month"],
   },
 };
 

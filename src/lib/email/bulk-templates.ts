@@ -1,17 +1,9 @@
 import { SUPPORT_EMAIL } from "@/lib/support";
-import {
-  E8_AFFILIATE_CODE,
-  E8_PUBLIC_PATH,
-  getE8ReferralUrl,
-} from "@/lib/e8-partner";
 
 const SITE_URL = "https://quicksilveralgo.com";
 const LOGIN = `${SITE_URL}/login`;
 const PRICING = `${SITE_URL}/pricing`;
-const DESK = `${SITE_URL}/desk`;
-const ARSENAL = `${SITE_URL}/arsenal`;
-const E8_HUB = `${SITE_URL}${E8_PUBLIC_PATH}`;
-const E8_SIGNUP = getE8ReferralUrl();
+const BOT = `${SITE_URL}/bot`;
 
 export interface BulkEmailTemplate {
   id: string;
@@ -26,25 +18,23 @@ function signOff(): string {
   return `Ty
 Quicksilver Algo Systems
 
-Educational tools only. High risk. Quicksilver does not guarantee a pass or payout.`;
+Educational software. Trading is high risk. No guarantees of profit. Quicksilver is not a broker or prop firm.`;
 }
 
 export const BULK_EMAIL_TEMPLATES: BulkEmailTemplate[] = [
   {
     id: "tradelocker-bot-access",
     label: "TradeLocker bot requesters (full)",
-    description: "Desk + pricing. Bot is Premium Desktop. E8 is optional P.S.",
+    description: "Quicksilver Quant Protocol on TradeLocker. $199 per month.",
     defaultAudience: "custom",
-    subject: "Quant Protocol is Desktop + a paid Desk flag",
+    subject: "Quicksilver Quant Protocol — TradeLocker bot",
     body: `Hi,
 
 You asked about the bot.
 
-Quicksilver is a TradeLocker desk for traders. You do not need an E8 account.
+Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month. More bots are included for the same subscribers as they are released.
 
-Quant Protocol needs TradeLocker Desktop. It is not in Tools ($39.99). Plans: Tools $39.99, Copy $99, Full $119.99.
-
-Desk: ${DESK}
+Bot: ${BOT}
 Pricing: ${PRICING}
 Login: ${LOGIN}
 
@@ -57,12 +47,13 @@ ${signOff()}`,
     label: "TradeLocker bot requesters (short)",
     description: "Short bot reply.",
     defaultAudience: "custom",
-    subject: "Bot = Desktop. Desk does not require E8.",
+    subject: "TradeLocker bot — $199 per month",
     body: `Thanks for the bot request.
 
-Desk first: ${DESK}
+Quicksilver Quant Protocol runs on TradeLocker. Full access is $199 per month.
+
+Bot: ${BOT}
 Pricing: ${PRICING}
-Bot is TradeLocker Desktop, not inside Tools $39.99.
 
 ${signOff()}`,
   },
@@ -74,29 +65,27 @@ ${signOff()}`,
     subject: "Following up on the bot request",
     body: `Following up.
 
-The desk works for any TradeLocker trader. Bot is optional Desktop.
+Quicksilver Quant Protocol is the automated trading bot for TradeLocker. Full access is $199 per month.
 
+${BOT}
 ${PRICING}
 
 ${signOff()}`,
   },
   {
     id: "premium-general",
-    label: "Premium stack overview",
-    description: "New consumer plans.",
+    label: "Access overview",
+    description: "Single $199 plan.",
     defaultAudience: "custom",
-    subject: "Tools $39.99 / Copy $99 / Full $119.99",
+    subject: "Quicksilver Quant Protocol — $199 per month",
     body: `Hi,
 
-Quicksilver is a TradeLocker desk. Plans:
+Quicksilver Quant Protocol is an automated trading bot for TradeLocker.
 
-• Tools $39.99 — risk desk (flatten, presets, journal, live terminal). Bot not included.
-• Copy $99 — TV Master Suite → TradeLocker webhook (not live until alert JSON is wired). Or a split by request.
-• Full $119.99 — Tools + Copy.
+Full access is $199 per month. That includes this bot and future bots as they are released.
 
 ${PRICING}
-
-E8 Execution Center is optional if you want that firm path: ${E8_HUB}
+${BOT}
 
 ${signOff()}`,
   },
@@ -105,17 +94,13 @@ ${signOff()}`,
     label: "Welcome — Premium access confirmed",
     description: "After access grant.",
     defaultAudience: "custom",
-    subject: "Your Desk is on",
+    subject: "Your TradeLocker bot access is on",
     body: `Hi,
 
-Access is live. You do not need an E8 account.
+Access is live.
 
-1) Desk — ${SITE_URL}/dashboard/desk
-2) Live terminal / journal in the dashboard
-3) Copy page if you bought Copy or Full — not live until the webhook JSON is wired
-4) E8 pack only if you want it — ${SITE_URL}/dashboard/firms/e8
-
-Login: ${LOGIN}
+Open the bot from your dashboard after you log in: ${LOGIN}
+Public page: ${BOT}
 
 ${signOff()}`,
   },
@@ -151,7 +136,7 @@ ${signOff()}`,
     subject: "Billing — Stripe",
     body: `Hi,
 
-Consumer plans are Tools $39.99, Copy $99, Full $119.99 on Stripe. Manage from your Stripe receipt portal, or reply with the email on the account.
+Full access is $199 per month on Stripe. Manage it from your Stripe receipt, or reply with the email on the account.
 
 ${PRICING}
 
@@ -171,58 +156,10 @@ Need a reset? Reply with that email.
 
 ${signOff()}`,
   },
-  {
-    id: "e8-center-start",
-    label: "E8 Execution Center — start here",
-    description: "Optional firm pack.",
-    defaultAudience: "custom",
-    subject: "E8 pack — optional",
-    body: `Hi,
-
-If you want the E8 path:
-
-Hub: ${E8_HUB}
-Signup: ${E8_SIGNUP}
-Code if shown: ${E8_AFFILIATE_CODE}
-
-You do not need E8 to use the Desk.
-
-${signOff()}`,
-  },
-  {
-    id: "e8-account-path",
-    label: "E8 account path / discounts",
-    description: "Affiliate only.",
-    defaultAudience: "custom",
-    subject: "E8 account — use our link",
-    body: `Hi,
-
-Open E8 only through:
-
-${E8_SIGNUP}
-
-If a code field shows, use ${E8_AFFILIATE_CODE}.
-
-${signOff()}`,
-  },
-  {
-    id: "arsenal-ack",
-    label: "Arsenal inbound auto-ack",
-    description: "Confirm we received a firm pack request.",
-    defaultAudience: "custom",
-    subject: "Arsenal request received",
-    body: `Hi,
-
-Got the Arsenal request. We’ll come back with a quote (setup + monthly; modules extra). No pass-rate promise.
-
-Catalog: ${ARSENAL}
-
-${signOff()}`,
-  },
 ];
 
 export function getBulkEmailTemplate(id: string): BulkEmailTemplate | undefined {
   return BULK_EMAIL_TEMPLATES.find((t) => t.id === id);
 }
 
-export const QUANT_PROTOCOL_LANDING_PATH = "/quant-protocol";
+export const QUANT_PROTOCOL_LANDING_PATH = "/bot";

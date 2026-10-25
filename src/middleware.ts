@@ -6,33 +6,64 @@ import { getAuthSecret, validateCoreProductionEnv } from "@/lib/env";
 
 const PUBLIC_ROUTES = [
   "/",
+  "/bot",
+  "/pricing",
+  "/login",
+  "/register",
+  "/support",
+  "/legal",
+];
+
+const RETIRED_PUBLIC_PREFIXES = [
   "/desk",
   "/tournaments",
   "/arsenal",
   "/firms",
-  "/pricing",
   "/copy",
   "/launch",
-  "/quant-protocol",
-  "/login",
-  "/register",
-  "/support",
-  "/faq",
-];
-const SEO_PUBLIC_PREFIXES = [
-  "/lessons",
+  "/e8",
+  "/e8-execution-center",
   "/guides",
+  "/lessons",
+  "/learn",
   "/solutions",
   "/offers",
   "/tools",
   "/prop-firm",
-  "/desk",
-  "/tournaments",
-  "/arsenal",
-  "/firms",
-  "/pricing",
-  "/copy",
+  "/challenge-kit",
+  "/guarantee",
 ];
+
+const RETIRED_DASHBOARD_PREFIXES = [
+  "/dashboard/e8",
+  "/dashboard/firms",
+  "/dashboard/arsenal",
+  "/dashboard/tournaments",
+  "/dashboard/copy",
+  "/dashboard/desk",
+  "/dashboard/academy",
+  "/dashboard/playbook",
+  "/dashboard/prop-command",
+  "/dashboard/tools",
+  "/dashboard/trade-together",
+  "/dashboard/live-growth",
+  "/dashboard/journal",
+  "/dashboard/invite",
+];
+
+const RETIRED_HTML = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Page removed | Quicksilver Algo</title>
+</head>
+<body>
+<p>This page was removed.</p>
+<p><a href="/">Quicksilver Quant Protocol</a> is an automated trading bot for TradeLocker.</p>
+<p><a href="/pricing">Full access is $199 per month</a>.</p>
+</body>
+</html>`;
 const AUTH_ROUTES = ["/login", "/register"];
 const ONBOARDING_ROUTES_PREFIX = "/onboarding";
 
@@ -95,10 +126,16 @@ function isPublicRoute(pathname: string): boolean {
   });
 }
 
-function isSeoPublicRoute(pathname: string): boolean {
-  return SEO_PUBLIC_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
+function matchesPrefix(pathname: string, prefix: string): boolean {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+function isRetiredPublicPath(pathname: string): boolean {
+  return RETIRED_PUBLIC_PREFIXES.some((prefix) => matchesPrefix(pathname, prefix));
+}
+
+function isRetiredDashboardPath(pathname: string): boolean {
+  return RETIRED_DASHBOARD_PREFIXES.some((prefix) => matchesPrefix(pathname, prefix));
 }
 
 function isAuthRoute(pathname: string): boolean {
@@ -131,15 +168,32 @@ export async function middleware(request: NextRequest) {
 
   const session = await getSessionFromRequest(request);
 
+  if (isRetiredPublicPath(pathname)) {
+    return new NextResponse(RETIRED_HTML, {
+      status: 410,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  if (pathname === "/dashboard/bot" || pathname.startsWith("/dashboard/bot/")) {
+    return NextResponse.redirect(
+      new URL("/dashboard/trading-bots/quant-protocol", request.url)
+    );
+  }
+
+  if (isRetiredDashboardPath(pathname)) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
   if (
     pathname === "/dashboard/discord" ||
     pathname.startsWith("/dashboard/discord/")
   ) {
     return NextResponse.redirect(new URL("/dashboard/support", request.url));
-  }
-
-  if (isSeoPublicRoute(pathname)) {
-    return NextResponse.next();
   }
 
   if (

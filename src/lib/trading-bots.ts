@@ -1,5 +1,4 @@
 import { TRADELOCKER_BOT_URL } from "@/lib/constants";
-import { E8_DASHBOARD_PATH, E8_FIRM_NAME } from "@/lib/e8-partner";
 
 /** External / marketplace destinations shown under Trading Bots. */
 export interface TradingBotExternalLink {
@@ -33,13 +32,13 @@ export const QUANT_PROTOCOL = {
   id: "quant-protocol",
   name: "Quicksilver Quant Protocol",
   shortName: "Quant Protocol",
-  tagline: "Apex Institutional Engine",
+  tagline: "Automated trading bot for TradeLocker",
   description:
-    "Flagship TradeLocker marketplace algorithm. Subscribe on the hub, enable it on your account, then apply the asset settings below for consistent deployment.",
+    "Quicksilver Quant Protocol runs on TradeLocker. Subscribers get this bot now, and more bots as they are released.",
   marketplaceUrl: TRADELOCKER_BOT_URL,
   dashboardPath: "/dashboard/trading-bots/quant-protocol",
-  /** Public landing for TradeLocker bot access requesters */
-  publicPath: "/quant-protocol",
+  /** Public landing for the TradeLocker bot */
+  publicPath: "/bot",
   /**
    * TradeLocker limitation: marketplace bots (including Quant Protocol) run on
    * the desktop application only — not TradeLocker Web.
@@ -128,24 +127,6 @@ export const TRADING_BOT_EXTERNAL_LINKS: TradingBotExternalLink[] = [
     href: TRADELOCKER_BOT_URL,
     badge: "Primary bot",
     external: true,
-  },
-  {
-    id: "e8-execution-center",
-    label: `${E8_FIRM_NAME} Execution Center`,
-    description:
-      "Exclusive prop partner. E8 rules, risk presets, and direct signup. Not a competing-firm list.",
-    href: E8_DASHBOARD_PATH,
-    badge: "Exclusive",
-    external: false,
-  },
-  {
-    id: "live-terminal",
-    label: "Live TradeLocker Terminal",
-    description:
-      "Connect your account, monitor positions, and use Risk Guard / Position Sizer alongside the bot.",
-    href: "/dashboard/bot",
-    badge: "In-app",
-    external: false,
   },
 ];
 
