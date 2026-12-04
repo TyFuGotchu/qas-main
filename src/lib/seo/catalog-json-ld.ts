@@ -1,3 +1,4 @@
+import { MERCHANT_RETURN_POLICY, PRODUCT_IMAGE_URL } from "@/lib/seo/json-ld";
 import { PRICE_META, PRICES, WHOP_LINKS } from "@/lib/whop";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
@@ -16,6 +17,7 @@ function offer(params: {
     url: params.url,
     availability: "https://schema.org/InStock",
     description: params.description,
+    hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
   };
 }
 
@@ -27,6 +29,7 @@ export function catalogJsonLd() {
     name: "Quicksilver Quant Protocol",
     description: PRICE_META,
     url: `${SITE_URL}/tradelocker-trading-bot`,
+    image: PRODUCT_IMAGE_URL,
     brand: {
       "@type": "Brand",
       name: "Quicksilver Algo",

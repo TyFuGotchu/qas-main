@@ -3,6 +3,20 @@ import { WHOP_STORE_URL } from "@/lib/whop";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
 
+/** Static product image in /public. Pages that already set og:image keep that image. */
+export const PRODUCT_IMAGE_URL = `${SITE_URL}/quant-protocol.png`;
+
+/**
+ * /refund does not state a day count, an unlimited window, or a ban on refunds.
+ * It says this site cannot refund a card, and Whop checkout terms govern requests.
+ */
+export const MERCHANT_RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy" as const,
+  applicableCountry: "US",
+  returnPolicyCategory: "https://schema.org/MerchantReturnUnspecified",
+  merchantReturnLink: `${SITE_URL}/refund`,
+};
+
 /**
  * Organization sameAs.
  * TODO(owner): add the TradeLocker marketplace listing URL when you send it.
@@ -62,6 +76,7 @@ export function quantProtocolSoftwareJsonLd() {
     description:
       "Quant Protocol is an automated trading bot for TradeLocker. $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal.",
     url: `${SITE_URL}/tradelocker-trading-bot`,
+    image: PRODUCT_IMAGE_URL,
     offers: [
       {
         "@type": "Offer",
@@ -71,6 +86,7 @@ export function quantProtocolSoftwareJsonLd() {
         url: WHOP_STORE_URL,
         availability: "https://schema.org/InStock",
         description: "$199 every 30 days on Whop",
+        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
       },
       {
         "@type": "Offer",
@@ -80,6 +96,7 @@ export function quantProtocolSoftwareJsonLd() {
         url: WHOP_STORE_URL,
         availability: "https://schema.org/InStock",
         description: "$1,499 for 12 months, one payment, no auto-renewal",
+        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
       },
     ],
   };
