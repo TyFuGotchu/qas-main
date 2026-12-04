@@ -33,6 +33,8 @@ export type SeoPage = {
   cta: SeoCta;
   /** Secondary footer link on the bot pillar, academy, and similar hubs. */
   showAffiliateLink?: boolean;
+  /** Reachable, but left out of the sitemap and llms.txt. */
+  noindex?: boolean;
   minWords: number;
 };
 

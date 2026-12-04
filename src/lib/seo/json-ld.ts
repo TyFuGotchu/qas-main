@@ -60,7 +60,7 @@ export function quantProtocolSoftwareJsonLd() {
     applicationCategory: "FinanceApplication",
     operatingSystem: "TradeLocker",
     description:
-      "Quant Protocol is an automated trading bot for TradeLocker. $199 per month, or $1,499 for 12 months as one payment with no auto-renewal.",
+      "Quant Protocol is an automated trading bot for TradeLocker. $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal.",
     url: `${SITE_URL}/tradelocker-trading-bot`,
     offers: [
       {
@@ -70,7 +70,7 @@ export function quantProtocolSoftwareJsonLd() {
         priceCurrency: "USD",
         url: WHOP_STORE_URL,
         availability: "https://schema.org/InStock",
-        description: "$199 per month on Whop",
+        description: "$199 every 30 days on Whop",
       },
       {
         "@type": "Offer",

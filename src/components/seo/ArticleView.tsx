@@ -39,7 +39,7 @@ const CTA: Record<
   },
   mentorship: {
     href: WHOP_LINKS.mentorship,
-    label: "Start 1-on-1 mentorship on Whop",
+    label: "Buy 2 mentorship sessions on Whop — $179",
     event: "whop_store_click",
   },
   custom: {

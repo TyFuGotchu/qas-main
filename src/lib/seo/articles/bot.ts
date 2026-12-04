@@ -8,7 +8,7 @@ export const botPages: SeoPage[] = [
     path: "/tradelocker-trading-bot",
     title: "TradeLocker Algo Trading Bot | Setup & Price",
     description:
-      "Set up Quant Protocol, a TradeLocker algo trading bot. Instruments, risk controls, and pricing: $199/month or $1,499 for 12 months.",
+      "Set up Quant Protocol, a TradeLocker algo trading bot. Instruments, risk controls, and pricing: $199/30 days or $1,499 for 12 months.",
     keyword: "TradeLocker algo trading bot",
     updated: UPDATED,
     sourceFile: FILE,
@@ -38,7 +38,7 @@ export const botPages: SeoPage[] = [
         paragraphs: [
           "TradeLocker is the charting and execution platform. Quant Protocol is installed from the TradeLocker side, on the desktop app. The web version of TradeLocker does not run this marketplace bot. If you only have a browser tab open, the bot is not in the workspace yet. The install guide covers that limit in plain steps: [how to install a bot in TradeLocker Studio](/tradelocker-trading-bot/install).",
           "Once it is on, the bot can only do what the account allows. A prop firm may block certain symbols, cap lot size, or flatten you at a daily loss. A broker may widen spreads around news. The bot does not override those rules. If the platform rejects an order, the order is rejected. That is a feature of the account, not a bug you can click past.",
-          "You still choose the account. Quicksilver does not open brokerage accounts and does not pay trading profits. If you want a human to look at your process, that is a separate product: [1-on-1 mentorship](/mentorship) at $179 a week. If you want a bot specified for one market or one rule set, that is a [custom TradeLocker bot](/custom-bots), from $349, and it starts as an inquiry rather than a checkout.",
+          "You still choose the account. Quicksilver does not open brokerage accounts and does not pay trading profits. If you want a human to look at your process, that is a separate product: [1-on-1 mentorship](/mentorship) at $179 for two private sessions, paid once. If you want a bot specified for one market or one rule set, that is a [custom TradeLocker bot](/custom-bots), from $349, and it starts as an inquiry rather than a checkout.",
         ],
       },
       {
@@ -81,7 +81,7 @@ export const botPages: SeoPage[] = [
         id: "pricing",
         heading: "Pricing on Whop",
         paragraphs: [
-          "Quant Protocol is $199 per month, or $1,499 for 12 months as one payment with no auto-renewal. Mentorship is $179 per week. The starter bundle is $297 for one month of Quant plus one week of mentorship, then $199 per month. Custom bot builds start at $349 and go through the inquiry form, not a buy button. The Prop Firm Protocol is free on Whop.",
+          "Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one private 1-hour setup and guidance session), then $199 every 30 days. Custom bot builds start at $349 and go through the inquiry form, not a buy button. The Prop Firm Protocol is free on Whop.",
           "All of those checkouts open the [Whop store](https://whop.com/quicksilver-algo/). This website does not charge the card. Cancel, refunds, and receipts are handled in Whop. The [pricing page](/pricing) lists the same numbers next to the buttons. The [refund note](/refund) says the same thing in policy language, and it is still marked as a draft for the owner to review.",
           "Access to the paid bot follows an active Quant membership: the monthly plan or the 12-month plan. Mentorship by itself is not the bot. The free protocol by itself is not the bot. When a paid Quant membership ends, paid access ends. Lifetime access is not a product on this site.",
         ],
@@ -99,7 +99,7 @@ export const botPages: SeoPage[] = [
       { href: "/tradelocker-trading-bot/install", label: "Install a bot in TradeLocker Studio" },
       { href: "/tradelocker-trading-bot/vs-mt4-mt5", label: "TradeLocker bots compared with MT4 and MT5 EAs" },
       { href: "/tradelocker-trading-bot/custom-development", label: "How custom TradeLocker bot development works" },
-      { href: "/pricing", label: "Pricing for Quant Protocol, mentorship, and the bundle" },
+      { href: "/pricing", label: "Pricing for Quant Protocol, mentorship, and setup guidance" },
       { href: "/strategies", label: "Strategy notes: SuperTrend, sessions, and levels" },
     ],
     faqs: [
@@ -341,7 +341,7 @@ export const botPages: SeoPage[] = [
         heading: "When Quant Protocol is the better buy",
         paragraphs: [
           "If your rules are SuperTrend, Asia and New York sessions, and levels on NAS100, US30, gold, silver, USDCAD, or US Oil, start with the product that already exists. It is $199 a month or $1,499 for 12 months. Read the [bot pillar](/tradelocker-trading-bot) and the [strategy notes](/strategies) before you pay for a custom clone of the same idea.",
-          "Custom work is for a rule we do not ship. Mentorship, at $179 a week, is for review of your process with a person. It is not a build. The [mentorship page](/mentorship) keeps those offers separate so the invoice matches the job.",
+          "Custom work is for a rule we do not ship. Mentorship, at $179 for two sessions, is for review of your process with a person. It is not a build. The [mentorship page](/mentorship) keeps those offers separate so the invoice matches the job.",
         ],
       },
       {

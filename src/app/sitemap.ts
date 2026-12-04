@@ -56,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.priority,
   }));
 
-  const articles: MetadataRoute.Sitemap = seoPages.map((page) => ({
+  const articles: MetadataRoute.Sitemap = seoPages.filter((page) => !page.noindex).map((page) => ({
     url: `${SITE_URL}${page.path}`,
     lastModified: edited(page.sourceFile, page.updated),
     changeFrequency: page.minWords >= 1500 ? "weekly" : "monthly",

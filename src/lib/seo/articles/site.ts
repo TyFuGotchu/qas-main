@@ -1,5 +1,6 @@
 import type { SeoPage } from "@/lib/seo/article";
 import { crumbs, UPDATED } from "@/lib/seo/articles/shared";
+import { WHOP_LINKS } from "@/lib/whop";
 
 const FILE = "src/lib/seo/articles/site.ts";
 
@@ -50,7 +51,7 @@ export const sitePages: SeoPage[] = [
         paragraphs: [
           "It is not a library of break-of-structure, order-block, or fair-value-gap lessons. That material was removed because it ranked for searches this product does not serve. Do not look for it under a new URL. The replacement topics are the [strategy cluster](/strategies) and the six [markets](/markets) Quant Protocol is built around.",
           "It is not a pass course. No lesson says a challenge will be passed if you finish the module. Firms change rules. Markets gap. Software can fail to send an order. The honest line is on every page: education and software only, results are not guaranteed.",
-          "It is not mentorship. A course is the same material for every member. [1-on-1 mentorship](/mentorship) is a weekly review of your process at $179. A [custom bot](/custom-bots) is a build from $349. Academy does not write a private bot and does not sit on a call.",
+          "It is not mentorship. A course is the same material for every member. [1-on-1 mentorship](/mentorship) is two private 1-hour sessions for $179, paid once. A [custom bot](/custom-bots) is a build from $349. Academy does not write a private bot and does not sit on a call.",
         ],
       },
       {
@@ -106,6 +107,7 @@ export const sitePages: SeoPage[] = [
   {
     ...base,
     path: "/briefs",
+    noindex: true,
     title: "Daily Market Briefs | Quicksilver",
     description:
       "The template for Quicksilver daily market briefs: title, date, instruments, levels, news, and bias. No brief is published on this site yet.",
@@ -305,49 +307,49 @@ export const sitePages: SeoPage[] = [
   {
     ...base,
     path: "/mentorship",
-    title: "1-on-1 Trading Mentorship | $179/Week",
+    title: "1-on-1 Trading Mentorship | 2 Sessions for $179",
     description:
-      "Weekly 1-on-1 mentorship is $179 on Whop. Review your process, risk, and TradeLocker setup. It is not a custom bot build.",
+      "Two private 1-hour sessions for $179, one payment. Book your own times after checkout. Not a subscription.",
     keyword: "trading mentorship",
     h1: "1-on-1 trading mentorship",
     kind: "service",
     cta: "mentorship",
     crumbs: crumbs({ name: "Mentorship", path: "/mentorship" }),
     intro: [
-      "Mentorship is a weekly 1-on-1 review at $179, billed on Whop. It is a person looking at your process: the session you trade, the size you use, and whether the [TradeLocker bot](/tradelocker-trading-bot) is installed the way you think it is. It is not a custom build and not a service that places trades for you.",
-      "Quicksilver does not promise that a week of review will make the account green, pass a challenge, or replace a written risk rule. Education only. You can still lose money.",
+      "1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. You book each session at a time you choose. The booking link is sent after checkout on Whop. It is not a weekly plan and not a subscription. A person looks at your process: the session you trade, the size you use, and whether the [TradeLocker bot](/tradelocker-trading-bot) is installed the way you think it is. It is not a custom build and not a service that places trades for you.",
+      "Quicksilver does not promise that two hours of review will make the account green, pass a challenge, or replace a written risk rule. Education only. You can still lose money.",
     ],
     sections: [
       {
-        id: "week",
-        heading: "What a week is for",
+        id: "sessions",
+        heading: "What the two sessions are for",
         paragraphs: [
           "Bring the questions a course cannot see. Which symbol is on the chart. Whether TradeLocker Desktop is actually open. What the daily loss is in money. What you did after a stop, besides moving the next one. The review is about those facts. It is not a live call that shouts entries.",
-          "You should be able to state the stop distance and the cash at risk before the call. If that sentence is missing, the week is about building it, not about adding a second strategy. The [position sizing](/prop-firm-trading/position-sizing) page is the arithmetic we will point you at.",
+          "You should be able to state the stop distance and the cash at risk before the call. If that sentence is missing, the sessions are about building it, not about adding a second strategy. The [position sizing](/prop-firm-trading/position-sizing) page is the arithmetic we will point you at.",
         ],
       },
       {
         id: "not-build",
         heading: "What mentorship does not include",
         paragraphs: [
-          "It does not write a bot. A rule you want coded is a [custom TradeLocker bot](/custom-bots), from $349, and it starts as an inquiry. The [development guide](/tradelocker-trading-bot/custom-development) explains that process. Buying mentorship does not start a build, and buying a build does not include a weekly call.",
+          "It does not write a bot. A rule you want coded is a [custom TradeLocker bot](/custom-bots), from $349, and it starts as an inquiry. The [development guide](/tradelocker-trading-bot/custom-development) explains that process. Buying mentorship does not start a build, and buying a build does not include these two sessions.",
           "It does not include a funded account, a broker introduction, or a firm recommendation. We do not list prop firms here. If you already have a rule sheet, the [prop firm trading](/prop-firm-trading) pages help you read daily loss and drawdown. Mentorship will not guarantee you stay inside them.",
           "It does not include profit screenshots, a win rate, or a claim about income. If someone selling a seat to this program adds those claims, they are breaking the [affiliate rules](/affiliates) as well as the product description.",
         ],
       },
       {
         id: "price",
-        heading: "Price and the starter bundle",
+        heading: "Price and the setup session",
         paragraphs: [
-          "Mentorship alone is $179 per week on Whop. The starter bundle is $297 for one month of Quant Protocol plus one week of mentorship, then Quant continues at $199 a month unless you cancel on Whop. The bundle is not a lifetime plan and not a discount that repeats every month.",
-          "Quant Protocol by itself remains $199 a month, or $1,499 for 12 months as one payment with no auto-renewal. Read the [pricing page](/pricing) for the same numbers next to the buttons. This website does not charge the card.",
+          "Mentorship alone is $179 one-time on Whop for two private 1-hour sessions. You pick the times. The booking link arrives after checkout. That charge does not renew. Quant Protocol + Setup & Guidance Session is a different product: $297 today, which is $199 for the first month of Quant Protocol plus $98 for one private 1-hour setup and guidance session. After that, Quant continues at $199 every 30 days unless you cancel on Whop. The $98 hour is setup guidance, not these two mentorship sessions. It is not a lifetime plan and not a discount that repeats.",
+          "Quant Protocol by itself remains $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. Read the [pricing page](/pricing) for the same numbers next to the buttons. This website does not charge the card.",
         ],
       },
       {
         id: "fit",
         heading: "Who should buy it",
         paragraphs: [
-          "Buy the week if you already use, or are about to use, the bot and you want a person to check the setup against your own rules. Buy it if you keep breaking a daily loss you wrote down and you want that habit reviewed. The [Academy](/academy) course is the cheaper, shared version of the explanations. Start there if you have not read the install path.",
+          "Buy the two sessions if you already use, or are about to use, the bot and you want a person to check the setup against your own rules. Buy them if you keep breaking a daily loss you wrote down and you want that habit reviewed. The [Academy](/academy) course is the shared version of the explanations. Start there if you have not read the install path.",
           "Skip it if you want someone else to be responsible for the account. Skip it if you want a new indicator invented on the call. Skip it if you will not install TradeLocker Desktop. The bot does not run in the browser, and a review cannot install it on a machine we cannot see.",
         ],
       },
@@ -361,15 +363,15 @@ export const sitePages: SeoPage[] = [
       },
       {
         id: "after",
-        heading: "After the week",
+        heading: "After the two sessions",
         paragraphs: [
-          "You leave with the same bot you could have bought alone, plus notes on your process. You do not leave with a new guarantee. Cancel or continue on Whop. Quicksilver staff cannot see your Whop receipt from this website's login. Billing questions go to Whop and, if you are stuck, to the address on the [support page](/support).",
-          "If the week reveals that you need different rules than Quant Protocol ships, stop adding calls and send a [custom bot inquiry](/custom-bots#inquiry). If it reveals that the shipped bot already matches, stop paying for a rebuild of the same idea. The [bot pillar](/tradelocker-trading-bot) is the product description to compare against.",
+          "You leave with notes on your process. You do not leave with a new guarantee, and you do not leave with Quant Protocol unless you bought that separately. There is nothing to cancel on the $179 charge, because it does not renew. Quicksilver staff cannot see your Whop receipt from this website's login. Billing questions go to Whop and, if you are stuck, to the address on the [support page](/support).",
+          "If the sessions show that you need different rules than Quant Protocol ships, send a [custom bot inquiry](/custom-bots#inquiry) instead of expecting another call to write the code. If they show that the shipped bot already matches, do not pay for a rebuild of the same idea. The [bot pillar](/tradelocker-trading-bot) is the product description to compare against.",
         ],
       },
     ],
     links: [
-      { href: "/pricing", label: "Pricing for mentorship, the bot, and the bundle" },
+      { href: "/pricing", label: "Pricing for mentorship, the bot, and setup guidance" },
       { href: "/custom-bots", label: "Custom bots, a different offer" },
       { href: "/tradelocker-trading-bot/install", label: "Install the bot before the review" },
       { href: "/academy", label: "Academy, if you want the course instead" },
@@ -384,7 +386,7 @@ export const sitePages: SeoPage[] = [
       {
         question: "Does mentorship grant the bot?",
         answer:
-          "Mentorship alone is the weekly review. The bot is Quant Protocol at $199 a month or $1,499 for 12 months. The $297 bundle includes one month of the bot and one week of mentorship.",
+          "Mentorship is two private 1-hour sessions for $179, paid once. It does not include the bot. Quant Protocol is $199 every 30 days or $1,499 for 12 months. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one setup hour), then $199 every 30 days. That hour is not these two sessions.",
       },
     ],
   },
@@ -432,7 +434,7 @@ export const sitePages: SeoPage[] = [
         id: "versus",
         heading: "Custom work versus the other products",
         paragraphs: [
-          "[Mentorship](/mentorship) is $179 a week for a person to review your process. It does not write code. [Academy](/academy) is the shared course on Whop. The [affiliate program](/affiliates) pays 30% recurring when you refer a member to a subscription. A custom build is none of those. If you want to refer people to the public Quant plan, use the affiliate link. Do not resell a custom bot as your own product unless the quote says you can.",
+          "[Mentorship](/mentorship) is $179 one-time for two private 1-hour sessions. It does not write code. [Academy](/academy) is the shared course on Whop. The [affiliate program](/affiliates) pays 30% recurring when you refer a member to a subscription. A custom build is none of those. If you want to refer people to the public Quant plan, use the affiliate link. Do not resell a custom bot as your own product unless the quote says you can.",
           "Support after delivery is email, listed on the [support page](/support). 'Does this differ from the brief' is the question we can answer. 'Can you make this week green' is not. Keep the brief, the quote, and the test notes in one thread.",
         ],
       },
@@ -441,7 +443,7 @@ export const sitePages: SeoPage[] = [
         heading: "How the inquiry works",
         paragraphs: [
           "Submit the form on this page. You will get an email reply, not an instant license key. If email is easier than the form, use the address on the support page and include the same facts. We say yes, no, or 'not at $349.' Silence is not a yes.",
-          "Approving the quote is what starts the build. Paying $349 in your head does not. Until that email exists, you have a conversation, not a contract. Refund language for subscriptions is on the [refund page](/refund), which is still a draft for the owner. A custom job's payment terms will be in the quote, not assumed from the subscription draft.",
+          "Approving the quote is what starts the build. Paying $349 in your head does not. Until that email exists, you have a conversation, not a contract. Subscription billing is described on the [refund page](/refund). A custom job's payment terms will be in the quote, not copied from the $199 renewal.",
         ],
       },
       {
@@ -463,7 +465,7 @@ export const sitePages: SeoPage[] = [
       {
         question: "Can I buy a custom bot from the pricing buttons?",
         answer:
-          "No. Pricing buttons open Whop for Quant Protocol, mentorship, the bundle, and the free protocol. Custom work is the inquiry form on this page.",
+          "No. Pricing buttons open Whop for Quant Protocol, the two mentorship sessions, the setup session, and the free protocol. Custom work is the inquiry form on this page.",
       },
       {
         question: "Do you guarantee the bot will be profitable?",
@@ -500,15 +502,15 @@ export const sitePages: SeoPage[] = [
         id: "billing",
         heading: "Billing on Whop",
         paragraphs: [
-          "Every paid plan and the free Prop Firm Protocol open the Whop store. This website does not charge the card. Quant Protocol is $199 a month, or $1,499 for 12 months as one payment with no auto-renewal. Mentorship is $179 a week. The starter bundle is $297 for one month of the bot plus one week of mentorship, then $199 a month. The [pricing page](/pricing) lists the same figures.",
-          "Cancel on Whop. A login on quicksilveralgo.com does not cancel a Whop membership. Receipts and payment method live in Whop. If a charge looks wrong, start with the Whop receipt, then email the address on the [support page](/support) with that receipt. The [refund page](/refund) is still a draft for the owner to review. Do not treat a draft as a signed policy.",
+          "This website does not charge the card. Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions you book yourself. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one private 1-hour setup and guidance session), then $199 every 30 days. The [pricing page](/pricing) lists the same figures next to the Whop buttons.",
+          "Cancel a renewal on Whop. The $179 mentorship charge does not renew. A login on quicksilveralgo.com does not cancel a Whop membership. Receipts and payment method live in Whop. If a charge looks wrong, start with the Whop receipt, then email the address on the [support page](/support) with that receipt. The [refund page](/refund) explains that this site cannot refund a card.",
         ],
       },
       {
         id: "affiliate",
         heading: "The 30% affiliate program",
         paragraphs: [
-          "Join through Whop, share your link, and earn 30% of each payment while the referred member stays subscribed. That is the rate. It is not an estimate of what you will earn. The old site program that paid a small fixed reward is off and does not pay. Read the [affiliate program](/affiliates) before you write a promo.",
+          "Join on the [Whop affiliate page](" + WHOP_LINKS.affiliate + "), share your link, and earn 30% of each payment while the referred member stays subscribed. That is the rate. It is not an estimate of what you will earn. The old site program that paid a small fixed reward is off and does not pay. Read the [affiliate program](/affiliates) before you write a promo.",
           "You may describe the products and the price. You may not promise profits, income, or a passed challenge. The free Prop Firm Protocol pays no commission because it is free. Subscription products are the ones the 30% applies to, for as long as that member stays subscribed.",
         ],
       },
@@ -541,7 +543,7 @@ export const sitePages: SeoPage[] = [
       { href: "/tradelocker-trading-bot", label: "TradeLocker algo trading bot" },
       { href: "/pricing", label: "Pricing" },
       { href: "/affiliates/faq", label: "Affiliate FAQ" },
-      { href: "/refund", label: "Refund draft" },
+      { href: "/refund", label: "Refunds" },
       { href: "/support", label: "Email support" },
     ],
     faqs: [
@@ -563,7 +565,7 @@ export const sitePages: SeoPage[] = [
       {
         question: "What is included in mentorship?",
         answer:
-          "A weekly 1-on-1 process review at $179. It is not a custom bot and not someone placing trades for you. The $297 bundle adds one month of Quant Protocol and one week of mentorship.",
+          "Two private 1-hour sessions for $179, paid once. You book the times after checkout. It is not a custom bot and not someone placing trades for you. The $297 offer is separate: the first month of Quant Protocol plus one setup and guidance session, then $199 every 30 days.",
       },
       {
         question: "How do custom bots work?",
@@ -593,7 +595,7 @@ export const sitePages: SeoPage[] = [
       {
         question: "Where do refunds happen?",
         answer:
-          "Billing is on Whop. The refund page on this site is a draft for the owner. Use your Whop receipt if you write to support.",
+          "Billing is on Whop. Read the refund page, then use your Whop receipt if you write to support. This site does not charge the card.",
       },
       {
         question: "Is this financial advice?",
@@ -635,7 +637,7 @@ export const sitePages: SeoPage[] = [
         id: "sells",
         heading: "What we sell, and where",
         paragraphs: [
-          "All buying happens on the Whop store. That includes the bot, mentorship at $179 a week, the $297 starter bundle, and the free Prop Firm Protocol. [Custom bots](/custom-bots) start at $349 and use an inquiry form, not a checkout. The [pricing page](/pricing) repeats the numbers so you do not have to hunt.",
+          "Buying happens on Whop. That includes the bot at $199 every 30 days or $1,499 for 12 months, mentorship at $179 for two sessions, Quant Protocol + Setup & Guidance Session at $297 today then $199 every 30 days, and the free Prop Firm Protocol. [Custom bots](/custom-bots) start at $349 and use an inquiry form, not a checkout. The [pricing page](/pricing) repeats the numbers so you do not have to hunt.",
           "The affiliate program is also Whop. The rate is 30% of each payment while the referral stays subscribed. We state the rate and we do not estimate a person's income. Rules for promos are on the [affiliate page](/affiliates).",
         ],
       },
@@ -653,7 +655,7 @@ export const sitePages: SeoPage[] = [
         heading: "How to talk to us",
         paragraphs: [
           "Product questions go to the email on the [support page](/support). Billing questions start on Whop, because that is where the receipt is. A site login is for the account area. It is not the store and it is not a trading account.",
-          "If you are writing about a custom bot, use the form on the custom bots page and include the symbol, the session, the stop, and the daily loss. If you are writing about mentorship, the [mentorship page](/mentorship) is the offer. Do not expect a build from a coaching week.",
+          "If you are writing about a custom bot, use the form on the custom bots page and include the symbol, the session, the stop, and the daily loss. If you are writing about mentorship, the [mentorship page](/mentorship) is the offer: two sessions, not a build.",
         ],
       },
       {
@@ -661,7 +663,7 @@ export const sitePages: SeoPage[] = [
         heading: "The line we repeat",
         paragraphs: [
           "Education and software only. Not financial advice. Trading carries substantial risk. Results are not guaranteed. That sentence is in the footer because it applies to the bot, the course, the briefs, and the calls. A friendly page does not cancel it.",
-          "Read the [FAQ](/faq) if you want the short version of billing and platform limits. Read the [legal notice](/legal) for the same facts in policy language. The terms, privacy, and refund texts are drafts waiting on the owner. They are labeled that way.",
+          "Read the [FAQ](/faq) if you want the short version of billing and platform limits. Read the [legal notice](/legal) for the same facts in policy language. The terms page is still a draft waiting on the owner. Privacy and refund are published as the site text.",
         ],
       },
       {

@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     siteName: "Quicksilver Algo Systems",
     title: "Quicksilver | TradeLocker Trading Bot",
     description:
-      "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. Monthly and 12-month plans are on Whop.",
+      "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. 30-day and 12-month plans are on Whop.",
     images: [
       {
         url: "/og?title=Quicksilver%20%7C%20TradeLocker%20Trading%20Bot",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Quicksilver | TradeLocker Trading Bot",
     description:
-      "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. Monthly and 12-month plans are on Whop.",
+      "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. 30-day and 12-month plans are on Whop.",
     images: ["/og?title=Quicksilver%20%7C%20TradeLocker%20Trading%20Bot"],
   },
   robots: {

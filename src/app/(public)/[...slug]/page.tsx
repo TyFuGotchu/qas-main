@@ -18,12 +18,17 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: Params }): Metadata {
   const page = seoPageByPath(`/${params.slug.join("/")}`);
   if (!page) return {};
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: page.title,
     description: page.description,
     path: page.path,
     keywords: [page.keyword],
   });
+  if (!page.noindex) return metadata;
+  return {
+    ...metadata,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default function SeoArticlePage({ params }: { params: Params }) {

@@ -1,7 +1,7 @@
 /**
  * Every Whop URL used by the site.
- * Swap a product key for a direct Whop product link when you have one.
- * Until then, every paid and free offer opens the store.
+ * Quant Protocol and the free protocol open the store.
+ * Mentorship, the setup session, and affiliates use their own Whop URLs.
  */
 export const WHOP_STORE_URL = "https://whop.com/quicksilver-algo/";
 
@@ -9,11 +9,10 @@ export const WHOP_LINKS = {
   store: WHOP_STORE_URL,
   quantMonthly: WHOP_STORE_URL,
   quantAnnual: WHOP_STORE_URL,
-  mentorship: WHOP_STORE_URL,
-  bundle: WHOP_STORE_URL,
+  mentorship: "https://whop.com/checkout/plan_w50r11rRW2Qj4",
+  bundle: "https://whop.com/checkout/plan_ITYrf52HUsj9G",
   propFirmProtocol: WHOP_STORE_URL,
-  /** Swap this for a direct Whop affiliate link when you have one. */
-  affiliate: "https://whop.com/quicksilver-algo/",
+  affiliate: "https://whop.com/quicksilver-algo/affiliates/",
 } as const;
 
 export type WhopLinkKey = keyof typeof WHOP_LINKS;
@@ -23,7 +22,7 @@ export const PRICES = {
     name: "Quant Protocol",
     amount: 199,
     display: "$199",
-    cadence: "per month",
+    cadence: "every 30 days",
   },
   quantAnnual: {
     name: "Quant Protocol 12 months",
@@ -32,16 +31,18 @@ export const PRICES = {
     cadence: "one payment for 12 months, no auto-renewal",
   },
   mentorship: {
-    name: "1-on-1 Mentorship",
+    name: "1-on-1 Trading Mentorship (2 Sessions)",
     amount: 179,
     display: "$179",
-    cadence: "per week",
+    cadence:
+      "one-time for two private 1-hour sessions you book yourself. The booking link is sent after checkout. Not a subscription.",
   },
   bundle: {
-    name: "Bundle",
+    name: "Quant Protocol + Setup & Guidance Session",
     amount: 297,
     display: "$297",
-    cadence: "1 month Quant + 1 week mentorship, then $199/month",
+    cadence:
+      "$199 for the first month plus $98 for one private 1-hour setup and guidance session today, then $199 every 30 days",
   },
   customBot: {
     name: "Custom bot builds",
@@ -58,7 +59,7 @@ export const PRICES = {
 } as const;
 
 export const PRICE_META =
-  "Quant Protocol is $199/month or $1,499 for 12 months (one payment, no auto-renewal). Mentorship is $179/week. The bundle is $297, then $199/month. Custom bots start at $349. Prop Firm Protocol is free. Buy on Whop.";
+  "Quant Protocol is $199 every 30 days or $1,499 for 12 months (one payment, no auto-renewal). 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 today ($199 first month + $98 for one private 1-hour setup and guidance session), then $199 every 30 days. Custom bots start at $349. Prop Firm Protocol is free. Buy on Whop.";
 
 export const COMMUNITY_BENEFITS = [
   "Start Here setup guide",

@@ -7,9 +7,9 @@ export const CONSUMER_PLANS = [
     name: PRICES.quantMonthly.name,
     price: PRICES.quantMonthly.display,
     priceNumber: PRICES.quantMonthly.amount,
-    period: "/month",
+    period: " / 30 days",
     href: WHOP_LINKS.quantMonthly,
-    summary: "Quicksilver Quant Protocol on TradeLocker, billed monthly.",
+    summary: "Quicksilver Quant Protocol on TradeLocker, billed every 30 days.",
   },
   {
     id: "quant-annual",
@@ -25,9 +25,9 @@ export const CONSUMER_PLANS = [
     name: PRICES.mentorship.name,
     price: PRICES.mentorship.display,
     priceNumber: PRICES.mentorship.amount,
-    period: "/week",
+    period: "",
     href: WHOP_LINKS.mentorship,
-    summary: "One-on-one mentorship, billed weekly.",
+    summary: "Two private 1-hour sessions for $179, paid once. You book the times.",
   },
   {
     id: "bundle",
@@ -36,7 +36,8 @@ export const CONSUMER_PLANS = [
     priceNumber: PRICES.bundle.amount,
     period: "",
     href: WHOP_LINKS.bundle,
-    summary: "1 month of Quant Protocol plus 1 week of mentorship, then $199/month.",
+    summary:
+      "$297 today ($199 first month + $98 setup and guidance session), then $199 every 30 days.",
   },
 ] as const;
 

@@ -7,7 +7,7 @@ import { WHOP_LINKS } from "@/lib/whop";
 
 const TITLE = "Refund Policy | Quicksilver Algo";
 const DESCRIPTION =
-  "Quicksilver purchases and billing are handled through Whop. This site does not charge cards. Draft for owner review.";
+  "Quicksilver purchases and billing are handled through Whop. This site does not charge cards.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -19,12 +19,13 @@ export default function RefundPage() {
   return (
     <LegalDraft
       title="Refund Policy"
+      showBanner={false}
       crumbs={[
         { name: "Home", path: "/" },
         { name: "Refunds", path: "/refund" },
       ]}
     >
-      <p>Last updated December 4, 2026. Draft for owner review.</p>
+      <p>Last updated December 4, 2026.</p>
       <p>
         Quicksilver Algo Systems sells education and software. It is not
         financial advice. Trading carries substantial risk. Results are not
@@ -53,10 +54,12 @@ export default function RefundPage() {
         with the email on the order and we will point you to the Whop receipt.
       </p>
       <p>
-        Quant Protocol 12 months is one payment and does not auto-renew. The
-        monthly Quant Protocol plan and weekly mentorship renew on the schedule
-        shown at Whop checkout until you cancel there. The Prop Firm Protocol
-        is free. Custom bot builds are quoted from the inquiry form and are not
+        Quant Protocol 12 months is one payment and does not auto-renew. Quant
+        Protocol at $199 renews every 30 days until you cancel on Whop.
+        1-on-1 Trading Mentorship is $179 once for two sessions and does not
+        renew. Quant Protocol + Setup &amp; Guidance Session is $297 today, then
+        $199 every 30 days until you cancel on Whop. The Prop Firm Protocol is
+        free. Custom bot builds are quoted from the inquiry form and are not
         charged on this site.
       </p>
       <p>

@@ -136,7 +136,7 @@ ${signOff()}`,
     subject: "Billing — Whop",
     body: `Hi,
 
-Quant Protocol is $199 per month on Whop, or $1,499 for 12 months as one payment with no auto-renewal. Manage the purchase in Whop, or reply with the email on the account.
+Quant Protocol is $199 every 30 days on Whop, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 once for two private sessions. Quant Protocol + Setup & Guidance Session is $297 today, then $199 every 30 days. Manage the purchase in Whop, or reply with the email on the account.
 
 ${PRICING}
 

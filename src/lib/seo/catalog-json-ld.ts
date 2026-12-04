@@ -54,7 +54,7 @@ export function catalogJsonLd() {
         name: PRICES.bundle.name,
         price: PRICES.bundle.amount,
         url: WHOP_LINKS.bundle,
-        description: `${PRICES.bundle.display} for ${PRICES.bundle.cadence}`,
+        description: `${PRICES.bundle.display} ${PRICES.bundle.cadence}`,
       }),
       offer({
         name: PRICES.customBot.name,

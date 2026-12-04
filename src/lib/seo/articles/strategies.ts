@@ -167,7 +167,7 @@ export const strategyPages: SeoPage[] = [
         id: "bot",
         heading: "What the bot will not add",
         paragraphs: [
-          "Quant Protocol will not text you a reason. It will follow the rules it was given. If you want a person to argue with the flip, that is [mentorship](/mentorship), $179 a week, and it still is not a promise the next flip works.",
+          "Quant Protocol will not text you a reason. It will follow the rules it was given. If you want a person to argue with the flip, that is [mentorship](/mentorship), $179 for two sessions, and it still is not a promise the next flip works.",
           "If you want a different trailing logic entirely, that is a [custom build](/custom-bots) from $349. Do not expect the off-the-shelf bot to imitate an MT4 SuperTrend EA tick for tick. [Platform differences](/tradelocker-trading-bot/vs-mt4-mt5) are real.",
         ],
       },

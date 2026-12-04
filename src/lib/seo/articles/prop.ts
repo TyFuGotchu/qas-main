@@ -55,7 +55,7 @@ export const propPages: SeoPage[] = [
         paragraphs: [
           "Quant Protocol runs on TradeLocker Desktop. It is aimed at NAS100, US30, gold, silver, USDCAD, and US Oil, with a trend filter, session windows, and levels. A prop account that bans one of those symbols simply cannot run that symbol. Check the symbol list. The [install guide](/tradelocker-trading-bot/install) is the click-path after the rules are written down.",
           "The bot does not know your firm's number. You type risk that fits under the daily loss. If you need a different rule encoded, that is a [custom build](/custom-bots) from $349, and we still will not encode a way to cheat a drawdown.",
-          "Mentorship at $179 a week is a person reviewing process. It is not a pass and not a bot license. Keep the invoices separate so you know what you bought.",
+          "Mentorship at $179 for two sessions is a person reviewing process. It is not a pass and not a bot license. Keep the invoices separate so you know what you bought.",
         ],
       },
       {

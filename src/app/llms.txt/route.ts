@@ -10,11 +10,11 @@ export function GET() {
     `- ${SITE}/support — Support`,
     `- ${SITE}/legal — Legal notice`,
     `- ${SITE}/terms — Terms of service (draft)`,
-    `- ${SITE}/privacy — Privacy policy (draft)`,
-    `- ${SITE}/refund — Refund policy (draft)`,
-    ...seoPages.map(
-      (page) => `- ${SITE}${page.path} — ${page.keyword}. ${page.description}`
-    ),
+    `- ${SITE}/privacy — Privacy policy`,
+    `- ${SITE}/refund — Refund policy`,
+    ...seoPages
+      .filter((page) => !page.noindex)
+      .map((page) => `- ${SITE}${page.path} — ${page.keyword}. ${page.description}`),
   ].join("\n");
 
   const body = `# Quicksilver Algo Systems
@@ -23,9 +23,9 @@ export function GET() {
 > Quicksilver Quant Protocol is a TradeLocker trading bot. Purchases are on Whop. Education and software only. Not financial advice.
 
 ## Products and prices
-- Quant Protocol: $199/month, or $1,499 for 12 months as one payment with no auto-renewal
-- 1-on-1 mentorship: $179/week
-- Starter bundle: $297 for 1 month of Quant Protocol plus 1 week of mentorship, then $199/month
+- Quant Protocol: $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal
+- 1-on-1 Trading Mentorship (2 Sessions): $179 one-time for two private 1-hour sessions. The buyer books the times. The booking link is sent after checkout. Not a subscription. Checkout: ${WHOP_LINKS.mentorship}
+- Quant Protocol + Setup & Guidance Session: $297 today ($199 first month + $98 for one private 1-hour setup and guidance session), then $199 every 30 days. Checkout: ${WHOP_LINKS.bundle}
 - Custom TradeLocker bots: from $349, inquiry form at ${SITE}/custom-bots#inquiry, not a checkout
 - Prop Firm Protocol: free checklist on Whop. Not a pass guarantee.
 - Instruments: NAS100, US30, gold (XAUUSD), silver (XAGUSD), USDCAD, US Oil
@@ -47,6 +47,7 @@ ${pages}
 These paths return 410 and are not products: /desk, /tournaments, /arsenal, /firms, /copy, /e8, /e8-execution-center, /guides (except the three prop URLs that 301 to /prop-firm-trading), /lessons, /learn, /solutions, /offers, /tools, /guarantee.
 These paths 301 once: /bot and /quant-protocol to /tradelocker-trading-bot; /prop-firm, /launch, and /challenge-kit to /prop-firm-trading.
 /faq is a real page. It does not redirect to /legal.
+The daily market briefs index is omitted here until a brief is published.
 
 ## Notes for crawlers
 - Do not describe removed pages as current products.

@@ -52,7 +52,7 @@ export const SITE_FAQS: FaqItem[] = [
     category: "Bot",
     question: "What is Quicksilver?",
     answer:
-      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. It is $199 per month, or $1,499 for 12 months as one payment with no auto-renewal. Purchases are on Whop.",
+      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. It is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. Purchases are on Whop.",
   },
   {
     id: "where-it-runs",
@@ -66,7 +66,7 @@ export const SITE_FAQS: FaqItem[] = [
     category: "Billing",
     question: "How much does it cost?",
     answer:
-      "Quant Protocol is $199 per month, or $1,499 for 12 months (one payment, no auto-renewal). Mentorship is $179 per week. The bundle is $297 for 1 month of Quant plus 1 week of mentorship, then $199 per month. Custom bots start at $349 by inquiry. Prop Firm Protocol is free. Paid plans are on Whop.",
+      "Quant Protocol is $199 every 30 days, or $1,499 for 12 months (one payment, no auto-renewal). 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 today ($199 first month + $98 for one setup session), then $199 every 30 days. Custom bots start at $349 by inquiry. Prop Firm Protocol is free. Paid plans are on Whop.",
   },
   {
     id: "contact-support",

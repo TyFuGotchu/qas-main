@@ -12,7 +12,7 @@ import { PRICES, WHOP_LINKS } from "@/lib/whop";
 
 const TITLE = "Pricing | Quicksilver Quant Protocol";
 const DESCRIPTION =
-  "Quant Protocol is $199/month or $1,499 for 12 months. Mentorship is $179/week. Bundle is $297. Custom bots start at $349.";
+  "Quant Protocol is $199/30 days or $1,499 for 12 months. Two mentorship sessions are $179. Setup guidance is $297, then $199/30 days.";
 
 const CRUMBS = [
   { name: "Home", path: "/" },
@@ -72,7 +72,7 @@ export default function PricingPage() {
           Pricing
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-[#C9C2D6]">
-          Paid plans open the Whop store. Billing is handled on Whop.
+          Paid plans open Whop. Billing, including the $199 renewal every 30 days, is handled on Whop. Mentorship is a one-time purchase.
         </p>
 
         <div className="mt-10 space-y-4">

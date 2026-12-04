@@ -12,7 +12,7 @@ import { WHOP_LINKS } from "@/lib/whop";
 
 const TITLE = "Quicksilver | TradeLocker Trading Bot";
 const DESCRIPTION =
-  "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. Monthly and 12-month plans are on Whop.";
+  "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. 30-day and 12-month plans are on Whop.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -35,7 +35,7 @@ const HUB = [
     href: "/tradelocker-trading-bot/install",
     label: "How to install a bot in TradeLocker Studio",
   },
-  { href: "/pricing", label: "Pricing for the bot, mentorship, and the bundle" },
+  { href: "/pricing", label: "Pricing for the bot, two mentorship sessions, and setup guidance" },
   { href: "/prop-firm-trading", label: "Automated trading on prop firm accounts" },
   { href: "/strategies", label: "SuperTrend, sessions, and level-based setups" },
   { href: "/markets", label: "NAS100, US30, gold, silver, USDCAD, and US Oil" },
@@ -63,8 +63,11 @@ export default function LandingPage() {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-[#C9C2D6]">
             Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot.
-            It runs in TradeLocker Desktop. Monthly access is {ACCESS_PRICE}. Twelve
-            months is $1,499 as one payment, with no auto-renewal. Buy on Whop.
+            It runs in TradeLocker Desktop. Access is {ACCESS_PRICE} every 30 days.
+            Twelve months is $1,499 as one payment, with no auto-renewal. Two private
+            mentorship sessions are $179, paid once. Quant Protocol plus a one-hour
+            setup and guidance session is $297 today, then {ACCESS_PRICE} every 30 days.
+            Buy on Whop.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <AccessCta>Get Access — {ACCESS_PRICE}/month</AccessCta>

@@ -7,7 +7,7 @@ import { WHOP_LINKS } from "@/lib/whop";
 
 const TITLE = "Privacy Policy | Quicksilver Algo";
 const DESCRIPTION =
-  "How Quicksilver Algo handles account data on this site. Card payments and billing are handled by Whop. Draft for owner review.";
+  "How Quicksilver Algo handles account data on this site. Card payments and billing are handled by Whop.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -19,12 +19,13 @@ export default function PrivacyPage() {
   return (
     <LegalDraft
       title="Privacy Policy"
+      showBanner={false}
       crumbs={[
         { name: "Home", path: "/" },
         { name: "Privacy", path: "/privacy" },
       ]}
     >
-      <p>Last updated December 4, 2026. Draft for owner review.</p>
+      <p>Last updated December 4, 2026.</p>
       <p>
         Quicksilver Algo Systems operates quicksilveralgo.com. This policy
         describes the site. Purchases and billing are handled through Whop at{" "}

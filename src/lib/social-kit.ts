@@ -231,15 +231,15 @@ export const REEL_SCRIPTS: {
   },
   {
     id: "r6",
-    title: "Five percent per week",
+    title: "Not a return target",
     duration: "12–15s",
     onScreen: [
-      "$5k/week on $100k?",
-      "That’s 5% per week",
-      "Stretch goal ≠ bot KPI",
-      "Compound with controlled risk",
+      "Fixed return target?",
+      "Not a bot KPI",
+      "Stretch goal ≠ software promise",
+      "Size stays controlled",
     ],
-    vo: "Five thousand a week on a hundred K is five percent a week. That’s a stretch ambition, not a sane weekly bot KPI. Use controlled size and compound. Process first.",
+    vo: "A fixed return target is a stretch ambition, not a measurement of the bot. Use controlled size. Process first.",
     cta: "Risk-first stack — link in bio",
   },
   {
