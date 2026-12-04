@@ -11,7 +11,6 @@ import {
   Loader2,
   Share2,
   Wallet,
-  CreditCard,
 } from "lucide-react";
 
 interface ReferralPayload {
@@ -80,27 +79,10 @@ export function InviteEarnPanel() {
     }
   }
 
-  async function applyCredit() {
-    setBusy(true);
-    setMessage("");
-    try {
-      const res = await fetch("/api/referrals/apply-credit", { method: "POST" });
-      const json = await res.json();
-      if (res.ok) {
-        setMessage(json.message ?? "Credit applied");
-        await load();
-      } else {
-        setMessage(json.error ?? "Could not apply credit");
-      }
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function requestPaypal() {
     if (
       !window.confirm(
-        "Request a manual PayPal cash-out of your promotional credit? Premium credit (Stripe invoice credit) is safer and preferred. Continue only if you have at least the minimum balance."
+        "Request a manual PayPal cash-out of your promotional credit? Continue only if you have at least the minimum balance."
       )
     ) {
       return;
@@ -157,11 +139,11 @@ export function InviteEarnPanel() {
           <strong className="text-emerald-400">
             {data.config.rewardFormatted}
           </strong>{" "}
-          in <strong className="text-slate-300">promotional Premium credit</strong>{" "}
-          when someone you invite becomes a paid Premium member. Credits prefer
-          Stripe invoice balance (not cash wages). Optional PayPal cash-out only
-          after {data.config.paypalMinFormatted} credit — manual review, no
-          contractor relationship.
+          in <strong className="text-slate-300">promotional credit</strong>{" "}
+          when someone you invite becomes a paid Premium member. The balance
+          stays on your account. PayPal cash-out is available only after{" "}
+          {data.config.paypalMinFormatted} — manual review, no contractor
+          relationship.
         </p>
       </div>
 
@@ -221,23 +203,18 @@ export function InviteEarnPanel() {
         <Card>
           <CardHeader>
             <h3 className="flex items-center gap-2 font-mono text-sm font-semibold text-slate-200">
-              <CreditCard className="h-4 w-4 text-cyan-400" />
-              Apply to Premium (recommended)
+              <Gift className="h-4 w-4 text-cyan-400" />
+              Credit on your account
             </h3>
             <p className="text-xs text-slate-500">
-              Moves promotional credit to your Stripe customer balance for future
-              Premium invoices. No cash, no PayPal, simplest path.
+              Available credit stays on your account. It is not applied to a
+              card processor. Cash out through PayPal once you reach the minimum.
             </p>
           </CardHeader>
           <CardContent>
-            <Button
-              variant="primary"
-              size="sm"
-              disabled={busy || data.creditCents <= 0}
-              onClick={() => void applyCredit()}
-            >
-              {busy ? "Working…" : `Apply ${data.creditFormatted} to Premium`}
-            </Button>
+            <p className="font-mono text-sm text-slate-300">
+              Available {data.creditFormatted}
+            </p>
             {data.creditCents <= 0 && (
               <p className="mt-2 font-mono text-[10px] text-slate-600">
                 No available credit yet. Rewards unlock {data.config.holdDays}{" "}
@@ -255,8 +232,7 @@ export function InviteEarnPanel() {
             </h3>
             <p className="text-xs text-slate-500">
               Only when credit reaches {data.config.paypalMinFormatted}. Manual
-              admin PayPal — promotional goodwill, not employment. Prefer Premium
-              credit when possible.
+              admin PayPal — promotional goodwill, not employment.
             </p>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -327,9 +303,9 @@ export function InviteEarnPanel() {
       <p className="font-mono text-[10px] leading-relaxed text-slate-600">
         Program terms: Rewards are promotional account credits for paid Premium
         referrals only (not free signups). A {data.config.holdDays}-day hold
-        applies. Self-referrals and abuse may be voided. Premium credit via
-        Stripe is the default. PayPal cash-outs are optional, manual, and may be
-        declined. Not a job, partnership, or contractor engagement. Tax treatment
+        applies. Self-referrals and abuse may be voided. Credit stays on your
+        account until you request a PayPal cash-out. Cash-outs are manual and
+        may be declined. Not a job, partnership, or contractor engagement. Tax treatment
         of any cash you request is your responsibility if required in your
         jurisdiction.
       </p>

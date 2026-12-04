@@ -45,7 +45,8 @@ export function validateCoreProductionEnv(): EnvValidationResult {
     DATABASE_URL: process.env.DATABASE_URL,
     NEXTAUTH_SECRET:
       process.env.NEXTAUTH_SECRET ?? process.env.JWT_SECRET,
-    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+    WHOP_API_KEY: process.env.WHOP_API_KEY,
+    WHOP_WEBHOOK_SECRET: process.env.WHOP_WEBHOOK_SECRET,
   };
 
   const missing = Object.entries(required)
@@ -67,32 +68,6 @@ export function validateCoreProductionEnv(): EnvValidationResult {
       valid: false,
       missing: ["NEXTAUTH_SECRET"],
       message: `NEXTAUTH_SECRET must be at least ${MIN_AUTH_SECRET_LENGTH} characters in production`,
-    };
-  }
-
-  return { valid: true, missing: [], message: null };
-}
-
-export function validateStripeWebhookEnv(): EnvValidationResult {
-  if (!isProduction()) {
-    return { valid: true, missing: [], message: null };
-  }
-
-  const required: Record<string, string | undefined> = {
-    STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
-    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
-    DATABASE_URL: process.env.DATABASE_URL,
-  };
-
-  const missing = Object.entries(required)
-    .filter(([, value]) => !value || value.trim() === "")
-    .map(([key]) => key);
-
-  if (missing.length > 0) {
-    return {
-      valid: false,
-      missing,
-      message: `Stripe webhook misconfigured. Missing: ${missing.join(", ")}`,
     };
   }
 

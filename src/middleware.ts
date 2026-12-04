@@ -204,7 +204,7 @@ export async function middleware(request: NextRequest) {
   if (
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/custom-bot") ||
-    pathname.startsWith("/api/webhooks/stripe") ||
+    pathname.startsWith("/api/webhooks/whop") ||
     pathname.startsWith("/api/webhooks/resend") ||
     pathname.startsWith("/api/webhooks/tradingview") ||
     pathname.startsWith("/api/arsenal/request") ||

@@ -16,7 +16,7 @@ function emailShell(body: string): string {
 }
 
 /**
- * Sent when Premium is officially granted (admin override or Stripe sync).
+ * Sent when Premium is officially granted (admin override or Whop membership sync).
  * Clear "you're in" email — not the day-1 playbook drip.
  */
 export async function sendPremiumAccessConfirmation(params: {

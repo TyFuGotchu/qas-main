@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { createSessionToken, jsonWithSession } from "@/lib/auth";
+import { getFreshSession } from "@/lib/access-control";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const user = await getSession();
+  const user = await getFreshSession();
   if (!user) {
     return NextResponse.json({ user: null }, { status: 401 });
   }
-  return NextResponse.json({ user });
+  const token = await createSessionToken(user);
+  return jsonWithSession({ user }, token);
 }

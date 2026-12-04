@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { createSessionToken, jsonWithSession } from "@/lib/auth";
 import { toUserSession } from "@/lib/session-user";
+import { syncUserPremiumFromWhop } from "@/lib/whop-membership";
 import { triggerProfileSetupReminder } from "@/lib/email/profile-reminder";
 import { normalizeEmail } from "@/lib/security/origin";
 import {
@@ -83,7 +84,12 @@ export async function POST(request: NextRequest) {
 
     recordLoginAttempt(request, normalizedEmail, true);
 
-    const sessionUser = toUserSession(user);
+    await syncUserPremiumFromWhop(user.id, { force: true });
+    const freshUser = await prisma.user.findUnique({
+      where: { id: user.id },
+      include: { traderProfile: { select: { profileComplete: true } } },
+    });
+    const sessionUser = toUserSession(freshUser ?? user);
 
     if (sessionUser.onboardingComplete && !sessionUser.profileComplete) {
       void triggerProfileSetupReminder({

@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { getStripe } from "@/lib/stripe";
 import { isPremiumTier } from "@/lib/tiers";
 import type { AccountTier } from "@/types";
 
@@ -118,7 +117,6 @@ export async function unlockMaturedRewards(userId: string): Promise<number> {
  */
 export async function awardReferralOnPaidPremium(params: {
   paidUserId: string;
-  stripeSessionId?: string | null;
 }): Promise<{ awarded: boolean; reason: string }> {
   const paidUser = await prisma.user.findUnique({
     where: { id: params.paidUserId },
@@ -188,100 +186,12 @@ export async function awardReferralOnPaidPremium(params: {
       amountCents: REFERRAL_REWARD_CENTS,
       status: "pending",
       availableAt,
-      stripeSessionId: params.stripeSessionId ?? null,
+      stripeSessionId: null,
       note: "Promotional Premium credit — paid referred member",
     },
   });
 
   return { awarded: true, reason: "created" };
-}
-
-/**
- * Apply promotional credit to Stripe customer balance (future invoices).
- * Not a contractor payment — billing credit only.
- */
-export async function applyReferralCreditToStripe(params: {
-  userId: string;
-  amountCents?: number;
-}): Promise<{ ok: boolean; error?: string; appliedCents?: number }> {
-  await unlockMaturedRewards(params.userId);
-
-  const user = await prisma.user.findUnique({
-    where: { id: params.userId },
-    select: {
-      id: true,
-      referralCreditCents: true,
-      stripeCustomerId: true,
-      email: true,
-    },
-  });
-
-  if (!user) return { ok: false, error: "User not found" };
-  if (user.referralCreditCents <= 0) {
-    return { ok: false, error: "No promotional credit available" };
-  }
-  if (!user.stripeCustomerId) {
-    return {
-      ok: false,
-      error:
-        "No Stripe customer on file yet. Subscribe to Premium once, then apply credit to your next invoice — or keep credit until then.",
-    };
-  }
-
-  const amount = Math.min(
-    params.amountCents ?? user.referralCreditCents,
-    user.referralCreditCents
-  );
-  if (amount <= 0) return { ok: false, error: "Invalid amount" };
-
-  try {
-    const stripe = getStripe();
-    // Negative amount on customer balance = credit toward future invoices
-    await stripe.customers.createBalanceTransaction(user.stripeCustomerId, {
-      amount: -amount,
-      currency: "usd",
-      description: "Quicksilver referral promotional credit",
-      metadata: {
-        type: "referral_promo_credit",
-        user_id: user.id,
-      },
-    });
-  } catch (err) {
-    console.error("[referrals] Stripe balance credit failed:", err);
-    return {
-      ok: false,
-      error:
-        err instanceof Error
-          ? err.message
-          : "Could not apply credit in Stripe",
-    };
-  }
-
-  await prisma.$transaction(async (tx) => {
-    await tx.user.update({
-      where: { id: user.id },
-      data: { referralCreditCents: { decrement: amount } },
-    });
-
-    const available = await tx.referralReward.findMany({
-      where: { referrerId: user.id, status: "available" },
-      orderBy: { createdAt: "asc" },
-    });
-
-    let remaining = amount;
-    for (const reward of available) {
-      if (remaining <= 0) break;
-      if (reward.amountCents <= remaining) {
-        await tx.referralReward.update({
-          where: { id: reward.id },
-          data: { status: "applied_to_premium", appliedAt: new Date() },
-        });
-        remaining -= reward.amountCents;
-      }
-    }
-  });
-
-  return { ok: true, appliedCents: amount };
 }
 
 export async function requestPaypalPayout(params: {
@@ -305,7 +215,7 @@ export async function requestPaypalPayout(params: {
   if (user.referralCreditCents < REFERRAL_PAYPAL_MIN_CENTS) {
     return {
       ok: false,
-      error: `PayPal cash-out requires at least ${formatCents(REFERRAL_PAYPAL_MIN_CENTS)} in promotional credit. Until then, apply credit toward Premium (recommended).`,
+      error: `PayPal cash-out requires at least ${formatCents(REFERRAL_PAYPAL_MIN_CENTS)} in promotional credit. The balance stays on your account until then.`,
     };
   }
 

@@ -20,6 +20,7 @@ import {
   generateReferralCode,
   resolveReferrerIdByCode,
 } from "@/lib/referrals";
+import { syncUserPremiumFromWhop } from "@/lib/whop-membership";
 
 const REGISTER_LIMIT = 5;
 const REGISTER_WINDOW_MS = 15 * 60 * 1000;
@@ -135,7 +136,11 @@ export async function POST(request: NextRequest) {
       /* non-fatal */
     }
 
-    const sessionUser = toUserSession(user);
+    await syncUserPremiumFromWhop(user.id, { force: true });
+    const freshUser = await prisma.user.findUnique({
+      where: { id: user.id },
+    });
+    const sessionUser = toUserSession(freshUser ?? user);
     const token = await createSessionToken(sessionUser);
 
     return jsonWithSession({ user: sessionUser }, token);

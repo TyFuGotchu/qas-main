@@ -67,7 +67,7 @@ function basePromoFaqs(context: string): { question: string; answer: string }[] 
  },
  {
  question: `How do I subscribe for ${context}?`,
- answer: `Click Subscribe on this page to open Stripe checkout and unlock Premium instantly — the full ${PROP_FIRM_CHALLENGE_DAYS}-day prop firm playbook, all ${TOOL_COUNT} planning engines, Chart Academy, TradeLocker bot, and priority email support.`,
+ answer: `Click Subscribe on this page to open Whop checkout and unlock Premium instantly — the full ${PROP_FIRM_CHALLENGE_DAYS}-day prop firm playbook, all ${TOOL_COUNT} planning engines, Chart Academy, TradeLocker bot, and priority email support.`,
  },
  {
  question: "What does Premium include?",

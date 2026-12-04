@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { toUserSession } from "@/lib/session-user";
 import { canAccessToolsBySubscription } from "@/lib/tiers";
+import { syncUserPremiumFromWhop } from "@/lib/whop-membership";
 import type { UserSession } from "@/types";
 
 export async function getFreshSession(): Promise<UserSession | null> {
@@ -10,6 +11,7 @@ export async function getFreshSession(): Promise<UserSession | null> {
   if (!jwtSession) return null;
 
   try {
+    await syncUserPremiumFromWhop(jwtSession.id);
     const dbUser = await prisma.user.findUnique({
       where: { id: jwtSession.id },
       include: { traderProfile: { select: { profileComplete: true } } },

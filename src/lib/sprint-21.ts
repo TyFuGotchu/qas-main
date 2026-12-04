@@ -16,7 +16,7 @@ export const SPRINT_DAILY = [
       "Post arsenal video or 1 Reel + 1 X with /quant-protocol AND /challenge-kit",
       "Reply same-day to every inbound (bot request, support, DMs)",
       "Send kit offer to people who said price is the blocker for Premium",
-      "Confirm Railway green + Stripe Premium checkout works",
+      "Confirm Railway green + Whop Quant checkout opens",
       "If someone asks where to trade: E8 Markets is the exclusive prop firm. Then ask bots vs manual. Brokers (HeroFX / Risen FX) are live-account options only.",
     ],
   },

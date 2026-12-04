@@ -104,8 +104,8 @@ export function AdminReferralsPanel() {
         </h3>
         <p className="mt-1 font-mono text-xs text-slate-500">
           $5 promotional Premium credit per paid invite. PayPal requests only
-          above $25 — pay offline, then mark paid. Prefer users applying credit
-          to Stripe (no tax ops).
+          above $25 — pay offline, then mark paid. Credit stays on the account
+          until a PayPal cash-out. It is not applied to a card processor.
         </p>
       </div>
 

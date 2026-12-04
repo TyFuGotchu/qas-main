@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-import { getSession } from "@/lib/auth";
+import { getFreshSession } from "@/lib/access-control";
 import { canAccessBot } from "@/lib/tiers";
 import { MARKET_SYMBOLS } from "@/lib/market-data/symbols";
 import type { MarketSymbol } from "@/lib/market-data/types";
@@ -22,7 +22,7 @@ function parseAsset(value: string | null): MarketSymbol | null {
 }
 
 export async function GET(request: NextRequest) {
-  const session = await getSession();
+  const session = await getFreshSession();
   if (!session) {
     return new Response("Unauthorized", { status: 401 });
   }
