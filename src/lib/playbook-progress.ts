@@ -131,7 +131,7 @@ export function serializePlaybookProgress(
     lastActiveAt: progress.lastActiveAt.toISOString(),
     dayPlan,
     dayTools: getDayToolLinks(progress.currentDay),
-    guideHref: "/guides/prop-firm-one-week",
+    guideHref: "/prop-firm-trading",
     totalDays: PLAYBOOK_TOTAL_DAYS,
   };
 }

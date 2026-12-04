@@ -23,8 +23,8 @@ export function socialLink(
   return url.toString();
 }
 
-export const SOCIAL_PRIMARY_PATH = "/quant-protocol";
-export const SOCIAL_PLAYBOOK_PATH = "/launch";
+export const SOCIAL_PRIMARY_PATH = "/tradelocker-trading-bot";
+export const SOCIAL_PLAYBOOK_PATH = "/prop-firm-trading";
 
 export const SOCIAL_LINKS = {
   quantX: socialLink(SOCIAL_PRIMARY_PATH, "x", "full_stack_push"),

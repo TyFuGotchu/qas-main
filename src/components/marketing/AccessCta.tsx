@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TrackedExternalLink } from "@/components/seo/TrackedExternalLink";
 import { WHOP_LINKS } from "@/lib/whop";
 import { ACCESS_PRICE } from "@/lib/site-ia";
 
@@ -13,8 +14,8 @@ export function AccessCta({
   href?: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={CLASS_NAME}>
+    <TrackedExternalLink href={href} eventName="whop_store_click" className={CLASS_NAME}>
       {children}
-    </a>
+    </TrackedExternalLink>
   );
 }

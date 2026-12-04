@@ -3,7 +3,7 @@ import { SUPPORT_EMAIL } from "@/lib/support";
 const SITE_URL = "https://quicksilveralgo.com";
 const LOGIN = `${SITE_URL}/login`;
 const PRICING = `${SITE_URL}/pricing`;
-const BOT = `${SITE_URL}/bot`;
+const BOT = `${SITE_URL}/tradelocker-trading-bot`;
 
 export interface BulkEmailTemplate {
   id: string;
@@ -162,4 +162,4 @@ export function getBulkEmailTemplate(id: string): BulkEmailTemplate | undefined 
   return BULK_EMAIL_TEMPLATES.find((t) => t.id === id);
 }
 
-export const QUANT_PROTOCOL_LANDING_PATH = "/bot";
+export const QUANT_PROTOCOL_LANDING_PATH = "/tradelocker-trading-bot";

@@ -100,12 +100,12 @@ export default async function AdminSocialKitPage() {
       <Section id="links" title="2. Links (UTM ready)">
         <p className="text-sm text-slate-500">
           Default share page:{" "}
-          <Link href="/quant-protocol" className="text-cyan-400 hover:underline">
-            /quant-protocol
+          <Link href="/tradelocker-trading-bot" className="text-cyan-400 hover:underline">
+            /tradelocker-trading-bot
           </Link>
-          . Playbook posts can use{" "}
-          <Link href="/launch" className="text-cyan-400 hover:underline">
-            /launch
+          . Prop firm posts can use{" "}
+          <Link href="/prop-firm-trading" className="text-cyan-400 hover:underline">
+            /prop-firm-trading
           </Link>
           .
         </p>

@@ -30,7 +30,7 @@ export async function sendPremiumAccessConfirmation(params: {
   const botsUrl = `${SITE_URL}/dashboard/trading-bots`;
   const playbookUrl = `${SITE_URL}/dashboard/playbook`;
   const toolsUrl = `${SITE_URL}/dashboard/tools`;
-  const quantUrl = `${SITE_URL}/quant-protocol`;
+  const quantUrl = `${SITE_URL}/tradelocker-trading-bot`;
 
   const html = emailShell(`
     <p style="color:#00e5ff;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px;">Access confirmed</p>

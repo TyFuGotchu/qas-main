@@ -18,11 +18,27 @@ const nextConfig = {
     instrumentationHook: true,
   },
   async redirects() {
+    const bot = "/tradelocker-trading-bot";
+    const prop = "/prop-firm-trading";
+    const moved = (source, destination) => ({
+      source,
+      destination,
+      statusCode: 301,
+    });
     return [
-      { source: "/quant-protocol", destination: "/bot", permanent: true },
-      { source: "/quant-protocol/:path*", destination: "/bot", permanent: true },
-      { source: "/faq", destination: "/legal", permanent: true },
-      { source: "/faq/:path*", destination: "/legal", permanent: true },
+      moved("/bot", bot),
+      moved("/bot/:path*", bot),
+      moved("/quant-protocol", bot),
+      moved("/quant-protocol/:path*", bot),
+      moved("/prop-firm", prop),
+      moved("/prop-firm/:path*", prop),
+      moved("/launch", prop),
+      moved("/launch/:path*", prop),
+      moved("/challenge-kit", prop),
+      moved("/challenge-kit/:path*", prop),
+      moved("/guides/pillar/ultimate-7-day-prop-firm-playbook", prop),
+      moved("/guides/pillar/mathematical-prop-firm-model", prop),
+      moved("/guides/prop-firm-one-week", prop),
     ];
   },
   async rewrites() {

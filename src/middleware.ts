@@ -3,21 +3,9 @@ import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 import { type AccountTier, type SubscriptionTier } from "@/types";
 import { getAuthSecret, validateCoreProductionEnv } from "@/lib/env";
+import { PUBLIC_CONTENT_PREFIXES } from "@/lib/seo/public-paths";
 
-const PUBLIC_ROUTES = [
-  "/",
-  "/bot",
-  "/pricing",
-  "/login",
-  "/register",
-  "/forgot-password",
-  "/reset-password",
-  "/support",
-  "/legal",
-  "/terms",
-  "/privacy",
-  "/refund",
-];
+const PUBLIC_ROUTES = ["/", ...PUBLIC_CONTENT_PREFIXES];
 
 const RETIRED_PUBLIC_PREFIXES = [
   "/desk",

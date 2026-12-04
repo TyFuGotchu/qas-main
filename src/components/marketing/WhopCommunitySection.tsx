@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { TrackedExternalLink } from "@/components/seo/TrackedExternalLink";
 import { COMMUNITY_BENEFITS, WHOP_LINKS } from "@/lib/whop";
 
 const LINK_CLASS =
@@ -19,23 +21,26 @@ export function WhopCommunitySection() {
         ))}
       </ul>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a
+        <TrackedExternalLink
           href={WHOP_LINKS.store}
-          target="_blank"
-          rel="noopener noreferrer"
+          eventName="whop_store_click"
           className={LINK_CLASS}
         >
           Join the community
-        </a>
-        <a
+        </TrackedExternalLink>
+        <TrackedExternalLink
           href={WHOP_LINKS.propFirmProtocol}
-          target="_blank"
-          rel="noopener noreferrer"
+          eventName="prop_firm_protocol_click"
           className={LINK_CLASS}
         >
           Get the free Prop Firm Protocol on Whop
-        </a>
+        </TrackedExternalLink>
       </div>
+      <p className="mt-6 text-sm text-[#9AA3B2]">
+        <Link href="/affiliates" className="text-[#7FE7DC] hover:underline">
+          Earn 30% recurring as an affiliate
+        </Link>
+      </p>
     </section>
   );
 }

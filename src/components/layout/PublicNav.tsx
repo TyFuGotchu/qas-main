@@ -45,7 +45,7 @@ export function PublicNav() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-3 lg:flex xl:gap-4">
             {navLinks.map((link) =>
               link.external ? (
                 <a
@@ -53,7 +53,7 @@ export function PublicNav() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[13px] tracking-tight text-[#9AA3B2] transition-colors hover:text-[#F3F5F7]"
+                  className="text-[12px] tracking-tight text-[#9AA3B2] transition-colors hover:text-[#F3F5F7] xl:text-[13px]"
                 >
                   {link.label}
                 </a>
@@ -62,7 +62,7 @@ export function PublicNav() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-[13px] tracking-tight transition-colors",
+                    "text-[12px] tracking-tight transition-colors xl:text-[13px]",
                     isNavLinkActive(pathname, link.href, link.external)
                       ? "text-[#7FE7DC]"
                       : "text-[#9AA3B2] hover:text-[#F3F5F7]"
@@ -84,7 +84,7 @@ export function PublicNav() {
             ) : null}
             <button
               type="button"
-              className="rounded-lg border border-slate-700/50 p-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 md:hidden"
+              className="rounded-lg border border-slate-700/50 p-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 lg:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((open) => !open)}
@@ -97,7 +97,7 @@ export function PublicNav() {
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
+        <div className="fixed inset-0 z-40 lg:hidden">
           <button
             type="button"
             aria-label="Close menu"

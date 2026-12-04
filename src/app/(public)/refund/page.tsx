@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDraft } from "@/components/legal/LegalDraft";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/support";
 import { WHOP_LINKS } from "@/lib/whop";
 
-export const metadata: Metadata = {
-  title: "Refund Policy",
-  description:
-    "Quicksilver purchases and billing are handled through Whop. This site does not charge cards. Draft for owner review.",
-  alternates: { canonical: "/refund" },
-};
+const TITLE = "Refund Policy | Quicksilver Algo";
+const DESCRIPTION =
+  "Quicksilver purchases and billing are handled through Whop. This site does not charge cards. Draft for owner review.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/refund",
+});
 
 export default function RefundPage() {
   return (
-    <LegalDraft title="Refund Policy">
+    <LegalDraft
+      title="Refund Policy"
+      crumbs={[
+        { name: "Home", path: "/" },
+        { name: "Refunds", path: "/refund" },
+      ]}
+    >
       <p>Last updated December 4, 2026. Draft for owner review.</p>
       <p>
         Quicksilver Algo Systems sells education and software. It is not

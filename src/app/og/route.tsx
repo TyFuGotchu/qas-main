@@ -19,6 +19,10 @@ const VARIANTS = new Set<OgImageVariant>([
  * https://quicksilveralgo.com/og?v=quant-protocol
  */
 export async function GET(request: NextRequest) {
+  const title = request.nextUrl.searchParams.get("title")?.replace(/\s+/g, " ").trim();
+  if (title) {
+    return createOgImageResponse({ title: title.slice(0, 80) });
+  }
   const v = request.nextUrl.searchParams.get("v") ?? "default";
   const variant = VARIANTS.has(v as OgImageVariant)
     ? (v as OgImageVariant)

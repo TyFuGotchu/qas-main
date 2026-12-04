@@ -11,7 +11,7 @@ const SITE_URL =
   "https://quicksilveralgo.com";
 
 const CHECKOUT = ACCESS_CHECKOUT_URL;
-const BOT_URL = `${SITE_URL}/bot`;
+const BOT_URL = `${SITE_URL}/tradelocker-trading-bot`;
 
 const DRIP_STEPS = [
   {

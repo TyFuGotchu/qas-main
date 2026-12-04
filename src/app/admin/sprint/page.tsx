@@ -12,7 +12,6 @@ import {
   SPRINT_MATH,
 } from "@/lib/sprint-21";
 import {
-  CHALLENGE_KIT_PATH,
   CHALLENGE_KIT_PDF,
   CHALLENGE_KIT_PRICE,
   getChallengeKitCheckoutUrl,
@@ -53,9 +52,9 @@ export default async function AdminSprintPage() {
           ))}
         </ul>
         <p className="mt-4 font-mono text-xs text-slate-500">
-          Kit landing:{" "}
-          <Link href={CHALLENGE_KIT_PATH} className="text-cyan-400">
-            {CHALLENGE_KIT_PATH}
+          Prop firm trading:{" "}
+          <Link href="/prop-firm-trading" className="text-cyan-400">
+            /prop-firm-trading
           </Link>
           <br />
           PDF file (send after payment until checkout URL is set):{" "}

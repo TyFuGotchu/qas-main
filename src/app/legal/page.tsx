@@ -1,18 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ACCESS_PRICE, LEGAL_FOOTER } from "@/lib/site-ia";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/support";
 
-export const metadata: Metadata = {
-  title: "Legal",
-  description:
-    "Quicksilver Quant Protocol is educational software for TradeLocker. High risk. No guarantees of profit. Quicksilver is not a broker or prop firm.",
-  alternates: { canonical: "/legal" },
-};
+const TITLE = "Legal | Quicksilver Algo";
+const DESCRIPTION =
+  "Quicksilver Quant Protocol is educational software for TradeLocker. High risk. No guarantees of profit. Quicksilver is not a broker or prop firm.";
+const CRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Legal", path: "/legal" },
+];
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/legal",
+});
 
 export default function LegalPage() {
   return (
     <article>
+      <JsonLdScript data={breadcrumbJsonLd(CRUMBS)} />
+      <Breadcrumbs items={CRUMBS} />
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">Legal</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#F3F5F7]">Legal</h1>
       <div className="mt-6 space-y-4 text-base leading-relaxed text-[#C9C2D6]">
@@ -39,8 +52,8 @@ export default function LegalPage() {
             {SUPPORT_EMAIL}
           </a>
           . See also the{" "}
-          <Link href="/bot" className="text-[#7FE7DC] hover:underline">
-            bot
+          <Link href="/tradelocker-trading-bot" className="text-[#7FE7DC] hover:underline">
+            TradeLocker trading bot
           </Link>{" "}
           and{" "}
           <Link href="/pricing" className="text-[#7FE7DC] hover:underline">

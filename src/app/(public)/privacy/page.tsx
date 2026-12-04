@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDraft } from "@/components/legal/LegalDraft";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/support";
 import { WHOP_LINKS } from "@/lib/whop";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How Quicksilver Algo handles account data. Card payments are handled by Whop. Draft for owner review.",
-  alternates: { canonical: "/privacy" },
-};
+const TITLE = "Privacy Policy | Quicksilver Algo";
+const DESCRIPTION =
+  "How Quicksilver Algo handles account data on this site. Card payments and billing are handled by Whop. Draft for owner review.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <LegalDraft title="Privacy Policy">
+    <LegalDraft
+      title="Privacy Policy"
+      crumbs={[
+        { name: "Home", path: "/" },
+        { name: "Privacy", path: "/privacy" },
+      ]}
+    >
       <p>Last updated December 4, 2026. Draft for owner review.</p>
       <p>
         Quicksilver Algo Systems operates quicksilveralgo.com. This policy

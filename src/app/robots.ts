@@ -6,35 +6,24 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.co
  * Keep crawl rules simple. Explicit Allow lists without a root allow can confuse
  * some bots; default-allow + targeted disallow is the standard SEO pattern.
  */
+/**
+ * Block private app areas only. Do not disallow URLs that should be seen as
+ * 301 or 410. Google has to crawl those to drop them or follow the redirect.
+ */
 const DISALLOW = [
   "/api/",
   "/admin",
   "/admin/",
   "/dashboard",
   "/dashboard/",
+  "/account",
+  "/account/",
   "/onboarding",
   "/onboarding/",
   "/login",
   "/register",
   "/forgot-password",
   "/reset-password",
-  "/desk",
-  "/tournaments",
-  "/arsenal",
-  "/firms",
-  "/copy",
-  "/launch",
-  "/e8",
-  "/e8-execution-center",
-  "/guides",
-  "/lessons",
-  "/learn",
-  "/solutions",
-  "/offers",
-  "/tools",
-  "/prop-firm",
-  "/challenge-kit",
-  "/guarantee",
 ];
 
 export default function robots(): MetadataRoute.Robots {

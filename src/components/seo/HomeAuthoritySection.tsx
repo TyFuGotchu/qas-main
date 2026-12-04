@@ -49,20 +49,14 @@ export function HomeAuthoritySection() {
         </div>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-mono text-xs">
-          <Link href="/quant-protocol" className="text-cyan-400 hover:underline">
-            Quant Protocol access →
+          <Link href="/tradelocker-trading-bot" className="text-cyan-400 hover:underline">
+            TradeLocker trading bot →
           </Link>
-          <Link href="/launch" className="text-cyan-400 hover:underline">
-            7-Day Playbook →
+          <Link href="/prop-firm-trading" className="text-cyan-400 hover:underline">
+            Prop firm trading rules →
           </Link>
-          <Link href="/prop-firm" className="text-cyan-400 hover:underline">
-            Prop firm guides →
-          </Link>
-          <Link
-            href="/guides/break-of-structure"
-            className="text-cyan-400 hover:underline"
-          >
-            Break of structure →
+          <Link href="/strategies" className="text-cyan-400 hover:underline">
+            Strategies →
           </Link>
         </div>
 

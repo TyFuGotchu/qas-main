@@ -3,8 +3,7 @@
  * Keep this list short and high-quality — authority over volume.
  */
 
-import { TOOL_COUNT } from "@/lib/tools-registry";
-import { CHART_ACADEMY_STATS } from "@/lib/premium-includes";
+
 
 /** Bump when money-page content materially improves (sitemap + schema freshness). */
 export const SEO_RECOVERY_REFRESHED = "2026-08-29";
@@ -26,68 +25,49 @@ export const MONEY_PAGES: MoneyPageLink[] = [
     priority: "core",
   },
   {
-    href: "/firms/e8",
-    title: "E8 Markets on Quicksilver",
-    description:
-      "Optional E8 firm pack: rule maps, presets, hard flatten, Direct Signup. Not required to use the Desk.",
-    priority: "core",
-  },
-  {
-    href: "/quant-protocol",
+    href: "/tradelocker-trading-bot",
     title: "Quicksilver Quant Protocol",
     description:
-      "TradeLocker bot access via Premium Quant — desktop required, full prop-aware stack.",
+      "TradeLocker algo trading bot. Desktop required. $199/month or $1,499 for 12 months on Whop.",
     priority: "core",
   },
   {
-    href: "/launch",
-    title: "7-Day Prop Firm Playbook",
+    href: "/prop-firm-trading",
+    title: "Prop firm trading rules",
     description:
-      "Day-by-day challenge plan with profit caps, consistency rules, and tracker.",
+      "Daily loss, drawdown, and position size for automated trading. No pass guarantee.",
     priority: "core",
   },
   {
-    href: "/prop-firm",
-    title: "Prop firm challenge guides",
+    href: "/prop-firm-trading/daily-loss-limits",
+    title: "Daily loss limits",
     description:
-      "FTMO, Apex, FundedNext, Topstep and more — pass cleanly with structure and risk math.",
+      "How a daily loss cap ends a session. Generic rules. No firm list and no pass promise.",
     priority: "core",
   },
   {
-    href: "/guides/pillar/ultimate-7-day-prop-firm-playbook",
-    title: "Ultimate 7-day prop firm playbook (pillar)",
-    description: "Canonical long-form prop firm execution playbook.",
-    priority: "core",
-  },
-  {
-    href: "/guides/pillar/mathematical-prop-firm-model",
-    title: "Mathematical model for prop firm success",
-    description: "Consistency math, Monte Carlo thinking, and risk equations.",
-    priority: "core",
-  },
-  {
-    href: "/guides/break-of-structure",
-    title: "Break of structure (BOS)",
-    description: "What BOS means, BOS vs sweep, and how to trade the retest.",
+    href: "/strategies",
+    title: "Strategies",
+    description: "SuperTrend, sessions, and levels. Education only. No signals.",
     priority: "learn",
   },
   {
-    href: "/tools",
-    title: "Trading tools",
-    description: `Risk Matrix, Prop Survival, Edge Confluence, and ${TOOL_COUNT} planning engines.`,
+    href: "/markets",
+    title: "Markets",
+    description: "NAS100, US30, gold, silver, USDCAD, and US Oil.",
+    priority: "learn",
+  },
+  {
+    href: "/academy",
+    title: "Quicksilver Academy",
+    description: "The course on Whop. Education only. No fake ratings.",
+    priority: "learn",
+  },
+  {
+    href: "/affiliates",
+    title: "Affiliate program",
+    description: "30% recurring while the referred member stays subscribed. No income promise.",
     priority: "core",
-  },
-  {
-    href: "/lessons",
-    title: "Chart Academy lessons",
-    description: `${CHART_ACADEMY_STATS.lessonCount} structured lessons on structure, price action, and execution.`,
-    priority: "learn",
-  },
-  {
-    href: "/solutions",
-    title: "Free trading demos",
-    description: "Interactive risk, RR, and consistency demos — free preview.",
-    priority: "learn",
   },
   {
     href: "/faq",
@@ -111,11 +91,6 @@ export const HOMEPAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: "Is the 7-day playbook a guaranteed pass?",
     answer: `No. It is a day-by-day framework: profit caps so no single day becomes more than ~20% of total profit where that rule applies, fixed risk, and a tracker. You can still lose. Confirm your firm’s current rules.`,
-  },
-  {
-    question: "What does break of structure (BOS) mean in trading?",
-    answer:
-      "BOS means price closes beyond a prior swing high or low in the direction of the existing trend — a continuation structure signal. See our free Break of Structure guide for bullish vs bearish BOS and retest entries.",
   },
   {
     question: "How much is Premium Quant?",
@@ -148,10 +123,10 @@ export const HOMEPAGE_AUTHORITY_BLOCKS: {
     ],
   },
   {
-    heading: "Chart structure education traders actually search for",
+    heading: "What the public pages cover",
     paragraphs: [
-      "Break of structure (BOS), market structure, Fibonacci, and CFD/forex chart reading are covered in Chart Academy and free public guides. The BOS guide answers high-intent queries in plain language with retest workflow — then links into lessons and Premium tools for execution.",
-      "Educational content only. Nothing here is financial advice or a promise of profits. Prop firms set their own rules; always verify your firm’s current challenge terms.",
+      "The public cluster is the TradeLocker bot, prop-account risk rules, SuperTrend and session strategy notes, and the six markets Quant Protocol is built around. Old chart-pattern guides were removed. They are not linked from here.",
+      "Educational content only. Nothing here is financial advice or a promise of profits. Results are not guaranteed.",
     ],
   },
 ];

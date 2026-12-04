@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CustomBotInquiryForm } from "@/components/marketing/CustomBotInquiryForm";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { TrackedExternalLink } from "@/components/seo/TrackedExternalLink";
 import { catalogJsonLd } from "@/lib/seo/catalog-json-ld";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { LEGAL_FOOTER } from "@/lib/site-ia";
-import { PRICE_META, PRICES, WHOP_LINKS } from "@/lib/whop";
+import { PRICES, WHOP_LINKS } from "@/lib/whop";
 
 const TITLE = "Pricing | Quicksilver Quant Protocol";
-const DESCRIPTION = PRICE_META;
+const DESCRIPTION =
+  "Quant Protocol is $199/month or $1,499 for 12 months. Mentorship is $179/week. Bundle is $297. Custom bots start at $349.";
+
+const CRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Pricing", path: "/pricing" },
+];
 
 const OFFERS = [
   {
@@ -38,36 +47,24 @@ const OFFERS = [
   },
 ] as const;
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    "TradeLocker bot",
-    "Quicksilver Quant Protocol",
-    "TradeLocker automated trading",
-    "TradeLocker algo",
-  ],
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/pricing",
-  },
-};
+  path: "/pricing",
+  keywords: ["TradeLocker bot pricing", "Quant Protocol", "Whop"],
+});
 
 export default function PricingPage() {
   return (
     <>
       <JsonLdScript
         data={[
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Pricing", path: "/pricing" },
-          ]),
+          breadcrumbJsonLd(CRUMBS),
           catalogJsonLd(),
         ]}
       />
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        <Breadcrumbs items={CRUMBS} />
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
           Pricing
         </p>
@@ -87,16 +84,15 @@ export default function PricingPage() {
               <h2 className="text-xl font-semibold text-[#F3F5F7]">{offer.name}</h2>
               <p className="mt-2 text-2xl text-[#F3F5F7]">{offer.display}</p>
               <p className="mt-2 text-sm text-[#C9C2D6]">{offer.cadence}</p>
-              <a
+              <TrackedExternalLink
                 href={offer.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                eventName={offer.amount === 0 ? "prop_firm_protocol_click" : "whop_store_click"}
                 className="mt-5 inline-flex h-11 items-center text-sm text-[#7FE7DC] hover:underline"
               >
                 {offer.amount === 0
                   ? "Get the free Prop Firm Protocol on Whop"
                   : "Buy on Whop"}
-              </a>
+              </TrackedExternalLink>
             </section>
           ))}
 
@@ -107,12 +103,12 @@ export default function PricingPage() {
         </div>
 
         <p className="mt-8 text-sm text-[#9AA3B2]">
-          <Link href="/bot" className="text-[#7FE7DC] hover:underline">
-            TradeLocker bot
+          <Link href="/tradelocker-trading-bot" className="text-[#7FE7DC] hover:underline">
+            TradeLocker algo trading bot
           </Link>
           {" · "}
-          <Link href="/" className="text-[#7FE7DC] hover:underline">
-            Home
+          <Link href="/affiliates" className="text-[#7FE7DC] hover:underline">
+            Earn 30% recurring as an affiliate
           </Link>
         </p>
         <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">

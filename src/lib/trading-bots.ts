@@ -38,7 +38,7 @@ export const QUANT_PROTOCOL = {
   marketplaceUrl: TRADELOCKER_BOT_URL,
   dashboardPath: "/dashboard/trading-bots/quant-protocol",
   /** Public landing for the TradeLocker bot */
-  publicPath: "/bot",
+  publicPath: "/tradelocker-trading-bot",
   /**
    * TradeLocker limitation: marketplace bots (including Quant Protocol) run on
    * the desktop application only — not TradeLocker Web.

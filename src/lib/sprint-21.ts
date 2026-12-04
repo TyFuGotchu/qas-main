@@ -13,7 +13,7 @@ export const SPRINT_DAILY = [
     week: 1,
     title: "Cash + visibility",
     days: [
-      "Post arsenal video or 1 Reel + 1 X with /quant-protocol AND /challenge-kit",
+      "Post arsenal video or 1 Reel + 1 X with /tradelocker-trading-bot AND /prop-firm-trading",
       "Reply same-day to every inbound (bot request, support, DMs)",
       "Send kit offer to people who said price is the blocker for Premium",
       "Confirm Railway green + Whop Quant checkout opens",
@@ -48,11 +48,11 @@ Quick note — if $199/mo isn't the right step this week, I put the 7-day challe
 
 Daily caps, consistency math, printable tracker. $29 one-time.
 
-https://quicksilveralgo.com/challenge-kit
+https://quicksilveralgo.com/prop-firm-trading
 
 If you want the full stack (live tracker, tools, academy, Quant Protocol on TradeLocker Desktop), Premium is still here:
 
-https://quicksilveralgo.com/quant-protocol
+https://quicksilveralgo.com/tradelocker-trading-bot
 
 Reply KIT or PREMIUM and I'll send the exact next step.
 
@@ -65,9 +65,9 @@ Following up on your TradeLocker / Quicksilver request.
 
 Premium Quant is $199/mo — bot on TradeLocker Desktop + playbook + tools + academy + guidance. Not a free demo EA.
 
-How access works: https://quicksilveralgo.com/quant-protocol
+How access works: https://quicksilveralgo.com/tradelocker-trading-bot
 
-If you want the paper challenge system only: $29 kit → https://quicksilveralgo.com/challenge-kit
+If you want the paper challenge system only: $29 kit → https://quicksilveralgo.com/prop-firm-trading
 
 Reply PREMIUM or KIT.
 

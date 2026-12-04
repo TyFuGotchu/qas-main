@@ -131,7 +131,7 @@ export function HomePropModule() {
             <Link href={E8_PUBLIC_PATH}>
               <Button variant="gold">E8 Execution Center</Button>
             </Link>
-            <Link href="/launch">
+            <Link href="/prop-firm-trading">
               <Button variant="secondary">Read the Playbook</Button>
             </Link>
             <Link href={PROP_FIRM_PLAYBOOK_HREF}>
@@ -313,7 +313,7 @@ export function HomeQuantProtocol() {
           Enable Quant Protocol with Premium
         </p>
         <Link
-          href="/quant-protocol"
+          href="/tradelocker-trading-bot"
           className="mt-3 inline-block font-mono text-sm text-gold-soft hover:underline"
         >
           See Quant Protocol →

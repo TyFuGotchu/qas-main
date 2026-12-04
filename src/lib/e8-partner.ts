@@ -229,7 +229,7 @@ export const E8_OVERVIEW_CHIPS = [
   {
     id: "playbook",
     text: "Plan → execute → enforce risk → journal → review",
-    hrefPublic: "/launch",
+    hrefPublic: "/prop-firm-trading",
     hrefDash: "/dashboard/playbook",
   },
   {
@@ -246,8 +246,8 @@ export const E8_OVERVIEW_CHIPS = [
   {
     id: "quant",
     text: "Optional Quant Protocol on Premium — not the whole product",
-    hrefPublic: "/quant-protocol",
-    hrefDash: "/quant-protocol",
+    hrefPublic: "/tradelocker-trading-bot",
+    hrefDash: "/tradelocker-trading-bot",
   },
 ] as const;
 

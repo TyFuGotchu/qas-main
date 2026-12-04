@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDraft } from "@/components/legal/LegalDraft";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/support";
 import { WHOP_LINKS } from "@/lib/whop";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description:
-    "Quicksilver Algo terms. Education and software only. Not financial advice. Purchases and billing are handled through Whop.",
-  alternates: { canonical: "/terms" },
-};
+const TITLE = "Terms of Service | Quicksilver Algo";
+const DESCRIPTION =
+  "Quicksilver Algo terms. Education and software only. Not financial advice. Purchases and billing are handled through Whop.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
-    <LegalDraft title="Terms of Service">
+    <LegalDraft
+      title="Terms of Service"
+      crumbs={[
+        { name: "Home", path: "/" },
+        { name: "Terms", path: "/terms" },
+      ]}
+    >
       <p>Last updated December 4, 2026. Draft for owner review.</p>
       <p>
         Quicksilver Algo Systems provides education and software, including the

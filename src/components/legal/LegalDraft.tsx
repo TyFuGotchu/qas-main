@@ -1,14 +1,22 @@
 import type { ReactNode } from "react";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import type { Crumb } from "@/lib/seo/article";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
 export function LegalDraft({
   title,
+  crumbs,
   children,
 }: {
   title: string;
+  crumbs: Crumb[];
   children: ReactNode;
 }) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <JsonLdScript data={breadcrumbJsonLd(crumbs)} />
+      <Breadcrumbs items={crumbs} />
       <p className="rounded-[12px] border border-amber-300/40 bg-amber-300/10 px-4 py-3 text-sm leading-relaxed text-amber-100">
         DRAFT FOR OWNER REVIEW. This is working SaaS and trading-software
         language, not a signed legal opinion. Read it and edit it before

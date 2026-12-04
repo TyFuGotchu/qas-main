@@ -5,7 +5,7 @@ import {
 } from "@/lib/prop-firm-challenge-marketing";
 import { PREMIUM_PRICE } from "@/lib/pricing-constants";
 
-export const PLAYBOOK_LAUNCH_PATH = "/launch";
+export const PLAYBOOK_LAUNCH_PATH = "/prop-firm-trading";
 
 export const PLAYBOOK_LAUNCH_TAGLINE = "Official launch — available now";
 

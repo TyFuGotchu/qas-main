@@ -3,31 +3,45 @@ import Link from "next/link";
 import { AccessCta } from "@/components/marketing/AccessCta";
 import { WhopCommunitySection } from "@/components/marketing/WhopCommunitySection";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { TrackedExternalLink } from "@/components/seo/TrackedExternalLink";
 import { catalogJsonLd } from "@/lib/seo/catalog-json-ld";
-import { organizationJsonLd, websiteJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ACCESS_PRICE, HOME_H1, LEGAL_FOOTER } from "@/lib/site-ia";
-import { PRICE_META, WHOP_LINKS } from "@/lib/whop";
+import { WHOP_LINKS } from "@/lib/whop";
 
-const TITLE = "TradeLocker Bot | Quicksilver Quant Protocol Automated Trading";
-const DESCRIPTION = `Quicksilver Quant Protocol is an automated trading bot for TradeLocker. ${PRICE_META}`;
+const TITLE = "Quicksilver | TradeLocker Trading Bot";
+const DESCRIPTION =
+  "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. Monthly and 12-month plans are on Whop.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
   description: DESCRIPTION,
+  path: "/",
   keywords: [
+    "TradeLocker trading bot",
+    "Quicksilver Algo",
+    "Quant Protocol",
     "TradeLocker bot",
-    "TradeLocker automated trading",
-    "TradeLocker algo",
-    "Quicksilver Quant Protocol",
-    "automated bot TradeLocker",
   ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/",
+});
+
+const HUB = [
+  {
+    href: "/tradelocker-trading-bot",
+    label: "TradeLocker algo trading bot: setup, instruments, and price",
   },
-};
+  {
+    href: "/tradelocker-trading-bot/install",
+    label: "How to install a bot in TradeLocker Studio",
+  },
+  { href: "/pricing", label: "Pricing for the bot, mentorship, and the bundle" },
+  { href: "/prop-firm-trading", label: "Automated trading on prop firm accounts" },
+  { href: "/strategies", label: "SuperTrend, sessions, and level-based setups" },
+  { href: "/markets", label: "NAS100, US30, gold, silver, USDCAD, and US Oil" },
+  { href: "/academy", label: "Quicksilver Academy on Whop" },
+  { href: "/affiliates", label: "Affiliate program: 30% recurring on Whop" },
+] as const;
 
 export default function LandingPage() {
   return (
@@ -36,53 +50,44 @@ export default function LandingPage() {
         data={[
           websiteJsonLd({ description: DESCRIPTION }),
           organizationJsonLd(),
-          breadcrumbJsonLd([{ name: "Home", path: "/" }]),
           catalogJsonLd(),
         ]}
       />
       <section className="px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
-            Quicksilver Quant Protocol
+            Quicksilver Algo Systems
           </p>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#F3F5F7] sm:text-5xl">
             {HOME_H1}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-[#C9C2D6]">
-            Quicksilver Quant Protocol is a TradeLocker bot. Monthly access is{" "}
-            {ACCESS_PRICE}. Twelve months is $1,499 as one payment, with no
-            auto-renewal. Buy on Whop.
+            Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot.
+            It runs in TradeLocker Desktop. Monthly access is {ACCESS_PRICE}. Twelve
+            months is $1,499 as one payment, with no auto-renewal. Buy on Whop.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <AccessCta>Get Access — {ACCESS_PRICE}/month</AccessCta>
-            <a
+            <TrackedExternalLink
               href={WHOP_LINKS.propFirmProtocol}
-              target="_blank"
-              rel="noopener noreferrer"
+              eventName="prop_firm_protocol_click"
               className="inline-flex h-11 items-center justify-center rounded-[6px] border border-white/[0.12] px-5 text-sm text-[#C9C2D6] hover:text-[#7FE7DC]"
             >
               Get the free Prop Firm Protocol on Whop
-            </a>
+            </TrackedExternalLink>
           </div>
 
-          <section className="mt-16 rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-6">
-            <h2 className="text-xl font-semibold text-[#F3F5F7]">Available on TradeLocker</h2>
-            <p className="mt-3 text-base leading-relaxed text-[#C9C2D6]">
-              The Quicksilver Quant Protocol bot runs on TradeLocker. This is TradeLocker
-              automated trading: one algo, on TradeLocker, for subscribers.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-[#C9C2D6]">
-              More bots are being built and will be included for the same subscribers.
-            </p>
-            <p className="mt-6 text-sm text-[#9AA3B2]">
-              <Link href="/bot" className="text-[#7FE7DC] hover:underline">
-                See the TradeLocker bot
-              </Link>
-              {" · "}
-              <Link href="/pricing" className="text-[#7FE7DC] hover:underline">
-                Pricing
-              </Link>
-            </p>
+          <section className="mt-16">
+            <h2 className="text-xl font-semibold text-[#F3F5F7]">Start here</h2>
+            <ul className="mt-4 space-y-2 text-base">
+              {HUB.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-[#7FE7DC] hover:underline">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <WhopCommunitySection />

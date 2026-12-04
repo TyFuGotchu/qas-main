@@ -26,6 +26,7 @@ export function catalogJsonLd() {
     "@type": "Product",
     name: "Quicksilver Quant Protocol",
     description: PRICE_META,
+    url: `${SITE_URL}/tradelocker-trading-bot`,
     brand: {
       "@type": "Brand",
       name: "Quicksilver Algo",
@@ -58,7 +59,7 @@ export function catalogJsonLd() {
       offer({
         name: PRICES.customBot.name,
         price: PRICES.customBot.amount,
-        url: `${SITE_URL}/pricing#custom-bot`,
+        url: `${SITE_URL}/custom-bots#inquiry`,
         description: "From $349. Inquiry form only. Not a checkout.",
       }),
       offer({

@@ -1,17 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_HOURS, SUPPORT_MAILTO, SUPPORT_TOPICS } from "@/lib/support";
 import { LEGAL_FOOTER } from "@/lib/site-ia";
 
-export const metadata: Metadata = {
-  title: "Support",
-  description: `Contact Quicksilver about the TradeLocker bot, billing, or login. Email ${SUPPORT_EMAIL}. ${SUPPORT_HOURS}.`,
-  alternates: { canonical: "/support" },
-};
+const TITLE = "TradeLocker Bot Support | Quicksilver";
+const DESCRIPTION =
+  "Email support for the TradeLocker bot, Whop billing, and login. Official support is email only.";
+const CRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Support", path: "/support" },
+];
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/support",
+});
 
 export default function SupportPage() {
   return (
     <article>
+      <JsonLdScript data={breadcrumbJsonLd(CRUMBS)} />
+      <Breadcrumbs items={CRUMBS} />
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
         Support
       </p>
@@ -36,8 +50,12 @@ export default function SupportPage() {
       </ul>
 
       <p className="mt-8 text-sm text-[#9AA3B2]">
-        <Link href="/bot" className="text-[#7FE7DC] hover:underline">
-          Bot
+        <Link href="/tradelocker-trading-bot" className="text-[#7FE7DC] hover:underline">
+          TradeLocker trading bot
+        </Link>
+        {" · "}
+        <Link href="/faq" className="text-[#7FE7DC] hover:underline">
+          FAQ
         </Link>
         {" · "}
         <Link href="/pricing" className="text-[#7FE7DC] hover:underline">

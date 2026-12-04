@@ -38,8 +38,27 @@ const COPY: Record<
 /**
  * Shared 1200×630 Open Graph / Twitter card image (Satori via next/og).
  */
-export function createOgImageResponse(variant: OgImageVariant = "default") {
-  const copy = COPY[variant] ?? COPY.default;
+export type OgTitleCard = {
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+};
+
+export function createOgImageResponse(
+  variant: OgImageVariant | OgTitleCard = "default"
+) {
+  const copy =
+    typeof variant === "string"
+      ? (COPY[variant] ?? COPY.default)
+      : {
+          eyebrow: variant.eyebrow ?? "QUICKSILVER ALGO",
+          title: variant.title,
+          subtitle:
+            variant.subtitle ??
+            "Education and software. Not financial advice.",
+          pills: ["TradeLocker", "Whop", "quicksilveralgo.com"],
+        };
+  const titleSize = copy.title.length > 42 ? 40 : 56;
 
   return new ImageResponse(
     (
@@ -143,13 +162,14 @@ export function createOgImageResponse(variant: OgImageVariant = "default") {
             >
               <div
                 style={{
+                  display: "flex",
                   color: "#e2e8f0",
                   fontSize: 22,
                   fontWeight: 700,
                   letterSpacing: 2,
                 }}
               >
-                QUICKSILVER
+                <span>QUICKSILVER</span>
                 <span style={{ color: "#22d3ee" }}>.ALGO</span>
               </div>
               <div
@@ -168,7 +188,7 @@ export function createOgImageResponse(variant: OgImageVariant = "default") {
           <div
             style={{
               color: "#f8fafc",
-              fontSize: 64,
+              fontSize: titleSize,
               fontWeight: 700,
               lineHeight: 1.1,
               letterSpacing: -1.5,

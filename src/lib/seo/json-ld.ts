@@ -1,6 +1,14 @@
 import { FOUNDER, FOUNDER_SAME_AS } from "@/lib/founder-social";
+import { WHOP_STORE_URL } from "@/lib/whop";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
+
+/**
+ * Organization sameAs.
+ * TODO(owner): add the TradeLocker marketplace listing URL when you send it.
+ * Do not guess a listing URL.
+ */
+export const ORGANIZATION_SAME_AS = [...FOUNDER_SAME_AS, WHOP_STORE_URL];
 const PUBLISHER = {
   "@type": "Organization" as const,
   name: "Quicksilver Algo Systems",
@@ -20,18 +28,18 @@ export const AUTHORITY_AUTHOR = {
 export function articleJsonLd(params: {
   title: string;
   description: string;
-  slug: string;
-  publishedAt: string;
-  section?: string;
+  path: string;
+  dateModified: string;
 }) {
+  const url = `${SITE_URL}${params.path}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: params.title,
     description: params.description,
-    url: `${SITE_URL}/lessons/${params.slug}`,
-    datePublished: params.publishedAt,
-    dateModified: params.publishedAt,
+    url,
+    datePublished: params.dateModified,
+    dateModified: params.dateModified,
     author: PUBLISHER,
     publisher: {
       ...PUBLISHER,
@@ -40,25 +48,84 @@ export function articleJsonLd(params: {
         url: `${SITE_URL}/icon.png`,
       },
     },
-    mainEntityOfPage: `${SITE_URL}/lessons/${params.slug}`,
-    articleSection: params.section,
+    mainEntityOfPage: url,
   };
 }
 
-export function guideArticleJsonLd(params: {
+export function quantProtocolSoftwareJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Quicksilver Quant Protocol",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "TradeLocker",
+    description:
+      "Quant Protocol is an automated trading bot for TradeLocker. $199 per month, or $1,499 for 12 months as one payment with no auto-renewal.",
+    url: `${SITE_URL}/tradelocker-trading-bot`,
+    offers: [
+      {
+        "@type": "Offer",
+        name: "Quant Protocol monthly",
+        price: "199.00",
+        priceCurrency: "USD",
+        url: WHOP_STORE_URL,
+        availability: "https://schema.org/InStock",
+        description: "$199 per month on Whop",
+      },
+      {
+        "@type": "Offer",
+        name: "Quant Protocol 12 months",
+        price: "1499.00",
+        priceCurrency: "USD",
+        url: WHOP_STORE_URL,
+        availability: "https://schema.org/InStock",
+        description: "$1,499 for 12 months, one payment, no auto-renewal",
+      },
+    ],
+  };
+}
+
+export function webPageJsonLd(params: {
   title: string;
   description: string;
-  slug: string;
+  path: string;
+  dateModified: string;
+  type?: "WebPage" | "CollectionPage";
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: params.title,
+    "@type": params.type ?? "WebPage",
+    name: params.title,
     description: params.description,
-    url: `${SITE_URL}/guides/${params.slug}`,
-    author: PUBLISHER,
-    publisher: PUBLISHER,
+    url: `${SITE_URL}${params.path}`,
+    dateModified: params.dateModified,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Quicksilver Algo Systems",
+      url: SITE_URL,
+    },
   };
+}
+
+export function academyCourseJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: "Quicksilver Academy",
+    description:
+      "Quicksilver Academy is the course inside the Whop community, covering TradeLocker bot setup, session trading, and risk rules. Education only. Not financial advice.",
+    url: `${SITE_URL}/academy`,
+    provider: {
+      "@type": "Organization",
+      name: "Quicksilver Algo Systems",
+      url: SITE_URL,
+      sameAs: WHOP_STORE_URL,
+    },
+  };
+}
+
+function plainText(value: string) {
+  return value.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 }
 
 export function faqJsonLd(faqs: { question: string; answer: string }[]) {
@@ -67,10 +134,10 @@ export function faqJsonLd(faqs: { question: string; answer: string }[]) {
     "@type": "FAQPage",
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
-      name: faq.question,
+      name: plainText(faq.question),
       acceptedAnswer: {
         "@type": "Answer",
-        text: faq.answer,
+        text: plainText(faq.answer),
       },
     })),
   };
@@ -356,7 +423,7 @@ export function organizationJsonLd() {
       "Quicksilver Quant Protocol",
       "automated bot TradeLocker",
     ],
-    sameAs: FOUNDER_SAME_AS,
+    sameAs: ORGANIZATION_SAME_AS,
     founder: {
       "@type": "Person",
       name: FOUNDER.displayName,
