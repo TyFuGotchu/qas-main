@@ -341,7 +341,7 @@ export const sitePages: SeoPage[] = [
         id: "price",
         heading: "Price and the setup session",
         paragraphs: [
-          "Mentorship alone is $179 one-time on Whop for two private 1-hour sessions. You pick the times. The booking link arrives after checkout. That charge does not renew. Quant Protocol + Setup & Guidance Session is a different product: $297 today, which is $199 for the first month of Quant Protocol plus $98 for one private 1-hour setup and guidance session. After that, Quant continues at $199 every 30 days unless you cancel on Whop. The $98 hour is setup guidance, not these two mentorship sessions. It is not a lifetime plan and not a discount that repeats.",
+          "Mentorship alone is $179 one-time on Whop for two private 1-hour sessions. You pick the times. The booking link arrives after checkout. That charge does not renew. Quant Protocol + Setup & Guidance Session is a different product: $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days unless you cancel on Whop. The $98 hour is setup guidance, not these two mentorship sessions. It is not a lifetime plan and not a discount that repeats.",
           "Quant Protocol by itself remains $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. Read the [pricing page](/pricing) for the same numbers next to the buttons. This website does not charge the card.",
         ],
       },
@@ -386,7 +386,7 @@ export const sitePages: SeoPage[] = [
       {
         question: "Does mentorship grant the bot?",
         answer:
-          "Mentorship is two private 1-hour sessions for $179, paid once. It does not include the bot. Quant Protocol is $199 every 30 days or $1,499 for 12 months. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one setup hour), then $199 every 30 days. That hour is not these two sessions.",
+          "Mentorship is two private 1-hour sessions for $179, paid once. It does not include the bot. Quant Protocol is $199 every 30 days or $1,499 for 12 months. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. That hour is not these two sessions.",
       },
     ],
   },
@@ -502,7 +502,7 @@ export const sitePages: SeoPage[] = [
         id: "billing",
         heading: "Billing on Whop",
         paragraphs: [
-          "This website does not charge the card. Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions you book yourself. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one private 1-hour setup and guidance session), then $199 every 30 days. The [pricing page](/pricing) lists the same figures next to the Whop buttons.",
+          "This website does not charge the card. Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions you book yourself. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. The [pricing page](/pricing) lists the same figures next to the Whop buttons.",
           "Cancel a renewal on Whop. The $179 mentorship charge does not renew. A login on quicksilveralgo.com does not cancel a Whop membership. Receipts and payment method live in Whop. If a charge looks wrong, start with the Whop receipt, then email the address on the [support page](/support) with that receipt. The [refund page](/refund) explains that this site cannot refund a card.",
         ],
       },
@@ -565,7 +565,7 @@ export const sitePages: SeoPage[] = [
       {
         question: "What is included in mentorship?",
         answer:
-          "Two private 1-hour sessions for $179, paid once. You book the times after checkout. It is not a custom bot and not someone placing trades for you. The $297 offer is separate: the first month of Quant Protocol plus one setup and guidance session, then $199 every 30 days.",
+          "Two private 1-hour sessions for $179, paid once. You book the times after checkout. It is not a custom bot and not someone placing trades for you. The $297 offer is separate: $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days.",
       },
       {
         question: "How do custom bots work?",
@@ -637,7 +637,7 @@ export const sitePages: SeoPage[] = [
         id: "sells",
         heading: "What we sell, and where",
         paragraphs: [
-          "Buying happens on Whop. That includes the bot at $199 every 30 days or $1,499 for 12 months, mentorship at $179 for two sessions, Quant Protocol + Setup & Guidance Session at $297 today then $199 every 30 days, and the free Prop Firm Protocol. [Custom bots](/custom-bots) start at $349 and use an inquiry form, not a checkout. The [pricing page](/pricing) repeats the numbers so you do not have to hunt.",
+          "Buying happens on Whop. That includes the bot at $199 every 30 days or $1,499 for 12 months, mentorship at $179 for two sessions, Quant Protocol + Setup & Guidance Session, $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days, and the free Prop Firm Protocol. [Custom bots](/custom-bots) start at $349 and use an inquiry form, not a checkout. The [pricing page](/pricing) repeats the numbers so you do not have to hunt.",
           "The affiliate program is also Whop. The rate is 30% of each payment while the referral stays subscribed. We state the rate and we do not estimate a person's income. Rules for promos are on the [affiliate page](/affiliates).",
         ],
       },

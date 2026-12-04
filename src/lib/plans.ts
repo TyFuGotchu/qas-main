@@ -37,7 +37,7 @@ export const CONSUMER_PLANS = [
     period: "",
     href: WHOP_LINKS.bundle,
     summary:
-      "$297 today ($199 first month + $98 setup and guidance session), then $199 every 30 days.",
+      "$297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days.",
   },
 ] as const;
 

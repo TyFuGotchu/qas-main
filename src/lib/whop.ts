@@ -42,7 +42,7 @@ export const PRICES = {
     amount: 297,
     display: "$297",
     cadence:
-      "$199 for the first month plus $98 for one private 1-hour setup and guidance session today, then $199 every 30 days",
+      "$297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days.",
   },
   customBot: {
     name: "Custom bot builds",
@@ -59,7 +59,7 @@ export const PRICES = {
 } as const;
 
 export const PRICE_META =
-  "Quant Protocol is $199 every 30 days or $1,499 for 12 months (one payment, no auto-renewal). 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 today ($199 first month + $98 for one private 1-hour setup and guidance session), then $199 every 30 days. Custom bots start at $349. Prop Firm Protocol is free. Buy on Whop.";
+  "Quant Protocol is $199 every 30 days or $1,499 for 12 months (one payment, no auto-renewal). 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Custom bots start at $349. Prop Firm Protocol is free. Buy on Whop.";
 
 export const COMMUNITY_BENEFITS = [
   "Start Here setup guide",

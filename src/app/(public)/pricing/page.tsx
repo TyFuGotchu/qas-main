@@ -12,7 +12,7 @@ import { PRICES, WHOP_LINKS } from "@/lib/whop";
 
 const TITLE = "Pricing | Quicksilver Quant Protocol";
 const DESCRIPTION =
-  "Quant Protocol is $199/30 days or $1,499 for 12 months. Two mentorship sessions are $179. Setup guidance is $297, then $199/30 days.";
+  "Quant Protocol is $199/30 days or $1,499 for 12 months. Two mentorship sessions are $179. Setup is $297 at checkout ($98 + first $199), then $199/30 days.";
 
 const CRUMBS = [
   { name: "Home", path: "/" },

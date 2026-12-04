@@ -57,8 +57,9 @@ export default function RefundPage() {
         Quant Protocol 12 months is one payment and does not auto-renew. Quant
         Protocol at $199 renews every 30 days until you cancel on Whop.
         1-on-1 Trading Mentorship is $179 once for two sessions and does not
-        renew. Quant Protocol + Setup &amp; Guidance Session is $297 today, then
-        $199 every 30 days until you cancel on Whop. The Prop Firm Protocol is
+        renew. Quant Protocol + Setup &amp; Guidance Session is $297 at checkout
+        ($98 setup session plus your first $199 month), then $199 every 30 days
+        until you cancel on Whop. The Prop Firm Protocol is
         free. Custom bot builds are quoted from the inquiry form and are not
         charged on this site.
       </p>

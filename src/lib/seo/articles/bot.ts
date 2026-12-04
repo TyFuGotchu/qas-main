@@ -81,7 +81,7 @@ export const botPages: SeoPage[] = [
         id: "pricing",
         heading: "Pricing on Whop",
         paragraphs: [
-          "Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one private 1-hour setup and guidance session), then $199 every 30 days. Custom bot builds start at $349 and go through the inquiry form, not a buy button. The Prop Firm Protocol is free on Whop.",
+          "Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Custom bot builds start at $349 and go through the inquiry form, not a buy button. The Prop Firm Protocol is free on Whop.",
           "All of those checkouts open the [Whop store](https://whop.com/quicksilver-algo/). This website does not charge the card. Cancel, refunds, and receipts are handled in Whop. The [pricing page](/pricing) lists the same numbers next to the buttons. The [refund note](/refund) says the same thing in policy language, and it is still marked as a draft for the owner to review.",
           "Access to the paid bot follows an active Quant membership: the monthly plan or the 12-month plan. Mentorship by itself is not the bot. The free protocol by itself is not the bot. When a paid Quant membership ends, paid access ends. Lifetime access is not a product on this site.",
         ],

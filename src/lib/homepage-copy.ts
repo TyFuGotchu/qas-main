@@ -243,7 +243,7 @@ export const QUANT_PROTOCOL_STEPS = [
   {
     step: 2,
     title: "Pick a Desk plan",
-    text: "Quant Protocol is $199 every 30 days on Whop. Mentorship is $179 for two sessions. Setup and guidance is $297 today, then $199 every 30 days. Custom bots start at $349.",
+    text: "Quant Protocol is $199 every 30 days on Whop. Mentorship is $179 for two sessions. Setup and guidance is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Custom bots start at $349.",
   },
   {
     step: 3,

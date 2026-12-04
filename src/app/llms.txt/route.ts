@@ -25,7 +25,7 @@ export function GET() {
 ## Products and prices
 - Quant Protocol: $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal
 - 1-on-1 Trading Mentorship (2 Sessions): $179 one-time for two private 1-hour sessions. The buyer books the times. The booking link is sent after checkout. Not a subscription. Checkout: ${WHOP_LINKS.mentorship}
-- Quant Protocol + Setup & Guidance Session: $297 today ($199 first month + $98 for one private 1-hour setup and guidance session), then $199 every 30 days. Checkout: ${WHOP_LINKS.bundle}
+- Quant Protocol + Setup & Guidance Session: $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Checkout: ${WHOP_LINKS.bundle}
 - Custom TradeLocker bots: from $349, inquiry form at ${SITE}/custom-bots#inquiry, not a checkout
 - Prop Firm Protocol: free checklist on Whop. Not a pass guarantee.
 - Instruments: NAS100, US30, gold (XAUUSD), silver (XAGUSD), USDCAD, US Oil

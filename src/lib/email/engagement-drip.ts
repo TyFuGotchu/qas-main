@@ -67,7 +67,7 @@ const DRIP_STEPS = [
     buildHtml: () =>
       dripShell(`
         <h1 style="color:#00e5ff;font-size:20px;">Full access is ${PREMIUM_PRICE} per month</h1>
-        <p style="color:#94a3b8;line-height:1.6;">Quicksilver Quant Protocol is the automated trading bot for TradeLocker. The bot is ${PREMIUM_PRICE} every 30 days. Mentorship is $179 once for two sessions. Quant Protocol plus a setup and guidance session is $297 today, then ${PREMIUM_PRICE} every 30 days.</p>
+        <p style="color:#94a3b8;line-height:1.6;">Quicksilver Quant Protocol is the automated trading bot for TradeLocker. The bot is ${PREMIUM_PRICE} every 30 days. Mentorship is $179 once for two sessions. Quant Protocol plus a setup and guidance session is $297 at checkout ($98 setup session plus your first $199 month), then ${PREMIUM_PRICE} every 30 days.</p>
         <p style="margin:24px 0;"><a href="${CHECKOUT}" style="background:#10b981;color:#020617;padding:12px 24px;text-decoration:none;border-radius:6px;font-weight:bold;">Start for ${PREMIUM_PRICE}</a></p>
       `),
   },

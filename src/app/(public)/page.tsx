@@ -66,7 +66,7 @@ export default function LandingPage() {
             It runs in TradeLocker Desktop. Access is {ACCESS_PRICE} every 30 days.
             Twelve months is $1,499 as one payment, with no auto-renewal. Two private
             mentorship sessions are $179, paid once. Quant Protocol plus a one-hour
-            setup and guidance session is $297 today, then {ACCESS_PRICE} every 30 days.
+            setup and guidance session is $297 at checkout ($98 setup session plus your first $199 month), then {ACCESS_PRICE} every 30 days.
             Buy on Whop.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

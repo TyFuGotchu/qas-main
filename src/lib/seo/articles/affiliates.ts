@@ -36,7 +36,7 @@ export const affiliatePages: SeoPage[] = [
         id: "what",
         heading: "What you are promoting",
         paragraphs: [
-          "The main product is [Quant Protocol](/tradelocker-trading-bot), an automated trading bot for TradeLocker. It is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 today ($199 for the first month plus $98 for one setup session), then $199 every 30 days.",
+          "The main product is [Quant Protocol](/tradelocker-trading-bot), an automated trading bot for TradeLocker. It is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days.",
           "Custom bot builds start at $349 and begin as an inquiry, not as a one-click checkout. Talk about them as a scoped build. Do not invent a price above the floor. The free Prop Firm Protocol is a lead magnet on Whop. It is fine to mention it. It is not a paid commission by itself unless Whop shows a payment.",
           "You are not promoting a broker, a prop firm, or a signal room. Quicksilver does not hold trading funds. Point people at the [pricing page](/pricing) and the bot page so the numbers they see match the numbers you say.",
         ],
@@ -86,7 +86,7 @@ export const affiliatePages: SeoPage[] = [
         id: "receipts",
         heading: "What a payment actually is",
         paragraphs: [
-          "Thirty percent is calculated on the amount Whop records for that member's payment, not on a number you wish they had spent. A $199 charge every 30 days is one payment. A $1,499 twelve-month plan is also one payment, not twelve commissions stacked on the same day. Mentorship at $179 is one payment for two sessions, not a renewal. The $297 setup offer is one payment today, then 30% of each later $199 charge while that member stays subscribed. The free Prop Firm Protocol is zero, so the commission is zero. If you describe the program as '30% of everything forever, including free downloads,' you are inventing a second program.",
+          "Thirty percent is calculated on the amount Whop records for that member's payment, not on a number you wish they had spent. A $199 charge every 30 days is one payment. A $1,499 twelve-month plan is also one payment, not twelve commissions stacked on the same day. Mentorship at $179 is one payment for two sessions, not a renewal. The $297 checkout ($98 setup session plus your first $199 month) is one payment today, then 30% of each later $199 charge while that member stays subscribed. The free Prop Firm Protocol is zero, so the commission is zero. If you describe the program as '30% of everything forever, including free downloads,' you are inventing a second program.",
           "When a member cancels, the repeating part stops. When a payment fails, there is nothing to split. When they change email and buy again without your link, attribution can miss. None of those cases become a manual bonus from this website. The old site ledger that tracked a small fixed reward does not pay affiliates and does not cash out. If someone asks you to 'just PayPal the difference,' the answer is no. Whop is the payout system. Quicksilver does not run a second one beside it.",
         ],
       },
@@ -156,7 +156,7 @@ export const affiliatePages: SeoPage[] = [
         id: "product",
         heading: "What the click actually sells",
         paragraphs: [
-          "Read the product before you read the commission. A bot affiliate link should land on a bot. Quant Protocol is a [TradeLocker algo trading bot](/tradelocker-trading-bot) at $199 every 30 days or $1,499 for 12 months with no auto-renewal. Mentorship is $179 for two sessions, paid once. Setup and guidance is $297 today, then $199 every 30 days. If a program's landing page is a broker account or a challenge upsell, you are promoting a different business.",
+          "Read the product before you read the commission. A bot affiliate link should land on a bot. Quant Protocol is a [TradeLocker algo trading bot](/tradelocker-trading-bot) at $199 every 30 days or $1,499 for 12 months with no auto-renewal. Mentorship is $179 for two sessions, paid once. Setup and guidance is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. If a program's landing page is a broker account or a challenge upsell, you are promoting a different business.",
           "Check whether the price you quote is the public price. A private coupon you invented is a support problem, not a marketing idea. The [pricing page](/pricing) is the list.",
         ],
       },
@@ -188,7 +188,7 @@ export const affiliatePages: SeoPage[] = [
         id: "checklist",
         heading: "A checklist before you call a program good",
         paragraphs: [
-          "Ask who tracks the sale, who pays, and what happens when the buyer cancels. A program that pays once on a $39 ebook and a program that pays a percent of a subscription are different jobs even if both say 'affiliate.' Ask whether the product can be described without a win rate. Trading software that only converts when you show a profit screenshot is a product you will eventually have to lie about. Ask whether the landing page states the price. If the price is hidden, your audience will blame you when the checkout surprises them. Quicksilver's prices are public: $199 every 30 days, $1,499 for 12 months, $179 once for two mentorship sessions, $297 today for setup and guidance then $199 every 30 days, custom bots from $349 as an inquiry.",
+          "Ask who tracks the sale, who pays, and what happens when the buyer cancels. A program that pays once on a $39 ebook and a program that pays a percent of a subscription are different jobs even if both say 'affiliate.' Ask whether the product can be described without a win rate. Trading software that only converts when you show a profit screenshot is a product you will eventually have to lie about. Ask whether the landing page states the price. If the price is hidden, your audience will blame you when the checkout surprises them. Quicksilver's prices are public: $199 every 30 days, $1,499 for 12 months, $179 once for two mentorship sessions, $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days, custom bots from $349 as an inquiry.",
           "Ask what you are forbidden to say, and treat that list as part of the pay. A high rate with a loose compliance culture is how an account gets banned after the posts are already up. We ban profit promises, income promises, and challenge-pass guarantees. We do not ban a plain explanation of TradeLocker Desktop, the six instruments, or the fact that results are not guaranteed. If another program will not tell you its banned claims in writing, do not fill the gap with a guess about their percentage either. This page compares shapes. It does not crown a winner.",
         ],
       },
@@ -232,7 +232,7 @@ export const affiliatePages: SeoPage[] = [
         heading: "What actually repeats",
         paragraphs: [
           "The subscription repeats. The commission is a percent of that subscription. Quant Protocol at $199 a month can create a commission each month the referral stays on that plan. The 12-month plan is $1,499 once, with no auto-renewal, so you should not describe it as twelve separate monthly checks. Read the plan before you describe the check.",
-          "Mentorship at $179 is one payment for two sessions. Setup and guidance is $297 today and then $199 every 30 days. If you mention those, mention that cadence. A sloppy '30% of everything forever' is how a comment section turns on you.",
+          "Mentorship at $179 is one payment for two sessions. Setup and guidance is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. If you mention those, mention that cadence. A sloppy '30% of everything forever' is how a comment section turns on you.",
         ],
       },
       {
@@ -322,7 +322,7 @@ export const affiliatePages: SeoPage[] = [
         id: "pay",
         heading: "What pays 30%",
         paragraphs: [
-          "Paid checkouts attributed to your link pay 30% of the payment while a subscription stays active. That includes Quant Protocol at $199 every 30 days, the $297 setup checkout, and each later $199 renewal. Mentorship at $179 is one payment for two sessions when that sale is yours, not a renewal. The 12-month plan is one $1,499 payment and does not auto-renew.",
+          "Paid checkouts attributed to your link pay 30% of the payment while a subscription stays active. That includes Quant Protocol at $199 every 30 days, the $297 checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Mentorship at $179 is one payment for two sessions when that sale is yours, not a renewal. The 12-month plan is one $1,499 payment and does not auto-renew.",
           "The free Prop Firm Protocol does not pay a commission by itself. A custom bot inquiry is not a sale until there is a payment. Do not quote a commission on a conversation.",
         ],
       },
