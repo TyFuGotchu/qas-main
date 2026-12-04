@@ -15,6 +15,7 @@ export const runtime = "nodejs";
 const HANDLED_EVENTS = new Set([
   "membership.activated",
   "membership.updated",
+  "membership.deactivated",
 ]);
 
 const recentWebhookIds = new Map<string, number>();

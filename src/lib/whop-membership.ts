@@ -2,21 +2,28 @@ import { prisma } from "@/lib/prisma";
 import { awardReferralOnPaidPremium } from "@/lib/referrals";
 import { triggerOnboardingSequence } from "@/lib/email/onboarding-sequence";
 import { isPremiumSubscription } from "@/lib/tiers";
-import type { SubscriptionTier } from "@/types";
+import { ACCOUNT_TIERS, type SubscriptionTier } from "@/types";
 
 const API_BASE = "https://api.whop.com/api/v1";
 const CACHE_TTL_MS = 60_000;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 5;
-const QUANT_TITLE = "quant protocol";
 
-const PREMIUM_ACCOUNT_TIER = "Premium Quant";
-const FREE_ACCOUNT_TIER = "Free";
+/** Quant Protocol, and Quant + mentorship. Both grant Premium. */
+export const DEFAULT_QUANT_PRODUCT_IDS = [
+  "prod_q3bZqUGdgCgcD",
+  "prod_W5EMn2fOaepfZ",
+] as const;
+
+const PREMIUM_ACCOUNT_TIER = ACCOUNT_TIERS.PREMIUM_QUANT;
+const FREE_ACCOUNT_TIER = ACCOUNT_TIERS.FREE;
+const PAID_SUBSCRIPTION_TIERS = new Set<SubscriptionTier>(["TIER_1", "TIER_2"]);
 
 export type WhopSyncSource =
   | "cache"
   | "whop"
   | "admin"
+  | "lifetime"
   | "missing_key"
   | "api_error"
   | "missing_user";
@@ -37,6 +44,7 @@ interface WhopMembership {
   status?: string | null;
   cancel_at_period_end?: boolean | null;
   expires_at?: string | null;
+  current_period_end?: string | null;
   product_id?: string | null;
   product?: { id?: string | null; title?: string | null } | null;
   user_id?: string | null;
@@ -72,41 +80,125 @@ function apiKey(): string | null {
   return key ? key : null;
 }
 
-/** Comma-separated `prod_` ids. Empty means match a product title containing "Quant Protocol". */
+/**
+ * Comma-separated `prod_` ids. When unset, Quant Protocol and
+ * Quant + mentorship both grant Premium.
+ */
 export function quantProductIds(): string[] {
-  return (process.env.WHOP_QUANT_PRODUCT_IDS ?? "")
+  const configured = (process.env.WHOP_QUANT_PRODUCT_IDS ?? "")
     .split(",")
     .map((value) => value.trim())
     .filter((value) => value.length > 0);
+  return configured.length > 0 ? configured : [...DEFAULT_QUANT_PRODUCT_IDS];
 }
 
 function isQuantProduct(membership: WhopMembership): boolean {
   const productId = membership.product_id ?? membership.product?.id ?? "";
-  const configured = quantProductIds();
-  if (configured.length > 0) return configured.includes(productId);
+  return quantProductIds().includes(productId);
+}
 
-  const title = membership.product?.title ?? "";
-  return title.toLowerCase().includes(QUANT_TITLE);
+function parseTime(value: string | null | undefined): number | null {
+  if (!value) return null;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 /**
- * Active or trialing Quant access grants Premium.
- * A completed one-time purchase (the 12-month plan) grants Premium until `expires_at`.
- * `cancel_at_period_end` on a recurring membership revokes Premium immediately.
+ * Quant Protocol product ids grant Premium while access is still open.
+ * `cancel_at_period_end` keeps Premium through the renewal or expiration date.
+ * A one-time plan (the 12-month purchase) stays Premium until `expires_at`
+ * when its status is active or completed, including when that flag is set.
  * past_due, canceled, and expired do not grant Premium.
  */
-export function membershipGrantsPremium(membership: WhopMembership): boolean {
+export function membershipGrantsPremium(
+  membership: WhopMembership,
+  now = Date.now()
+): boolean {
   if (!isQuantProduct(membership)) return false;
   const status = (membership.status ?? "").toLowerCase();
-  if (status === "active" || status === "trialing") {
-    return membership.cancel_at_period_end !== true;
+  if (status !== "active" && status !== "trialing" && status !== "completed") {
+    return false;
   }
-  if (status === "completed") {
-    if (!membership.expires_at) return true;
-    const expiresAt = Date.parse(membership.expires_at);
-    return Number.isFinite(expiresAt) && expiresAt > Date.now();
+
+  const expiresAt = parseTime(membership.expires_at);
+  if (expiresAt != null) return expiresAt > now;
+
+  if (membership.cancel_at_period_end === true) {
+    const periodEnd = parseTime(membership.current_period_end);
+    if (periodEnd == null) return true;
+    return periodEnd > now;
   }
-  return false;
+
+  return true;
+}
+
+export function isLifetimeAccount(
+  subscriptionTier: SubscriptionTier,
+  accountTier: string
+): boolean {
+  return (
+    subscriptionTier === "LIFETIME" ||
+    accountTier === ACCOUNT_TIERS.LIFETIME_ALPHA
+  );
+}
+
+/**
+ * Whop may upgrade a free account and may downgrade TIER_1 / TIER_2.
+ * LIFETIME and admin rows are never written.
+ */
+export function resolveWhopTierUpdate(params: {
+  subscriptionTier: SubscriptionTier;
+  accountTier: string;
+  isAdmin: boolean;
+  grants: boolean;
+}): {
+  sticky: "admin" | "lifetime" | null;
+  subscriptionTier: SubscriptionTier;
+  accountTier: string;
+  premium: boolean;
+} {
+  if (params.isAdmin) {
+    return {
+      sticky: "admin",
+      subscriptionTier: params.subscriptionTier,
+      accountTier: params.accountTier,
+      premium: isPremiumSubscription(params.subscriptionTier),
+    };
+  }
+
+  if (isLifetimeAccount(params.subscriptionTier, params.accountTier)) {
+    return {
+      sticky: "lifetime",
+      subscriptionTier: params.subscriptionTier,
+      accountTier: params.accountTier,
+      premium: true,
+    };
+  }
+
+  if (params.grants) {
+    return {
+      sticky: null,
+      subscriptionTier: "TIER_2",
+      accountTier: PREMIUM_ACCOUNT_TIER,
+      premium: true,
+    };
+  }
+
+  if (PAID_SUBSCRIPTION_TIERS.has(params.subscriptionTier)) {
+    return {
+      sticky: null,
+      subscriptionTier: "FREE",
+      accountTier: FREE_ACCOUNT_TIER,
+      premium: false,
+    };
+  }
+
+  return {
+    sticky: null,
+    subscriptionTier: params.subscriptionTier,
+    accountTier: params.accountTier,
+    premium: isPremiumSubscription(params.subscriptionTier),
+  };
 }
 
 async function whopGet<T>(pathAndQuery: string): Promise<T> {
@@ -237,7 +329,8 @@ export function bustWhopMembershipCache(userId: string): void {
 /**
  * Set this user's tier from Whop. One user only.
  * Does not write Stripe columns, passwordHash, or any other account.
- * Admins are left unchanged. An API failure keeps the stored tier.
+ * Admins and LIFETIME accounts are left unchanged. An API failure keeps the stored tier.
+ * Only TIER_1 and TIER_2 are downgraded when Quant access has ended.
  */
 export async function syncUserPremiumFromWhop(
   userId: string,
@@ -264,6 +357,9 @@ export async function syncUserPremiumFromWhop(
   const storedPremium = isPremiumSubscription(user.subscriptionTier);
   if (user.isAdmin) {
     return { changed: false, premium: storedPremium, source: "admin" };
+  }
+  if (isLifetimeAccount(user.subscriptionTier, user.accountTier)) {
+    return { changed: false, premium: true, source: "lifetime" };
   }
 
   if (!options?.force) {
@@ -297,21 +393,26 @@ export async function syncUserPremiumFromWhop(
     return { changed: false, premium: storedPremium, source: "api_error" };
   }
 
-  const nextTier: SubscriptionTier = grants ? "TIER_2" : "FREE";
-  const nextAccountTier = grants ? PREMIUM_ACCOUNT_TIER : FREE_ACCOUNT_TIER;
+  const resolved = resolveWhopTierUpdate({
+    subscriptionTier: user.subscriptionTier,
+    accountTier: user.accountTier,
+    isAdmin: false,
+    grants,
+  });
   const changed =
-    user.subscriptionTier !== nextTier || user.accountTier !== nextAccountTier;
+    user.subscriptionTier !== resolved.subscriptionTier ||
+    user.accountTier !== resolved.accountTier;
 
   if (changed) {
     await prisma.user.update({
       where: { id: user.id },
       data: {
-        subscriptionTier: nextTier,
-        accountTier: nextAccountTier,
+        subscriptionTier: resolved.subscriptionTier,
+        accountTier: resolved.accountTier,
       },
     });
     console.info(
-      `[whop] user=${user.id} tier ${user.subscriptionTier} -> ${nextTier}`
+      `[whop] user=${user.id} tier ${user.subscriptionTier} -> ${resolved.subscriptionTier}`
     );
   }
 
@@ -340,10 +441,10 @@ export async function syncUserPremiumFromWhop(
   remember(user.id, {
     kind: "ok",
     expiresAt: Date.now() + CACHE_TTL_MS,
-    premium: grants,
+    premium: resolved.premium,
   });
 
-  return { changed, premium: grants, source: "whop" };
+  return { changed, premium: resolved.premium, source: "whop" };
 }
 
 export async function applyWhopMembershipForEmail(
@@ -384,10 +485,12 @@ export function readMembershipEventRef(data: unknown): WhopMembershipEventRef {
   const record = asRecord(data);
   const user = asRecord(record?.user);
   const member = asRecord(record?.member);
+  const memberUser = asRecord(member?.user);
   return {
     email:
       readString(record?.email) ??
       readString(user?.email) ??
+      readString(memberUser?.email) ??
       readString(member?.email),
     memberId: readString(record?.member_id) ?? readString(member?.id),
     whopUserId: readString(record?.user_id) ?? readString(user?.id),
