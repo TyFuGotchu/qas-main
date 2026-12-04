@@ -4,6 +4,7 @@ import { QUANT_PROTOCOL } from "@/lib/trading-bots";
 import { ACCESS_PRICE } from "@/lib/site-ia";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { WHOP_LINKS } from "@/lib/whop";
+import { InviteEarnPanel } from "@/components/referrals/InviteEarnPanel";
 
 export default async function DashboardPage() {
   const user = await getFreshSession();
@@ -45,6 +46,8 @@ export default async function DashboardPage() {
           Open the bot
         </Link>
       </section>
+
+      <InviteEarnPanel />
 
       <p className="text-sm text-slate-500">
         Billing questions: {SUPPORT_EMAIL}.{" "}

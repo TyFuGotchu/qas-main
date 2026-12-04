@@ -12,6 +12,8 @@ export const WHOP_LINKS = {
   mentorship: WHOP_STORE_URL,
   bundle: WHOP_STORE_URL,
   propFirmProtocol: WHOP_STORE_URL,
+  /** Swap this for a direct Whop affiliate link when you have one. */
+  affiliate: "https://whop.com/quicksilver-algo/",
 } as const;
 
 export type WhopLinkKey = keyof typeof WHOP_LINKS;

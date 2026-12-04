@@ -28,6 +28,9 @@ All paid plans and the free Prop Firm Protocol open that store until direct prod
 ## Community
 Whop members get a Start Here setup guide, the Quicksilver Academy course, daily Market Briefs, Announcements, and chats (General, Trade Ideas, Wins & Journals, Bot Support).
 
+## Affiliates
+The site referral program is off. It does not pay $5 rewards. Become a Quicksilver affiliate on Whop and earn 30% recurring: https://whop.com/quicksilver-algo/
+
 ## Removed pages
 These paths return 410 and are not for sale: /desk, /tournaments, /arsenal, /firms, /copy, /launch, /e8, /e8-execution-center, /guides, /lessons, /learn, /solutions, /offers, /tools, /prop-firm, /challenge-kit.
 

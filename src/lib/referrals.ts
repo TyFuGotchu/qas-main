@@ -1,6 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { isPremiumTier } from "@/lib/tiers";
-import type { AccountTier } from "@/types";
 
 /** $5 promotional Premium credit per paid referred member */
 export const REFERRAL_REWARD_CENTS = 500;
@@ -112,86 +110,14 @@ export async function unlockMaturedRewards(userId: string): Promise<number> {
 }
 
 /**
- * Create a pending $5 reward when a referred user first becomes paid Premium.
- * Safe to call multiple times — one reward per referred user.
+ * Site referrals are off. Whop's affiliate program is the only new commission.
+ * This does not create a reward and does not write referral rows.
  */
 export async function awardReferralOnPaidPremium(params: {
   paidUserId: string;
 }): Promise<{ awarded: boolean; reason: string }> {
-  const paidUser = await prisma.user.findUnique({
-    where: { id: params.paidUserId },
-    select: {
-      id: true,
-      email: true,
-      referredById: true,
-      accountTier: true,
-    },
-  });
-
-  if (!paidUser?.referredById) {
-    return { awarded: false, reason: "no_referrer" };
-  }
-
-  if (paidUser.referredById === paidUser.id) {
-    return { awarded: false, reason: "self_referral" };
-  }
-
-  if (!isPremiumTier(paidUser.accountTier as AccountTier)) {
-    return { awarded: false, reason: "not_premium" };
-  }
-
-  const existing = await prisma.referralReward.findUnique({
-    where: { referredUserId: paidUser.id },
-  });
-  if (existing) {
-    return { awarded: false, reason: "already_awarded" };
-  }
-
-  const monthStart = new Date();
-  monthStart.setUTCDate(1);
-  monthStart.setUTCHours(0, 0, 0, 0);
-
-  const monthCount = await prisma.referralReward.count({
-    where: {
-      referrerId: paidUser.referredById,
-      createdAt: { gte: monthStart },
-      status: { not: "clawed_back" },
-    },
-  });
-
-  if (monthCount >= REFERRAL_MAX_REWARDS_PER_MONTH) {
-    return { awarded: false, reason: "monthly_cap" };
-  }
-
-  const referrer = await prisma.user.findUnique({
-    where: { id: paidUser.referredById },
-    select: { id: true, email: true },
-  });
-  if (!referrer) {
-    return { awarded: false, reason: "referrer_missing" };
-  }
-
-  // Same email domain self-farm heuristic (optional soft block for exact same email only)
-  if (referrer.email.toLowerCase() === paidUser.email.toLowerCase()) {
-    return { awarded: false, reason: "same_email" };
-  }
-
-  const availableAt = new Date();
-  availableAt.setDate(availableAt.getDate() + REFERRAL_HOLD_DAYS);
-
-  await prisma.referralReward.create({
-    data: {
-      referrerId: referrer.id,
-      referredUserId: paidUser.id,
-      amountCents: REFERRAL_REWARD_CENTS,
-      status: "pending",
-      availableAt,
-      stripeSessionId: null,
-      note: "Promotional Premium credit — paid referred member",
-    },
-  });
-
-  return { awarded: true, reason: "created" };
+  void params;
+  return { awarded: false, reason: "program_off" };
 }
 
 export async function requestPaypalPayout(params: {

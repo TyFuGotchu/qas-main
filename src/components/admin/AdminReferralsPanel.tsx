@@ -103,9 +103,9 @@ export function AdminReferralsPanel() {
           Referrals
         </h3>
         <p className="mt-1 font-mono text-xs text-slate-500">
-          $5 promotional Premium credit per paid invite. PayPal requests only
-          above $25 — pay offline, then mark paid. Credit stays on the account
-          until a PayPal cash-out. It is not applied to a card processor.
+          The site referral program is off. New $5 rewards are not created,
+          and PayPal cash-out no longer moves money. Rows below are historical
+          balances to pay manually. New affiliates use Whop at 30% recurring.
         </p>
       </div>
 

@@ -12,7 +12,7 @@ export async function POST() {
   return NextResponse.json(
     {
       error:
-        "Promotional credit is no longer applied to a card processor. Your balance stays on your account. PayPal cash-out is unchanged.",
+        "Promotional credit is no longer applied to a card processor, and PayPal cash-out is off. This route moves no money.",
     },
     { status: 410 }
   );
