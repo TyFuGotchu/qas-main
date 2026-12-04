@@ -113,7 +113,7 @@ export const PREMIUM_INCLUDE_STRIP_ITEMS = [
 export const PREMIUM_INCLUDES_HEADLINE = "One plan. The full Quicksilver stack.";
 
 export const PREMIUM_INCLUDES_SUBHEADLINE =
-  "Tools $39.99, Copy $99, Full $119.99. Quant Protocol is TradeLocker Desktop and a separate Desk flag — not inside Tools.";
+  "Quant Protocol is $199/month on Whop, or $1,499 for 12 months as one payment with no auto-renewal.";
 
 export const PREMIUM_INCLUDES_ONE_LINER =
   `Premium includes: Quicksilver Quant Protocol bot, ${PROP_FIRM_CHALLENGE_DAYS}-day playbook, ${TOOL_COUNT} tools, ${CHART_ACADEMY_STATS.lessonCount} lessons, live terminal & Prop OS.`;

@@ -201,6 +201,13 @@ export function AuthForm({ mode }: AuthFormProps) {
             onChange={(e) => setForm({ ...form, password: e.target.value })}
             placeholder="••••••••"
           />
+          {mode === "login" && (
+            <p className="text-right">
+              <Link href="/forgot-password" className="font-mono text-xs text-cyan-400 hover:underline">
+                Forgot password?
+              </Link>
+            </p>
+          )}
           {mode === "register" && (
             <p className="font-mono text-[10px] text-slate-600">
               {PASSWORD_REQUIREMENTS_HINT}

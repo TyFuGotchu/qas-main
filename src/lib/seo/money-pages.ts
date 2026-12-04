@@ -22,7 +22,7 @@ export const MONEY_PAGES: MoneyPageLink[] = [
     href: "/",
     title: "Quicksilver Algo home",
     description:
-      "TradeLocker risk desk for traders and Arsenals for prop firms. Tools $39.99, Copy $99, Full $119.99.",
+      "Quicksilver Quant Protocol for TradeLocker. $199/month on Whop.",
     priority: "core",
   },
   {
@@ -101,7 +101,7 @@ export const HOMEPAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: "What is Quicksilver Algo?",
     answer:
-      "Quicksilver is a TradeLocker desk for traders and Arsenals for prop firms. Plans: Tools $39.99, Copy $99, Full $119.99. You do not need an E8 account.",
+      "Quicksilver Quant Protocol is a TradeLocker bot. Quant Protocol is $199/month on Whop. Prop Firm Protocol is free on Whop.",
   },
   {
     question: "How do I get the Quicksilver Quant Protocol bot on TradeLocker?",
@@ -120,12 +120,12 @@ export const HOMEPAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: "How much is Premium Quant?",
     answer:
-      "Tools $39.99, Copy $99, Full $119.99. No public coupons. Quant Protocol is a separate TradeLocker Desktop flag.",
+      "Quant Protocol is $199/month, or $1,499 for 12 months as one payment. Buy on Whop.",
   },
   {
     question: "Can I cancel Premium anytime?",
     answer:
-      "Yes. Cancel via your Stripe receipt portal. Trading involves risk — results are never guaranteed.",
+      "Billing is on Whop. Cancel there. Trading involves risk. Results are not guaranteed.",
   },
 ];
 

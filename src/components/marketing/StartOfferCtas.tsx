@@ -27,7 +27,7 @@ export function StartOfferCtas({
     >
       <Link href="/pricing">
         <Button variant="gold" size={size} className="w-full sm:w-auto">
-          Pricing — $39.99 / $99 / $119.99
+          Pricing — $199/month on Whop
         </Button>
       </Link>
     </div>

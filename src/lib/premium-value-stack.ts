@@ -26,7 +26,7 @@ export const PREMIUM_VALUE_PILLARS = [
     id: "prop-playbook",
     title: `${PROP_FIRM_CHALLENGE_DAYS}-Day Prop Firm Playbook`,
     description:
-      "Day-by-day profit caps, consistency rules, and session tasks — pass your challenge in one week without breaching the 20% rule.",
+      "Day-by-day profit caps, consistency rules, and session tasks. A planning framework only. Not a pass, payout, or profit.",
     href: PROP_FIRM_PLAYBOOK_HREF,
   },
   {

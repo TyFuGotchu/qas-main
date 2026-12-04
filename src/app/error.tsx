@@ -49,6 +49,9 @@ export default function GlobalError({
           </Link>
         </div>
       </div>
+      <p className="absolute bottom-6 left-0 right-0 px-4 text-center font-mono text-[11px] leading-relaxed text-[#9AA3B2]">
+        Education and software only. Not financial advice. Trading carries substantial risk. Results are not guaranteed. Quicksilver is not a broker or prop firm.
+      </p>
     </div>
   );
 }

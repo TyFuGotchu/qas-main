@@ -416,7 +416,7 @@ async function main() {
       color: ink,
     });
     const next = [
-      "This kit is the paper system. Premium Quant ($149.99/mo) unlocks:",
+      "This kit is the paper system. Premium Quant ($199/mo) unlocks:",
       "• Interactive 7-day tracker in the dashboard + day-complete emails",
       "• Planning engines (risk, survival sims, confluence, more)",
       "• Chart Academy + live terminal tools",

@@ -59,7 +59,7 @@ export async function sendPremiumAccessConfirmation(params: {
       <a href="${quantUrl}" style="color:#00e5ff;">Quant Protocol guide</a>
     </p>
     <p style="color:#64748b;font-size:12px;margin-top:24px;">
-      Plan: ${params.accountTier} · list price ${PREMIUM_PRICE}/mo when subscribed via Stripe.
+      Plan: ${params.accountTier} · Quant Protocol is ${PREMIUM_PRICE}/month on Whop.
     </p>
   `);
 

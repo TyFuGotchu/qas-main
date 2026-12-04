@@ -9,7 +9,8 @@ import { useSession } from "@/providers/SessionProvider";
 import { Menu, X, Zap } from "lucide-react";
 import { PUBLIC_NAV } from "@/lib/site-ia";
 
-function isNavLinkActive(pathname: string, href: string): boolean {
+function isNavLinkActive(pathname: string, href: string, external: boolean): boolean {
+  if (external) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -45,20 +46,32 @@ export function PublicNav() {
           </Link>
 
           <nav className="hidden items-center gap-6 md:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-[13px] tracking-tight transition-colors",
-                  isNavLinkActive(pathname, link.href)
-                    ? "text-[#7FE7DC]"
-                    : "text-[#9AA3B2] hover:text-[#F3F5F7]"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[13px] tracking-tight text-[#9AA3B2] transition-colors hover:text-[#F3F5F7]"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "text-[13px] tracking-tight transition-colors",
+                    isNavLinkActive(pathname, link.href, link.external)
+                      ? "text-[#7FE7DC]"
+                      : "text-[#9AA3B2] hover:text-[#F3F5F7]"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -92,21 +105,34 @@ export function PublicNav() {
             onClick={() => setMobileOpen(false)}
           />
           <nav className="absolute right-0 top-14 flex w-full max-w-xs flex-col gap-1 border-b border-l border-slate-800/60 bg-obsidian-950 p-4 shadow-xl sm:top-16">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  "rounded-[6px] px-4 py-3 text-sm tracking-tight transition-colors",
-                  isNavLinkActive(pathname, link.href)
-                    ? "bg-white/[0.04] text-[#7FE7DC]"
-                    : "text-[#9AA3B2] hover:bg-white/[0.03] hover:text-[#F3F5F7]"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-[6px] px-4 py-3 text-sm tracking-tight text-[#9AA3B2] hover:bg-white/[0.03] hover:text-[#F3F5F7]"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-[6px] px-4 py-3 text-sm tracking-tight transition-colors",
+                    isNavLinkActive(pathname, link.href, link.external)
+                      ? "bg-white/[0.04] text-[#7FE7DC]"
+                      : "text-[#9AA3B2] hover:bg-white/[0.03] hover:text-[#F3F5F7]"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
             {user ? (
               <Link
                 href="/dashboard"

@@ -151,8 +151,7 @@ export function PlaybookChallengeWidget({
             </p>
           ) : (
             <p className="mt-2 text-sm text-slate-400">
-              Follow the day-by-day plan, mark each session complete, and pass your challenge in
-              one week.
+              Follow the day-by-day plan and mark each session complete. This is a planning framework, not a pass or a payout.
             </p>
           )}
         </div>

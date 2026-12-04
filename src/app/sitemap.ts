@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
-const SITE_UPDATED = new Date("2026-10-25");
+const SITE_UPDATED = new Date("2026-12-04");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -29,6 +29,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/terms`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: `${SITE_URL}/refund`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
     },
   ];
 }

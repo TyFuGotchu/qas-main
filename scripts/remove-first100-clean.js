@@ -108,8 +108,8 @@ for (const file of walk(root)) {
 
   // String content
   text = text.replace(/FIRST100/g, "");
-  text = text.replace(/\$89\.99/g, "$149.99");
-  text = text.replace(/\b89\.99\b/g, "149.99");
+  text = text.replace(/\$89\.99/g, "$199");
+  text = text.replace(/\b89\.99\b/g, "199");
   text = text.replace(/\$60 off/gi, "");
   text = text.replace(/prefilled_promo_code[^&\s"']*/g, "");
   text = text.replace(/getPremiumCheckoutUrl\(true\)/g, "getPremiumCheckoutUrl()");

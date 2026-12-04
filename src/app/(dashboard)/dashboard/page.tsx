@@ -3,6 +3,7 @@ import Link from "next/link";
 import { QUANT_PROTOCOL } from "@/lib/trading-bots";
 import { ACCESS_PRICE } from "@/lib/site-ia";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import { WHOP_LINKS } from "@/lib/whop";
 
 export default async function DashboardPage() {
   const user = await getFreshSession();
@@ -17,7 +18,17 @@ export default async function DashboardPage() {
           Your TradeLocker bot
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          Welcome back, {user?.name ?? user?.email}. Full access is {ACCESS_PRICE} per month.
+          Welcome back, {user?.name ?? user?.email}. Quant Protocol is {ACCESS_PRICE} per month on Whop.
+        </p>
+        <p className="mt-3 text-sm text-slate-300">
+          <a
+            href={WHOP_LINKS.store}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#7FE7DC] hover:underline"
+          >
+            Members: access everything in Whop
+          </a>
         </p>
       </div>
 

@@ -124,19 +124,19 @@ export const HOME_COMPARISON = {
 
 export const HOME_PRICING = {
   title: "Choose how you want to start",
-  chooserLabel: "Tools $39.99 · Copy $99 · Full $119.99",
+  chooserLabel: "Quant Protocol $199/month on Whop",
   microcopy:
     "Cancel anytime. Educational tools only. Trading is high risk. Not financial advice. Bot is a separate Desk flag.",
   trial: {
-    name: "Tools",
-    price: "$39.99",
-    priceNote: "/mo",
-    then: "Risk desk. Bot not included.",
-    body: "Rule Desk, presets, flatten, journal, live terminal.",
-    exclusion: "Bot not included in Tools",
-    extra: "Quant Protocol is a separate Desktop flag.",
-    cta: "Tools $39.99",
-    heroCta: "Tools $39.99",
+    name: "Quant Protocol",
+    price: "$199",
+    priceNote: "/month",
+    then: "TradeLocker bot. Buy on Whop.",
+    body: "Quicksilver Quant Protocol on TradeLocker.",
+    exclusion: "Not a broker account",
+    extra: "12 months is $1,499, one payment, no auto-renewal.",
+    cta: "Quant Protocol $199",
+    heroCta: "Quant Protocol $199",
   },
   discount: {
     name: "Full",
@@ -150,7 +150,7 @@ export const HOME_PRICING = {
   },
 } as const;
 
-export const HOME_LANDING_PREMIUM_CTA = "See pricing — $39.99 / $99 / $119.99";
+export const HOME_LANDING_PREMIUM_CTA = "See pricing — from $199/month on Whop";
 export const HOME_LANDING_CODE_HINT = "No public coupons.";
 
 export const HOME_FOR = [
@@ -194,16 +194,16 @@ export const HOME_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "What is the first-month discount?",
-    answer: "There is no public 30% coupon. Plans are Tools $39.99, Copy $99, Full $119.99.",
+    answer: "There is no public coupon. Quant Protocol is $199/month or $1,499 for 12 months on Whop.",
   },
   {
     question: "How do I start a paid plan?",
-    answer: "Open /pricing. Tools $39.99, Copy $99, Full $119.99. No public coupons.",
+    answer: "Open /pricing. Paid plans go to Whop. Quant Protocol is $199/month.",
   },
   {
     question: "Which prop firm does Quicksilver recommend?",
     answer:
-      "E8 Markets is the recommended prop firm. Open the E8 Execution Center for rules, risk presets, and Direct Signup. You can use Quicksilver without an E8 account.",
+      "Quicksilver does not sell a prop-firm account. Prop Firm Protocol is free on Whop. Firm rules are set by the firm.",
   },
   {
     question: "Is this a guaranteed way to pass a prop firm?",
@@ -217,7 +217,7 @@ export const HOME_FAQS: { question: string; answer: string }[] = [
   {
     question: "Do I buy the bot separately?",
     answer:
-      "Quant Protocol is a separate TradeLocker Desktop flag. It is not bundled into Tools $39.99.",
+      "Quant Protocol is $199/month on Whop, or $1,499 for 12 months as one payment.",
   },
   {
     question: "Is this set and forget?",
@@ -230,7 +230,7 @@ export const HOME_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "How do I cancel?",
-    answer: "Cancel anytime from your billing / profile flow or Stripe receipt portal.",
+    answer: "Billing is on Whop. Cancel from your Whop purchase. The 12-month plan does not auto-renew.",
   },
 ];
 
@@ -243,7 +243,7 @@ export const QUANT_PROTOCOL_STEPS = [
   {
     step: 2,
     title: "Pick a Desk plan",
-    text: "Tools $39.99 is the risk desk (bot not included). Copy $99 is the TV webhook. Full is $119.99. See /pricing.",
+    text: "Quant Protocol is $199/month on Whop. See /pricing for mentorship, the bundle, and custom bots.",
   },
   {
     step: 3,

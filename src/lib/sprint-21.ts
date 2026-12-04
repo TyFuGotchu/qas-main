@@ -3,7 +3,7 @@
 export const SPRINT_GOAL = "$1,000 in ~21 days";
 
 export const SPRINT_MATH = [
-  "7 Premium at $149.99 = ~$1,050",
+  "Premium Quant is $199/month on Whop",
   "Or mix: 4 Premium (~$600) + affiliates + ~14 x $29 kits (~$400)",
   "Or ~35 kit sales alone = $1,015",
 ];
@@ -44,7 +44,7 @@ export const SPRINT_DAILY = [
 export const SPRINT_EMAILS = {
   kitToWarm: `Subject: $29 paper system if Premium isn't the move yet
 
-Quick note — if $149.99/mo isn't the right step this week, I put the 7-day challenge process on paper:
+Quick note — if $199/mo isn't the right step this week, I put the 7-day challenge process on paper:
 
 Daily caps, consistency math, printable tracker. $29 one-time.
 
@@ -63,7 +63,7 @@ Quicksilver Algo`,
 
 Following up on your TradeLocker / Quicksilver request.
 
-Premium Quant is $149.99/mo — bot on TradeLocker Desktop + playbook + tools + academy + guidance. Not a free demo EA.
+Premium Quant is $199/mo — bot on TradeLocker Desktop + playbook + tools + academy + guidance. Not a free demo EA.
 
 How access works: https://quicksilveralgo.com/quant-protocol
 

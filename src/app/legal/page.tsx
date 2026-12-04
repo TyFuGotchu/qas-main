@@ -19,8 +19,9 @@ export default function LegalPage() {
         <p>{LEGAL_FOOTER}</p>
         <p>
           Quicksilver Algo Systems provides the Quicksilver Quant Protocol automated trading
-          bot for TradeLocker. Access is {ACCESS_PRICE} per month. The subscription also
-          includes future bots as they are released.
+          bot for TradeLocker. Monthly access is {ACCESS_PRICE}. Twelve months is $1,499
+          as one payment with no auto-renewal. Purchases and billing are handled through
+          Whop. The subscription also includes future bots as they are released.
         </p>
         <p>
           This software is for education. It is not investment advice, a signal service, or
@@ -44,6 +45,18 @@ export default function LegalPage() {
           and{" "}
           <Link href="/pricing" className="text-[#7FE7DC] hover:underline">
             pricing
+          </Link>
+          ,{" "}
+          <Link href="/terms" className="text-[#7FE7DC] hover:underline">
+            terms
+          </Link>
+          ,{" "}
+          <Link href="/privacy" className="text-[#7FE7DC] hover:underline">
+            privacy
+          </Link>
+          , and{" "}
+          <Link href="/refund" className="text-[#7FE7DC] hover:underline">
+            refunds
           </Link>
           .
         </p>

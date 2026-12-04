@@ -10,8 +10,13 @@ const PUBLIC_ROUTES = [
   "/pricing",
   "/login",
   "/register",
+  "/forgot-password",
+  "/reset-password",
   "/support",
   "/legal",
+  "/terms",
+  "/privacy",
+  "/refund",
 ];
 
 const RETIRED_PUBLIC_PREFIXES = [
@@ -198,6 +203,7 @@ export async function middleware(request: NextRequest) {
 
   if (
     pathname.startsWith("/api/auth") ||
+    pathname.startsWith("/api/custom-bot") ||
     pathname.startsWith("/api/webhooks/stripe") ||
     pathname.startsWith("/api/webhooks/resend") ||
     pathname.startsWith("/api/webhooks/tradingview") ||

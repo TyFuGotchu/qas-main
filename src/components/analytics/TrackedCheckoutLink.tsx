@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { trackBeginCheckout } from "@/lib/analytics/ga-events";
 import {
   type CheckoutOffer,
-  DISCOUNT_FIRST_MONTH_PRICE_NUMBER,
   getCheckoutUrl,
   PREMIUM_PRICE_NUMBER,
 } from "@/lib/pricing-constants";
@@ -18,7 +17,7 @@ interface TrackedCheckoutLinkProps {
   offer?: CheckoutOffer;
 }
 
-/** Stripe checkout link that fires GA4 begin_checkout (mark as Key Event in GA). */
+/** Whop checkout link that fires GA4 begin_checkout. */
 export function TrackedCheckoutLink({
   source,
   children,
@@ -28,20 +27,14 @@ export function TrackedCheckoutLink({
 }: TrackedCheckoutLinkProps) {
   void withPromo;
   const href = getCheckoutUrl(offer);
-  const value =
-    offer === "trial"
-      ? 0
-      : offer === "discount"
-        ? DISCOUNT_FIRST_MONTH_PRICE_NUMBER
-        : PREMIUM_PRICE_NUMBER;
 
   return (
     <a
       href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      target="_blank"
+      rel="noopener noreferrer"
       className={cn(className)}
-      onClick={() => trackBeginCheckout(`${source}_${offer}`, value)}
+      onClick={() => trackBeginCheckout(`${source}_${offer}`, PREMIUM_PRICE_NUMBER)}
     >
       {children}
     </a>

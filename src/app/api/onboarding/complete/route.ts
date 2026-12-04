@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Premium unlocks after Stripe checkout. Subscribe with , then continue.",
+            "Quant Protocol is sold on Whop. Members access everything there. Existing accounts on this site are unchanged.",
           code: "PAYMENT_REQUIRED",
         },
         { status: 402 }

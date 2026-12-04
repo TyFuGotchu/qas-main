@@ -131,12 +131,12 @@ ${signOff()}`,
   {
     id: "billing-help",
     label: "Billing — how to manage subscription",
-    description: "Stripe billing.",
+    description: "Whop billing.",
     defaultAudience: "custom",
-    subject: "Billing — Stripe",
+    subject: "Billing — Whop",
     body: `Hi,
 
-Full access is $199 per month on Stripe. Manage it from your Stripe receipt, or reply with the email on the account.
+Quant Protocol is $199 per month on Whop, or $1,499 for 12 months as one payment with no auto-renewal. Manage the purchase in Whop, or reply with the email on the account.
 
 ${PRICING}
 

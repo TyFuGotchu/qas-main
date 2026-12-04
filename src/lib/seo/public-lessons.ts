@@ -143,7 +143,7 @@ const CATEGORY_GUIDES: ChartingGuide[] = ACADEMY_CATEGORIES.map((cat) => ({
       answer:
         cat.id === "chart-reading"
           ? "The Chart Reading guide is free. Other guides (including Forex and CFDs) require Premium — free members still get a short preview."
-          : "Preview the first section free. Full Forex, CFD, and other guides unlock with Premium Quant ($149.99/mo).",
+          : "Preview the first section free. Full Forex, CFD, and other guides unlock with Premium Quant ($199/mo).",
     },
   ],
 }));

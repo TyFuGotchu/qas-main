@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FOOTER_NAV, LEGAL_FOOTER } from "@/lib/site-ia";
+import { FOOTER_NAV, LEGAL_FOOTER, LEGAL_NAV } from "@/lib/site-ia";
 import { useSession } from "@/providers/SessionProvider";
 
 export function SiteFooter() {
@@ -36,7 +36,7 @@ export function SiteFooter() {
                   Logout
                 </button>
               ) : (
-                <FooterLink key={link.href} href={link.href}>
+                <FooterLink key={link.href} href={link.href} external={link.external}>
                   {link.label}
                 </FooterLink>
               )
@@ -47,7 +47,14 @@ export function SiteFooter() {
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
             Legal
           </p>
-          <p className="mt-3 text-[11px] leading-5 text-[#9AA3B2]">{LEGAL_FOOTER}</p>
+          <div className="mt-3 space-y-1">
+            {LEGAL_NAV.map((link) => (
+              <FooterLink key={link.href} href={link.href}>
+                {link.label}
+              </FooterLink>
+            ))}
+          </div>
+          <p className="mt-4 text-[11px] leading-5 text-[#9AA3B2]">{LEGAL_FOOTER}</p>
         </div>
       </div>
       <div className="border-t border-white/[0.08] px-6 py-3.5 sm:px-8">
@@ -59,12 +66,26 @@ export function SiteFooter() {
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: ReactNode }) {
+function FooterLink({
+  href,
+  children,
+  external = false,
+}: {
+  href: string;
+  children: ReactNode;
+  external?: boolean;
+}) {
+  const className =
+    "flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]";
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className="flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]"
-    >
+    <Link href={href} className={className}>
       {children}
     </Link>
   );

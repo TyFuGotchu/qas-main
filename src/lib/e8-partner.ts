@@ -71,8 +71,8 @@ function publicEnv(name: string): string {
   return process.env[name]?.trim() || "";
 }
 
-export const E8_AFFILIATE_URL = "https://e8markets.com/d/C19F0A0D";
-export const E8_AFFILIATE_CODE = "C19F0A0D";
+export const E8_AFFILIATE_URL = "";
+export const E8_AFFILIATE_CODE = "";
 
 function isE8TrackedAffiliateUrl(url: string): boolean {
   try {
@@ -88,7 +88,7 @@ function isE8TrackedAffiliateUrl(url: string): boolean {
 export function getE8ReferralUrl(): string {
   const fromEnv = publicEnv(E8_REFERRAL_LINK_ENV);
   if (fromEnv && isE8TrackedAffiliateUrl(fromEnv)) return fromEnv;
-  return E8_AFFILIATE_URL;
+  return "";
 }
 
 export const E8_PROMO_COMPLIANCE =
@@ -221,8 +221,8 @@ export const E8_RULES = {
 export const E8_SIGNUP = {
   cta: "Open E8 Account",
   liveBody:
-    "Open your E8 account through the official Quicksilver referral path so attribution stays on this desk.",
-  codeHint: `Use code ${E8_AFFILIATE_CODE} at E8 checkout if shown.`,
+    "E8 promo links are retired. Confirm any firm account on that firm's own site.",
+  codeHint: "No Quicksilver promo code is offered.",
 } as const;
 
 export const E8_OVERVIEW_CHIPS = [

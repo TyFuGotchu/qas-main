@@ -29,8 +29,8 @@ for (const file of files) {
     "full Premium access"
   );
   text = text.replace(/FIRST100/g, "Premium");
-  text = text.replace(/\$89\.99/g, "$149.99");
-  text = text.replace(/([^0-9.])89\.99/g, "$1149.99"); // oops wrong - fix
+  text = text.replace(/\$89\.99/g, "$199");
+  text = text.replace(/([^0-9.])89\.99/g, (_, prefix) => `${prefix}$199`);
   // fix the bad replace above - don't do 89.99 that way
 
   text = text.replace(/PREMIUM_PROMO_FIRST_MONTH/g, "PREMIUM_PRICE");
@@ -45,7 +45,7 @@ for (const file of files) {
   text = text.replace(/getPremiumCheckoutUrl\(false\)/g, "getPremiumCheckoutUrl()");
 
   // Undo accidental 1149 if any
-  text = text.replace(/\$1149\.99/g, "$149.99");
+  text = text.replace(/\$1149\.99/g, "$199");
 
   if (text !== orig) {
     fs.writeFileSync(file, text);

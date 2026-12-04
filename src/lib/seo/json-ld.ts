@@ -324,7 +324,7 @@ export function websiteJsonLd(params?: {
     name: params?.name ?? "Quicksilver Algo Systems",
     description:
       params?.description ??
-      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month.",
+      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Quant Protocol is $199/month or $1,499 for 12 months. Buy on Whop.",
     url: SITE_URL,
     inLanguage: "en-US",
     publisher: PUBLISHER,

@@ -87,8 +87,8 @@ for (const file of walk(root)) {
 
   // Literal promo strings
   text = text.replace(/FIRST100/g, "");
-  text = text.replace(/\$89\.99/g, "$149.99");
-  text = text.replace(/(?<![0-9.])89\.99(?![0-9])/g, "149.99");
+  text = text.replace(/\$89\.99/g, "$199");
+  text = text.replace(/(?<![0-9.])89\.99(?![0-9])/g, "199");
   text = text.replace(/\$60 off/gi, "");
   text = text.replace(/getPremiumCheckoutUrl\(true\)/g, "getPremiumCheckoutUrl()");
   text = text.replace(/getPremiumCheckoutUrl\(false\)/g, "getPremiumCheckoutUrl()");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AccountTier } from "@/types";
 import {
@@ -8,9 +8,8 @@ import {
   PREMIUM_PRICE,
 } from "@/lib/pricing-tiers";
 import {
-  type CheckoutOffer,
-  DISCOUNT_FIRST_MONTH_PRICE_NUMBER,
   getCheckoutUrl,
+  PREMIUM_PRICE_NUMBER,
 } from "@/lib/pricing-constants";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -25,72 +24,15 @@ export function ChooseTierForm() {
   const { setUser } = useSession();
   const [selectedTier, setSelectedTier] = useState<AccountTier | null>(null);
   const [loading, setLoading] = useState(false);
-  const [waitingForPayment, setWaitingForPayment] = useState(false);
+  const [whopOpened, setWhopOpened] = useState(false);
   const [error, setError] = useState("");
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const stopPolling = useCallback(() => {
-    if (pollRef.current) {
-      clearInterval(pollRef.current);
-      pollRef.current = null;
-    }
-    setWaitingForPayment(false);
-  }, []);
-
-  useEffect(() => () => stopPolling(), [stopPolling]);
-
-  async function refreshSessionFromDatabase(): Promise<boolean> {
-    try {
-      const res = await fetch("/api/auth/refresh-session", { method: "POST" });
-      if (!res.ok) return false;
-
-      const data = await res.json();
-      setUser(data.user);
-
-      const isPremium =
-        data.user?.subscriptionTier === "TIER_2" ||
-        data.user?.subscriptionTier === "TIER_1" ||
-        data.user?.subscriptionTier === "LIFETIME";
-
-      if (isPremium && data.user?.onboardingComplete) {
-        stopPolling();
-        router.refresh();
-        router.push(
-          data.user?.profileComplete ? "/dashboard" : "/onboarding/profile"
-        );
-        return true;
-      }
-    } catch {
-      // ignore polling errors
-    }
-    return false;
-  }
-
-  function startPaymentPolling() {
-    stopPolling();
-    setWaitingForPayment(true);
-    setError("");
-
-    void refreshSessionFromDatabase();
-
-    pollRef.current = setInterval(() => {
-      void refreshSessionFromDatabase();
-    }, 3000);
-
-    setTimeout(() => stopPolling(), 120_000);
-  }
-
-  function handlePremiumCheckout(offer: CheckoutOffer = "discount") {
+  function handlePremiumCheckout() {
     setSelectedTier("Premium Quant");
-    const href = getCheckoutUrl(offer);
-    const value = offer === "trial" ? 0 : DISCOUNT_FIRST_MONTH_PRICE_NUMBER;
-    trackBeginCheckout(`onboarding_pricing_${offer}`, value);
-    if (href.startsWith("http")) {
-      window.open(href, "_blank", "noopener,noreferrer");
-      startPaymentPolling();
-      return;
-    }
-    window.location.assign(href);
+    trackBeginCheckout("onboarding_pricing_premium", PREMIUM_PRICE_NUMBER);
+    window.open(getCheckoutUrl("premium"), "_blank", "noopener,noreferrer");
+    setError("");
+    setWhopOpened(true);
   }
 
   async function handleFreeContinue() {
@@ -205,7 +147,7 @@ export function ChooseTierForm() {
                       className="w-full"
                       onClick={(e) => {
                         e.stopPropagation();
-                        handlePremiumCheckout("premium");
+                        handlePremiumCheckout();
                       }}
                     >
                       Start for {PREMIUM_PRICE}
@@ -223,10 +165,10 @@ export function ChooseTierForm() {
         ))}
       </div>
 
-      {waitingForPayment && (
+      {whopOpened && (
         <p className="rounded border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-center font-mono text-sm text-cyan-terminal">
-          Waiting for Stripe checkout… Complete payment in the other tab. We&apos;ll
-          detect it automatically.
+          Checkout opened on Whop. Members: access everything in Whop. Existing
+          accounts on this site are unchanged.
         </p>
       )}
 
@@ -240,7 +182,7 @@ export function ChooseTierForm() {
         <Button
           variant="primary"
           size="lg"
-          disabled={!selectedTier || loading || waitingForPayment}
+          disabled={!selectedTier || loading}
           onClick={handleConfirm}
         >
           {loading

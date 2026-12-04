@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 /**
- * TradingView Master Suite → TradeLocker copy webhook.
+ * TradingView alert webhook. Public copy-trading pages are retired.
  * Payload schema is TBD (Ty). This stub authenticates, logs, and returns 200.
  * Does not execute trades until the alert JSON is wired.
  */

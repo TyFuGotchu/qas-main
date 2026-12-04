@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Quicksilver Algo",
   },
   description:
-    "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month. More bots are included for subscribers as they are released.",
+    "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Quant Protocol is $199/month or $1,499 for 12 months. Buy on Whop.",
   applicationName: "Quicksilver Algo Systems",
   authors: [{ name: "Quicksilver Algo Systems", url: siteUrl }],
   creator: "Quicksilver Algo Systems",
@@ -41,9 +41,12 @@ export const metadata: Metadata = {
     "automated bot TradeLocker",
   ],
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
-    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
-    shortcut: "/icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
   openGraph: {
     type: "website",
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
     siteName: "Quicksilver Algo Systems",
     title: "TradeLocker Bot | Quicksilver Quant Protocol Automated Trading",
     description:
-      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Full access is $199 per month.",
+      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. $199/month or $1,499 for 12 months on Whop.",
     images: [
       {
         url: "/og?v=default",
@@ -67,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TradeLocker Bot | Quicksilver Quant Protocol",
     description:
-      "Automated trading bot for TradeLocker. Quicksilver Quant Protocol is $199 per month.",
+      "Automated trading bot for TradeLocker. Quant Protocol is $199/month on Whop.",
     images: ["/og?v=default"],
   },
   robots: {

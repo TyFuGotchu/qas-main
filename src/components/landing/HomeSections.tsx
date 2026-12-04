@@ -417,7 +417,7 @@ export function HomePricingChooser() {
       className="scroll-mt-28 border-t border-white/[0.05]"
     >
       <div id="pricing" className="mx-auto max-w-5xl scroll-mt-28">
-        <Eyebrow>Tools $39.99 · Copy $99 · Full $119.99</Eyebrow>
+        <Eyebrow>Quant Protocol $199/month on Whop</Eyebrow>
         <h2 className="mt-4 text-center text-2xl font-semibold tracking-tight text-[#F3F5F7] sm:text-4xl">
           {HOME_PRICING.title}
         </h2>
