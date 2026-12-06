@@ -55,7 +55,13 @@ export default function LandingPage() {
       />
       <section className="px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
+          <Link
+            href="/tripwire"
+            className="inline-flex max-w-full items-center rounded-full border border-[#7FE7DC]/30 bg-[#141A24] px-3 py-1.5 text-sm leading-snug text-[#C9C2D6] transition-colors hover:text-[#7FE7DC]"
+          >
+            New: Tripwire, our free Base token safety scanner. Check before you buy.
+          </Link>
+          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
             Quicksilver Algo Systems
           </p>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#F3F5F7] sm:text-5xl">

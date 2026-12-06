@@ -12,6 +12,18 @@ const STATIC_PAGES: {
 }[] = [
   { path: "/", file: "src/app/(public)/page.tsx", priority: 1, changeFrequency: "weekly" },
   {
+    path: "/tripwire",
+    file: "src/app/(public)/tripwire/page.tsx",
+    priority: 0.8,
+    changeFrequency: "weekly",
+  },
+  {
+    path: "/tripwire/how-to-spot-a-rug",
+    file: "src/app/(public)/tripwire/how-to-spot-a-rug/page.tsx",
+    priority: 0.7,
+    changeFrequency: "monthly",
+  },
+  {
     path: "/pricing",
     file: "src/app/(public)/pricing/page.tsx",
     priority: 0.8,

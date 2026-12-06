@@ -1,6 +1,7 @@
 /** Edge-safe public URL prefixes. Middleware can import this file. */
 export const PUBLIC_CONTENT_PREFIXES = [
   "/tradelocker-trading-bot",
+  "/tripwire",
   "/affiliates",
   "/prop-firm-trading",
   "/strategies",

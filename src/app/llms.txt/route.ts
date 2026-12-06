@@ -6,6 +6,8 @@ const SITE = "https://quicksilveralgo.com";
 export function GET() {
   const pages = [
     `- ${SITE}/ — Quicksilver | TradeLocker Trading Bot`,
+    `- ${SITE}/tripwire — Tripwire Scanner. Check a Base token before you buy.`,
+    `- ${SITE}/tripwire/how-to-spot-a-rug — How to spot a honeypot, hidden tax, unlocked liquidity, and a risky deployer on Base.`,
     `- ${SITE}/pricing — Pricing`,
     `- ${SITE}/support — Support`,
     `- ${SITE}/legal — Legal notice`,
@@ -30,6 +32,12 @@ export function GET() {
 - Prop Firm Protocol: free checklist on Whop. Not a pass guarantee.
 - Instruments: NAS100, US30, gold (XAUUSD), silver (XAGUSD), USDCAD, US Oil
 - Quant Protocol runs on TradeLocker Desktop, not TradeLocker Web
+
+## Tripwire
+Tripwire Scanner checks a Base token before a buy: honeypot simulation, hidden buy/sell tax, LP lock, deployer/owner checks, and a 0-100 risk score. Free scans are open to everyone. Holding 300,000 $TRIPWIRE, verified in the bot with /verify, unlocks unlimited scans, full reports, alerts, and /watch. $TRIPWIRE is on Base at contract 0x2fAFaf712abed849dCf74e9394B84b654Cb7CccC. It is a utility token. No returns are promised.
+Bot: https://t.me/TripwireScannerBot
+Page: ${SITE}/tripwire
+Guide: ${SITE}/tripwire/how-to-spot-a-rug
 
 ## Where to buy
 Whop store: ${WHOP_LINKS.store}
