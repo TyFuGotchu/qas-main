@@ -279,6 +279,58 @@ model SupportInboundEmail {
   @@index([read, archived])
 }
 
+enum TripwirePledgeStatus {
+  ACTIVE
+  COMPLETED
+  BROKEN
+}
+
+/// No-sell pledge for a Base wallet holding $TRIPWIRE.
+/// Outbound transfers after startedAt break the pledge.
+model TripwirePledge {
+  id              String               @id @default(cuid())
+  wallet          String
+  durationDays    Int
+  status          TripwirePledgeStatus @default(ACTIVE)
+  startedAt       DateTime             @default(now())
+  endsAt          DateTime
+  startingBalance String
+  completedAt     DateTime?
+  brokenAt        DateTime?
+  brokenTxHash    String?
+  brokenReason    String?
+  lastCheckedAt   DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([wallet, status])
+  @@index([status, endsAt])
+}
+
+/// Badge earned by a wallet. badge = iron-hands | supply-reaper | rug-dodger
+model TripwireBadge {
+  id        String   @id @default(cuid())
+  wallet    String
+  badge     String
+  metadata  Json     @default("{}")
+  awardedAt DateTime @default(now())
+
+  @@unique([wallet, badge])
+  @@index([wallet])
+}
+
+/// Verified $TRIPWIRE burn to the dead address.
+model TripwireBurn {
+  id        String   @id @default(cuid())
+  wallet    String
+  amountRaw String
+  txHash    String   @unique
+  chainId   Int      @default(8453)
+  createdAt DateTime @default(now())
+
+  @@index([wallet])
+}
+
 /// People who requested Quant Protocol / bot access on TradeLocker (marketplace leads)
 model TradeLockerBotRequest {
   id        String   @id @default(cuid())

@@ -19,9 +19,13 @@
     "seed": "npx tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@base-org/account": "^2.6.0",
     "@prisma/client": "^5.22.0",
     "@radix-ui/react-alert-dialog": "^1.1.17",
     "@radix-ui/react-slider": "^1.4.1",
+    "@reown/appkit": "^2.0.0",
+    "@reown/appkit-adapter-wagmi": "^2.0.0",
+    "@tanstack/react-query": "^5.108.6",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "html2canvas": "^1.4.1",
@@ -35,7 +39,9 @@
     "recharts": "^3.9.0",
     "resend": "^6.17.2",
     "tailwind-merge": "^3.6.0",
-    "tsx": "^4.19.4"
+    "tsx": "^4.19.4",
+    "viem": "^2.58.10",
+    "wagmi": "^3.7.12"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
