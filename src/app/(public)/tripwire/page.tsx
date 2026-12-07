@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { Overview } from "@/components/tripwire/Overview";
+import { PlatformDisclosure } from "@/components/tripwire/PlatformDisclosure";
 import { TripwireTerminal } from "@/components/tripwire/TripwireTerminal";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -67,6 +69,10 @@ export default function TripwirePage() {
       </p>
 
       <div className="mt-10">
+        <Overview />
+      </div>
+
+      <div className="mt-6">
         <TripwireTerminal />
       </div>
 
@@ -133,6 +139,10 @@ export default function TripwirePage() {
           </Link>
           , then scan the contract in the terminal.
         </p>
+
+        <div className="mt-12">
+          <PlatformDisclosure />
+        </div>
 
         <p className="mt-10 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">{TRIPWIRE_NOTE}</p>
         <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">{LEGAL_FOOTER}</p>

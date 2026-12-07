@@ -158,6 +158,25 @@ export interface SignalRow {
   reason?: string;
 }
 
+export type WireState = "armed" | "caution" | "tripped";
+
+export interface StatusLayer {
+  key: "onchain" | "regime";
+  title: string;
+  state: WireState;
+  headline: string;
+  detail: string;
+  lines: string[];
+}
+
+export interface TripwireStatusResponse {
+  ok: boolean;
+  generatedAt: string;
+  onchain: StatusLayer;
+  regime: StatusLayer;
+  error?: string;
+}
+
 export interface SignalsResponse {
   ok: boolean;
   tier?: TierView;

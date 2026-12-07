@@ -74,6 +74,9 @@ export const SUPPLY_REAPER_MIN_TOKENS = 10_000;
 
 export const RISK_SHARE_THRESHOLD = 75;
 
+/** Flagship holder perk: free Quicksilver Quant Protocol access. */
+export const QUANT_PROTOCOL_MIN_TOKENS = 1_000_000;
+
 export const PLEDGE_DURATIONS = [7, 14, 30] as const;
 
 export type PledgeDuration = (typeof PLEDGE_DURATIONS)[number];
@@ -105,7 +108,7 @@ export const TIER_TABLE: ReadonlyArray<{
   {
     key: "apex",
     name: "Apex",
-    minTokens: 1_000_000,
+    minTokens: QUANT_PROTOCOL_MIN_TOKENS,
     blurb: "Top holder tier.",
   },
 ];
@@ -131,4 +134,8 @@ export function tierForBalance(balanceTokens: number): TierView {
 
 export function tierMeetsSentinel(tier: TierKey): boolean {
   return tier === "sentinel" || tier === "apex";
+}
+
+export function tierMeetsOperator(tier: TierKey): boolean {
+  return tier === "operator" || tierMeetsSentinel(tier);
 }
