@@ -158,7 +158,7 @@ export interface SignalRow {
   reason?: string;
 }
 
-export type WireState = "armed" | "caution" | "tripped";
+export type WireState = "armed" | "caution";
 
 export interface StatusLayer {
   key: "onchain" | "regime";
