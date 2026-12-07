@@ -23,17 +23,12 @@ const STATE_STYLES: Record<
     border: "border-[#FBBF24]/30",
     bg: "bg-[#FBBF24]/[0.06]",
   },
-  tripped: {
-    label: "Tripped",
-    dot: "bg-[#F87171]",
-    text: "text-[#F87171]",
-    border: "border-[#F87171]/30",
-    bg: "bg-[#F87171]/[0.06]",
-  },
 };
 
 function LayerCard({ layer }: { layer: StatusLayer }) {
-  const style = STATE_STYLES[layer.state];
+  // Fall back to caution so an unexpected state from the API can never leave a
+  // layer card unstyled or blank.
+  const style = STATE_STYLES[layer.state] ?? STATE_STYLES.caution;
 
   return (
     <div className={`rounded-[10px] border ${style.border} ${style.bg} p-4`}>

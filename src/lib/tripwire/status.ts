@@ -9,7 +9,9 @@ import type {
   WireState,
 } from "./types";
 
-const STATE_RANK: Record<WireState, number> = { armed: 0, caution: 1, tripped: 2 };
+// Two states only: armed or caution. The feed warns; it never issues a red
+// "this token is dead" verdict, so the escalation ladder is capped by design.
+const STATE_RANK: Record<WireState, number> = { armed: 0, caution: 1 };
 
 const SESSIONS = [
   { key: "london", label: "London", startUtc: 7, endUtc: 16 },
@@ -115,15 +117,15 @@ function buildOnchainLayer(
     );
 
     if (scan.metrics.honeypot === true) {
-      escalate("tripped");
+      escalate("caution");
       reasons.push("The sell simulation failed, which is a honeypot signature.");
     }
     if (sellTax !== null && sellTax >= 20) {
-      escalate("tripped");
+      escalate("caution");
       reasons.push(`Sell tax is ${sellTax.toFixed(2)}%, which is far beyond a normal fee.`);
     }
     if (scan.score >= 75) {
-      escalate("tripped");
+      escalate("caution");
       reasons.push(`The Tripwire Risk Score is ${scan.score}/100.`);
     }
     if (lpLocked !== null && lpLocked <= 0) {
@@ -141,7 +143,7 @@ function buildOnchainLayer(
     reasons.push("DEX Screener did not return a live pair, so liquidity cannot be sized.");
   } else if (market.liquidityUsd !== null) {
     if (market.liquidityUsd < 5_000) {
-      escalate("tripped");
+      escalate("caution");
       reasons.push(`Liquidity is only ${formatUsdCompact(market.liquidityUsd)}.`);
     } else if (market.liquidityUsd < 25_000) {
       escalate("caution");
@@ -152,9 +154,7 @@ function buildOnchainLayer(
   const headline =
     state === "armed"
       ? "Base contract and liquidity clear"
-      : state === "caution"
-        ? "Contract or liquidity needs attention"
-        : "$TRIPWIRE contract health tripped";
+      : "Contract or liquidity flag is firing";
 
   const detail =
     reasons.length > 0
@@ -195,8 +195,8 @@ function buildRegimeLayer(now: Date, market: MarketSummary | null): StatusLayer 
     detail =
       "No London or New York window is open. Off-session breakouts are the ones most likely to chop, so stand down unless your plan allows it.";
   } else if (absChange !== null && absChange >= 35) {
-    state = "tripped";
-    headline = "Volatility regime tripped";
+    state = "caution";
+    headline = "Volatility regime — stand down";
     detail = `$TRIPWIRE moved ${formatPct(change)} in 24h. Extreme volatility widens ATR, so the regime filter says stand down until it compresses.`;
   } else if (absChange !== null && absChange >= 15) {
     state = "caution";
