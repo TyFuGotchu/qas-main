@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { tierMeetsSentinel } from "@/lib/tripwire/config";
+import { SIGNAL_DESK_MIN_TOKENS, tierUnlocksSignalDesk } from "@/lib/tripwire/config";
 import type { ScanResult, SignalRow, SignalsResponse } from "@/lib/tripwire/types";
 import { fetchJson } from "./api";
 import { formatTokenAmount } from "./format";
@@ -11,9 +11,10 @@ import type { TripwireWalletState } from "./types";
 function LockedNotice({ tierName }: { tierName: string }) {
   return (
     <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#070A0F] p-4">
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBBF24]">Sentinel locked</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBBF24]">Rank locked</p>
       <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
-        Hold 300,000 $TRIPWIRE to unlock. Current tier: {tierName}.
+        Hold {SIGNAL_DESK_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 6) to unlock. Current
+        rank: {tierName}.
       </p>
     </div>
   );
@@ -52,7 +53,7 @@ export function GatedPanels({
   wallet: TripwireWalletState;
   scan: ScanResult | null;
 }) {
-  const unlocked = tierMeetsSentinel(wallet.tier.key);
+  const unlocked = tierUnlocksSignalDesk(wallet.tier.key);
   const [signals, setSignals] = useState<SignalRow[] | null>(null);
   const [signalError, setSignalError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -94,11 +95,11 @@ export function GatedPanels({
             <p className={LABEL}>Quicksilver Algo</p>
             <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#F3F5F7]">Signal desk</h2>
           </div>
-          <span className={CHIP}>Sentinel</span>
+          <span className={CHIP}>Tier 6+</span>
         </div>
 
         {!unlocked ? (
-          <LockedNotice tierName={wallet.tier.name} />
+          <LockedNotice tierName={`Tier ${wallet.tier.rank} · ${wallet.tier.name}`} />
         ) : loading ? (
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5B6472]">
             Loading signals…
@@ -127,11 +128,11 @@ export function GatedPanels({
               Full scanner report
             </h2>
           </div>
-          <span className={CHIP}>Sentinel</span>
+          <span className={CHIP}>Tier 6+</span>
         </div>
 
         {!unlocked ? (
-          <LockedNotice tierName={wallet.tier.name} />
+          <LockedNotice tierName={`Tier ${wallet.tier.rank} · ${wallet.tier.name}`} />
         ) : scan ? (
           <div className="mt-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7FE7DC]">

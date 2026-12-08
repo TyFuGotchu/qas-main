@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PLEDGE_DURATIONS, TIER_TABLE } from "@/lib/tripwire/config";
+import { PLEDGE_DURATIONS, TIER_LADDER } from "@/lib/tripwire/config";
 import type { PledgeResponse, PledgeView } from "@/lib/tripwire/types";
 import { fetchJson } from "./api";
-import { formatTokenAmount } from "./format";
+import { formatExactTokens, formatTokenAmount } from "./format";
 import { LABEL, PANEL, PRIMARY, SECONDARY } from "./ui";
 import type { TripwireWalletState } from "./types";
 
@@ -49,10 +49,14 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
   const pledges = wallet.snapshot?.pledges ?? [];
   const active = pledges.find((pledge) => pledge.status === "ACTIVE") ?? null;
   const tier = wallet.tier;
+  const balance = Number(wallet.balanceFormatted);
+  const balanceTokens = Number.isFinite(balance) ? Math.max(0, balance) : 0;
 
-  const remainingToNext = tier.next
-    ? Math.max(0, tier.next.minTokens - Number(wallet.balanceFormatted))
-    : 0;
+  const spanLow = tier.minTokens;
+  const spanHigh = tier.next ? tier.next.minTokens : Math.max(spanLow, balanceTokens);
+  const ladderProgress = tier.next
+    ? Math.min(100, Math.max(0, ((balanceTokens - spanLow) / Math.max(1, spanHigh - spanLow)) * 100))
+    : 100;
 
   const startedMs = active ? new Date(active.startedAt).getTime() : 0;
   const endsMs = active ? new Date(active.endsAt).getTime() : 0;
@@ -105,50 +109,74 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
     <section className={`${PANEL} p-5`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className={LABEL}>Holder tier</p>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#F3F5F7]">{tier.name}</h2>
+          <p className={LABEL}>Holder rank</p>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#F3F5F7]">
+            {tier.rank > 0 ? `Tier ${tier.rank} · ${tier.name}` : "Unranked · Public Recon"}
+          </h2>
         </div>
         <span className="rounded-[4px] border border-[#7FE7DC]/30 bg-[#7FE7DC]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7FE7DC]">
-          Tier
+          {tier.rank > 0 ? `Tier ${tier.rank} / 15` : "Tier 0 / 15"}
         </span>
       </div>
 
       <p className="mt-3 font-mono text-[11px] text-[#C9C2D6]">
-        {formatTokenAmount(wallet.balanceFormatted)} $TRIPWIRE
+        {formatExactTokens(wallet.balanceFormatted)} $TRIPWIRE
       </p>
 
       <div className="mt-3">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1A2130]">
           <div
             className="h-full rounded-full bg-[#7FE7DC] transition-all"
-            style={{ width: `${tier.next ? Math.min(100, (Number(wallet.balanceFormatted) / tier.next.minTokens) * 100) : 100}%` }}
+            style={{ width: `${ladderProgress}%` }}
           />
         </div>
         <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5B6472]">
           {tier.next
-            ? `${formatTokenAmount(remainingToNext)} more to ${tier.next.name}`
-            : "Top tier reached"}
+            ? `${formatTokenAmount(tier.next.tokensNeeded)} more to Tier ${tier.next.rank} · ${tier.next.name}`
+            : "Top of the ladder — Obsidian Sovereign"}
         </p>
       </div>
 
       <ul className="mt-4 space-y-1">
-        {TIER_TABLE.map((entry) => {
+        {TIER_LADDER.map((entry, index) => {
           const isCurrent = entry.key === tier.key;
+          const unlocked = tier.rank >= entry.rank;
+          const startsGroup = index === 0 || TIER_LADDER[index - 1].group !== entry.group;
+
           return (
-            <li
-              key={entry.key}
-              className={`flex items-center justify-between rounded-[6px] border px-3 py-1.5 ${
-                isCurrent
-                  ? "border-[#7FE7DC]/30 bg-[#7FE7DC]/[0.06]"
-                  : "border-white/[0.05] bg-[#070A0F]"
-              }`}
-            >
-              <span className={`font-mono text-[10px] uppercase tracking-[0.12em] ${isCurrent ? "text-[#7FE7DC]" : "text-[#9AA3B2]"}`}>
-                {entry.name}
-              </span>
-              <span className="font-mono text-[9px] text-[#5B6472]">
-                {entry.minTokens === 0 ? "Free" : `${formatTokenAmount(entry.minTokens)}+`}
-              </span>
+            <li key={entry.key}>
+              {startsGroup ? (
+                <p className="mb-1 mt-3 font-mono text-[9px] uppercase tracking-[0.16em] text-[#5B6472]">
+                  {entry.group}
+                </p>
+              ) : null}
+              <div
+                className={`flex items-center justify-between gap-3 rounded-[6px] border px-3 py-1.5 ${
+                  isCurrent
+                    ? "border-[#7FE7DC]/30 bg-[#7FE7DC]/[0.06]"
+                    : "border-white/[0.05] bg-[#070A0F]"
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`w-6 shrink-0 font-mono text-[9px] tabular-nums ${
+                      isCurrent ? "text-[#7FE7DC]" : "text-[#5B6472]"
+                    }`}
+                  >
+                    {String(entry.rank).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={`truncate font-mono text-[10px] uppercase tracking-[0.12em] ${
+                      isCurrent ? "text-[#7FE7DC]" : unlocked ? "text-[#9AA3B2]" : "text-[#5B6472]"
+                    }`}
+                  >
+                    {entry.name}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-[9px] text-[#5B6472]">
+                  {formatTokenAmount(entry.minTokens)}+
+                </span>
+              </div>
             </li>
           );
         })}

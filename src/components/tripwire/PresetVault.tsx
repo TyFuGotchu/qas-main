@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { tierMeetsOperator } from "@/lib/tripwire/config";
+import { QUANT_VAULT_MIN_TOKENS, tierUnlocksQuantVault } from "@/lib/tripwire/config";
 import { presetsBundle, presetTemplate, TRIPWIRE_PRESETS, type PresetTemplate } from "@/lib/tripwire/presets";
 import { CHIP, LABEL, PANEL, SECONDARY } from "./ui";
 import type { TripwireWalletState } from "./types";
@@ -93,7 +93,7 @@ function PresetCard({ preset }: { preset: PresetTemplate }) {
 }
 
 export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
-  const unlocked = tierMeetsOperator(wallet.tier.key);
+  const unlocked = tierUnlocksQuantVault(wallet.tier.key);
 
   return (
     <section className={`${PANEL} p-5 sm:p-6`}>
@@ -104,13 +104,19 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
             Preset &amp; config vault
           </h2>
         </div>
-        <span className={CHIP}>Operator · 100,000 $TRIPWIRE</span>
+        <span className={CHIP}>Tier 13 · 1,000,000 $TRIPWIRE</span>
       </div>
 
       <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-[#9AA3B2]">
-        Starting configs for the six instruments the protocol runs: ATR scaling, session filters,
-        and risk sizing. Copy or download a card, then verify every number against your own chart
-        and broker specs before it touches a live account.
+        Starting configs for the six instruments the protocol runs: NAS100, US30, XAUUSD, XAGUSD,
+        USDCAD, and US Oil — ATR scaling, session filters, and risk sizing. Locked to Quant Protocol
+        holders. Copy or download a card, then verify every number against your own chart and broker
+        specs before it touches a live account.
+      </p>
+
+      <p className="mt-2 max-w-3xl font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-[#5B6472]">
+        Hold-based access: keep {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE in the
+        wallet and the vault stays open. No burn is required to unlock it.
       </p>
 
       {!unlocked ? (
@@ -119,7 +125,9 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
             Vault locked
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
-            Hold 100,000 $TRIPWIRE to unlock the preset cards. Current tier: {wallet.tier.name}.
+            Hold {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 13, Quant
+            Sentinel) to unlock the preset cards. Current rank: Tier {wallet.tier.rank} ·{" "}
+            {wallet.tier.name}.
           </p>
         </div>
       ) : (

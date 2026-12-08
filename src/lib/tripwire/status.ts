@@ -11,7 +11,14 @@ import type {
 
 // Two states only: armed or caution. The feed warns; it never issues a red
 // "this token is dead" verdict, so the escalation ladder is capped by design.
+// Honeypots, extreme sell tax, and zero/pulled liquidity are the most severe
+// inputs here, and they surface as caution too.
 const STATE_RANK: Record<WireState, number> = { armed: 0, caution: 1 };
+
+/** Below the launch floor the on-chain layer warns, but that is still caution. */
+const LIQUIDITY_FLOOR_USD = 5_000;
+/** Thin, but above the floor. */
+const LIQUIDITY_THIN_USD = 25_000;
 
 const SESSIONS = [
   { key: "london", label: "London", startUtc: 7, endUtc: 16 },
@@ -142,10 +149,17 @@ function buildOnchainLayer(
     escalate("caution");
     reasons.push("DEX Screener did not return a live pair, so liquidity cannot be sized.");
   } else if (market.liquidityUsd !== null) {
-    if (market.liquidityUsd < 5_000) {
+    if (market.liquidityUsd <= 0) {
       escalate("caution");
-      reasons.push(`Liquidity is only ${formatUsdCompact(market.liquidityUsd)}.`);
-    } else if (market.liquidityUsd < 25_000) {
+      reasons.push("Liquidity has been pulled, so the pool is empty.");
+    } else if (market.liquidityUsd < LIQUIDITY_FLOOR_USD) {
+      escalate("caution");
+      reasons.push(
+        `Liquidity is only ${formatUsdCompact(
+          market.liquidityUsd
+        )}, under the ${formatUsdCompact(LIQUIDITY_FLOOR_USD)} launch floor.`
+      );
+    } else if (market.liquidityUsd < LIQUIDITY_THIN_USD) {
       escalate("caution");
       reasons.push(`Liquidity is thin at ${formatUsdCompact(market.liquidityUsd)}.`);
     }

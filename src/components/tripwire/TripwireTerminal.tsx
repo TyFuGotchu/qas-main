@@ -7,10 +7,14 @@ import { BurnPanel } from "./BurnPanel";
 import { ClaimPanel } from "./ClaimPanel";
 import { GatedPanels } from "./GatedPanels";
 import { PresetVault } from "./PresetVault";
+import { RankCard } from "./RankCard";
+import { RankProgress } from "./RankProgress";
+import { Roadmap } from "./Roadmap";
 import { Scanner } from "./Scanner";
 import { StatusFeed } from "./StatusFeed";
 import { TierPanel } from "./TierPanel";
 import { TokenBar } from "./TokenBar";
+import { WeeklyDrop } from "./WeeklyDrop";
 import { fetchJson } from "./api";
 import type { TripwireWalletState } from "./types";
 import { TripwireWalletProvider } from "./wallet/provider";
@@ -78,6 +82,7 @@ function TerminalBody() {
     <div className="space-y-6">
       <TokenBar />
       <StatusFeed />
+      <RankProgress wallet={wallet} />
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 xl:col-span-8">
@@ -90,9 +95,12 @@ function TerminalBody() {
       </div>
 
       <ClaimPanel wallet={wallet} />
+      <RankCard wallet={wallet} />
       <BadgesPanel wallet={wallet} />
+      <WeeklyDrop wallet={wallet} />
       <PresetVault wallet={wallet} />
       <GatedPanels wallet={wallet} scan={scan} />
+      <Roadmap />
     </div>
   );
 }

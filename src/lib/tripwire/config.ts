@@ -1,4 +1,4 @@
-import type { BadgeKey, NextTierView, TierKey, TierView } from "./types";
+import type { BadgeKey, LadderTierView, NextTierView, TierKey, TierView } from "./types";
 
 const FALLBACK_TOKEN = "0x2fAFaf712abed849dCf74e9394B84b654Cb7CccC" as const;
 const FALLBACK_BURN = "0x000000000000000000000000000000000000dEaD" as const;
@@ -74,68 +74,133 @@ export const SUPPLY_REAPER_MIN_TOKENS = 10_000;
 
 export const RISK_SHARE_THRESHOLD = 75;
 
-/** Flagship holder perk: free Quicksilver Quant Protocol access. */
+/** Flagship holder perk: free Quicksilver Quant Protocol access. Tier 13. */
 export const QUANT_PROTOCOL_MIN_TOKENS = 1_000_000;
+
+/** Tier 13 also unlocks the full holder-only preset and config vault. */
+export const QUANT_VAULT_MIN_TOKENS = QUANT_PROTOCOL_MIN_TOKENS;
+
+/** Tier 6 sits at 300,000 and keeps the Quicksilver alert desk gate where it is today. */
+export const SIGNAL_DESK_MIN_TOKENS = 300_000;
+
+/** Tier 1 — the first rung, where the weekly session and volatility drops start. */
+export const ALERT_FEED_MIN_TOKENS = 50_000;
 
 export const PLEDGE_DURATIONS = [7, 14, 30] as const;
 
 export type PledgeDuration = (typeof PLEDGE_DURATIONS)[number];
 
-export const TIER_TABLE: ReadonlyArray<{
-  key: TierKey;
-  name: string;
-  minTokens: number;
-  blurb: string;
-}> = [
+const RECON_PERKS = "Live Tripwire alert feed · weekly session and volatility drops";
+const OPERATOR_PERKS = "Scanner priority · weekly macro and session notes";
+
+/**
+ * The 15-rung holding ladder, 50,000 to 10,000,000+ $TRIPWIRE.
+ * Index order is the rung order; `tierForBalance` walks it from the bottom.
+ */
+export const TIER_LADDER: ReadonlyArray<LadderTierView> = [
+  { key: "tier-1", rank: 1, name: "Recon I", group: "Recon Ladder", minTokens: 50_000, perks: RECON_PERKS },
+  { key: "tier-2", rank: 2, name: "Recon II", group: "Recon Ladder", minTokens: 100_000, perks: RECON_PERKS },
+  { key: "tier-3", rank: 3, name: "Recon III", group: "Recon Ladder", minTokens: 150_000, perks: RECON_PERKS },
+  { key: "tier-4", rank: 4, name: "Recon IV", group: "Recon Ladder", minTokens: 200_000, perks: RECON_PERKS },
+  { key: "tier-5", rank: 5, name: "Recon V", group: "Recon Ladder", minTokens: 250_000, perks: RECON_PERKS },
+  { key: "tier-6", rank: 6, name: "Recon VI", group: "Recon Ladder", minTokens: 300_000, perks: RECON_PERKS },
+  { key: "tier-7", rank: 7, name: "Operator I", group: "Operator Ladder", minTokens: 400_000, perks: OPERATOR_PERKS },
+  { key: "tier-8", rank: 8, name: "Operator II", group: "Operator Ladder", minTokens: 500_000, perks: OPERATOR_PERKS },
+  { key: "tier-9", rank: 9, name: "Operator III", group: "Operator Ladder", minTokens: 600_000, perks: OPERATOR_PERKS },
+  { key: "tier-10", rank: 10, name: "Operator IV", group: "Operator Ladder", minTokens: 700_000, perks: OPERATOR_PERKS },
+  { key: "tier-11", rank: 11, name: "Operator V", group: "Operator Ladder", minTokens: 800_000, perks: OPERATOR_PERKS },
+  { key: "tier-12", rank: 12, name: "Operator VI", group: "Operator Ladder", minTokens: 900_000, perks: OPERATOR_PERKS },
   {
-    key: "public-recon",
-    name: "Public Recon",
-    minTokens: 0,
-    blurb: "Free scans. No holding required.",
-  },
-  {
-    key: "operator",
-    name: "Operator",
-    minTokens: 100_000,
-    blurb: "Holder access and pledge tracking.",
-  },
-  {
-    key: "sentinel",
-    name: "Sentinel",
-    minTokens: 300_000,
-    blurb: "Unlimited scans plus the Quicksilver panels.",
-  },
-  {
-    key: "apex",
-    name: "Apex",
+    key: "tier-13",
+    rank: 13,
+    name: "Quant Sentinel",
+    group: "Quant Sentinel",
     minTokens: QUANT_PROTOCOL_MIN_TOKENS,
-    blurb: "Top holder tier.",
+    perks: "Quant Protocol bot on TradeLocker Desktop · full preset and config vault",
+  },
+  {
+    key: "tier-14",
+    rank: 14,
+    name: "Apex Commander",
+    group: "Apex Commander",
+    minTokens: 5_000_000,
+    perks: "Priority onboarding · custom equity sizing review",
+  },
+  {
+    key: "tier-15",
+    rank: 15,
+    name: "Obsidian Sovereign",
+    group: "Obsidian Sovereign",
+    minTokens: 10_000_000,
+    perks: "Direct founding engineering room · beta requests",
   },
 ];
 
+/** Balance below the first rung. Free scans, no rank. */
+export const PUBLIC_RECON: LadderTierView = {
+  key: "public-recon",
+  rank: 0,
+  name: "Public Recon",
+  group: "Unranked",
+  minTokens: 0,
+  perks: "Free scans and the public status feed. Hold 50,000 $TRIPWIRE to enter the ladder.",
+};
+
 export function tierForBalance(balanceTokens: number): TierView {
-  const safeBalance = Number.isFinite(balanceTokens) ? balanceTokens : 0;
-  let current = TIER_TABLE[0];
-  for (const tier of TIER_TABLE) {
+  const safeBalance = Number.isFinite(balanceTokens) ? Math.max(0, balanceTokens) : 0;
+
+  let current: LadderTierView | null = null;
+  for (const tier of TIER_LADDER) {
     if (safeBalance >= tier.minTokens) current = tier;
   }
-  const nextTier = TIER_TABLE.find((tier) => tier.minTokens > current.minTokens) ?? null;
+
+  const base = current ?? PUBLIC_RECON;
+  const nextTier = TIER_LADDER.find((tier) => tier.minTokens > base.minTokens) ?? null;
   const next: NextTierView | null = nextTier
-    ? { key: nextTier.key, name: nextTier.name, minTokens: nextTier.minTokens }
+    ? {
+        key: nextTier.key,
+        rank: nextTier.rank,
+        name: nextTier.name,
+        group: nextTier.group,
+        minTokens: nextTier.minTokens,
+        perks: nextTier.perks,
+        tokensNeeded: Math.max(0, nextTier.minTokens - safeBalance),
+      }
     : null;
 
   return {
-    key: current.key,
-    name: current.name,
-    minTokens: current.minTokens,
+    key: base.key,
+    rank: base.rank,
+    name: base.name,
+    group: base.group,
+    minTokens: base.minTokens,
+    perks: base.perks,
     next,
+    quant: {
+      rank: 13,
+      minTokens: QUANT_PROTOCOL_MIN_TOKENS,
+      tokensAway: Math.max(0, QUANT_PROTOCOL_MIN_TOKENS - safeBalance),
+      unlocked: safeBalance >= QUANT_PROTOCOL_MIN_TOKENS,
+    },
   };
 }
 
-export function tierMeetsSentinel(tier: TierKey): boolean {
-  return tier === "sentinel" || tier === "apex";
+function rankForTier(tier: TierKey): number {
+  if (tier === "public-recon") return 0;
+  return TIER_LADDER.find((entry) => entry.key === tier)?.rank ?? 0;
 }
 
-export function tierMeetsOperator(tier: TierKey): boolean {
-  return tier === "operator" || tierMeetsSentinel(tier);
+/** Tier 6 / 300,000 — Quicksilver alert desk and full scanner report. */
+export function tierUnlocksSignalDesk(tier: TierKey): boolean {
+  return rankForTier(tier) >= 6;
+}
+
+/** Tier 1 / 50,000 — weekly session and volatility drops. */
+export function tierUnlocksAlertFeed(tier: TierKey): boolean {
+  return rankForTier(tier) >= 1;
+}
+
+/** Tier 13 / 1,000,000 — Quant Protocol claim and the preset and config vault. */
+export function tierUnlocksQuantVault(tier: TierKey): boolean {
+  return rankForTier(tier) >= 13;
 }
