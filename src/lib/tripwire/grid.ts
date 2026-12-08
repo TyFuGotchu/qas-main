@@ -247,4 +247,4 @@ export interface GridActionResponse {
 
 /** Human-readable rule summary for the compliance panel. */
 export const GRID_REWARD_COPY =
-  "Holding C3 when the hour closes crowns the wallet Sector Commander on the Hall of Commanders and unlocks a 24-hour Quant Protocol trial pass plus a custom symbol config audit. Software utility only — no cash, no token, and no jackpot payout.";
+  "Holding C3 when the hour closes crowns the wallet Sector Commander on the Hall of Commanders, awards the Sector Commander badge on its rank card, and unlocks a shareable Sector Commander card. Quant Protocol access and every config, preset, and config preview are reserved for wallets holding 1,000,000+ $TRIPWIRE (Tier 13+) with Quant Protocol access — Sector Control rounds never grant either. Software utility only — no cash, no token, and no jackpot payout.";

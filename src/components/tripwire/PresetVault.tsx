@@ -1,19 +1,30 @@
 "use client";
 
-import { useState } from "react";
-import { QUANT_VAULT_MIN_TOKENS, tierUnlocksQuantVault } from "@/lib/tripwire/config";
-import { presetsBundle, presetTemplate, TRIPWIRE_PRESETS, type PresetTemplate } from "@/lib/tripwire/presets";
+import { useEffect, useState } from "react";
+import { QUANT_VAULT_MIN_TOKENS, hasQuantConfigAccess } from "@/lib/tripwire/config";
+import type { PresetTemplate } from "@/lib/tripwire/presets";
 import { CHIP, LABEL, PANEL, SECONDARY } from "./ui";
 import type { TripwireWalletState } from "./types";
 
-function download(filename: string, contents: string) {
-  const blob = new Blob([contents], { type: "application/json" });
+interface ConfigsPayload {
+  ok: boolean;
+  presets?: PresetTemplate[];
+  bundle?: string;
+  error?: string;
+}
+
+function download(filename: string, contents: string, type = "application/json") {
+  const blob = new Blob([contents], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+function presetTemplate(preset: PresetTemplate): string {
+  return `${JSON.stringify(preset, null, 2)}\n`;
 }
 
 function PresetCard({ preset }: { preset: PresetTemplate }) {
@@ -80,7 +91,7 @@ function PresetCard({ preset }: { preset: PresetTemplate }) {
           className={SECONDARY}
           onClick={() =>
             download(
-              `tripwire-${preset.instrument.toLowerCase()}.json`,
+              `tripwire-${preset.instrument.toLowerCase().replace(/\s+/g, "-")}.json`,
               presetTemplate(preset)
             )
           }
@@ -93,7 +104,56 @@ function PresetCard({ preset }: { preset: PresetTemplate }) {
 }
 
 export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
-  const unlocked = tierUnlocksQuantVault(wallet.tier.key);
+  const balance = Number(wallet.balanceFormatted);
+  const unlocked = hasQuantConfigAccess({ tier: wallet.tier, balanceTokens: balance });
+
+  const [payload, setPayload] = useState<ConfigsPayload | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!unlocked || !wallet.address) {
+      setPayload(null);
+      setError(null);
+      return;
+    }
+
+    const address = wallet.address;
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `/api/tripwire/configs?address=${encodeURIComponent(address)}`,
+          { cache: "no-store" }
+        );
+        const data = (await response.json()) as ConfigsPayload;
+        if (cancelled) return;
+        if (!response.ok || !data.ok || !data.presets) {
+          setPayload(null);
+          setError(data.error ?? "The config vault is unavailable right now.");
+          return;
+        }
+        setPayload(data);
+        setError(null);
+      } catch {
+        if (cancelled) return;
+        setPayload(null);
+        setError("The config vault is unavailable right now.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    void load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [unlocked, wallet.address]);
+
+  const presets = payload?.presets ?? [];
 
   return (
     <section className={`${PANEL} p-5 sm:p-6`}>
@@ -109,14 +169,16 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
 
       <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-[#9AA3B2]">
         Starting configs for the six instruments the protocol runs: NAS100, US30, XAUUSD, XAGUSD,
-        USDCAD, and US Oil — ATR scaling, session filters, and risk sizing. Locked to Quant Protocol
-        holders. Copy or download a card, then verify every number against your own chart and broker
-        specs before it touches a live account.
+        USDCAD, and US Oil — ATR scaling, session filters, and risk sizing. Locked to wallets that
+        hold 1,000,000+ $TRIPWIRE (Tier 13+) with Quant Protocol access. Copy or download a card,
+        then verify every number against your own chart and broker specs before it touches a live
+        account.
       </p>
 
       <p className="mt-2 max-w-3xl font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-[#5B6472]">
         Hold-based access: keep {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE in the
-        wallet and the vault stays open. No burn is required to unlock it.
+        wallet and the vault stays open. No burn is required to unlock it, and no Sector Control
+        round win grants it.
       </p>
 
       {!unlocked ? (
@@ -125,15 +187,22 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
             Vault locked
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
-            Hold {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 13, Quant
-            Sentinel) to unlock the preset cards. Current rank: Tier {wallet.tier.rank} ·{" "}
-            {wallet.tier.name}.
+            Configs, presets, and previews require two things: hold{" "}
+            {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 13, Quant Sentinel) and
+            have Quicksilver Quant Protocol access. Current rank: Tier {wallet.tier.rank} ·{" "}
+            {wallet.tier.name}. Holding C3 in Sector Control never unlocks this vault.
           </p>
         </div>
-      ) : (
+      ) : loading ? (
+        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5B6472]">
+          Verifying holder access…
+        </p>
+      ) : error ? (
+        <p className="mt-4 text-[12px] leading-relaxed text-[#F87171]">{error}</p>
+      ) : presets.length > 0 ? (
         <>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {TRIPWIRE_PRESETS.map((preset) => (
+            {presets.map((preset) => (
               <PresetCard key={preset.instrument} preset={preset} />
             ))}
           </div>
@@ -141,12 +210,17 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
           <button
             type="button"
             className={`${SECONDARY} mt-3`}
-            onClick={() => download("tripwire-presets.json", presetsBundle())}
+            onClick={() =>
+              download(
+                "tripwire-presets.json",
+                payload?.bundle ?? `${JSON.stringify({ presets }, null, 2)}\n`
+              )
+            }
           >
             Download all six
           </button>
         </>
-      )}
+      ) : null}
     </section>
   );
 }
