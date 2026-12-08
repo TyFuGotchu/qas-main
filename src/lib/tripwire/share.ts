@@ -44,3 +44,19 @@ export function buildRankShareText(input: {
   lines.push("", `Scan any Base token before you buy with ${TRIPWIRE_X_HANDLE}: ${site}/tripwire`);
   return lines.join("\n");
 }
+
+/** Sector Control capture copy. Territory and round only — no payout claim. */
+export function buildTerritoryShareText(input: {
+  tileId: string;
+  roundNumber: number;
+  shield: number;
+  siteUrl?: string;
+}): string {
+  const site = (input.siteUrl ?? TRIPWIRE_SITE_URL).replace(/\/+$/, "");
+  return [
+    `Sector ${input.tileId} is mine on Tripwire Sector Control · Round #${input.roundNumber}`,
+    `${Math.round(input.shield).toLocaleString("en-US")} $TRIPWIRE shield on Base`,
+    "",
+    `Hold C3 when the hour closes to take Commander. ${TRIPWIRE_X_HANDLE}: ${site}/tripwire`,
+  ].join("\n");
+}

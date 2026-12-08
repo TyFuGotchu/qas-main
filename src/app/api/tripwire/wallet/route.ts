@@ -6,6 +6,7 @@ import {
   tierUnlocksSignalDesk,
 } from "@/lib/tripwire/config";
 import { listBadges, listBurnsRaw, listPledges } from "@/lib/tripwire/db";
+import { countSectorWins } from "@/lib/tripwire/grid-store";
 import { verifyPledge } from "@/lib/tripwire/pledges";
 import { readTokenBalance, readTokenDecimals } from "@/lib/tripwire/rpc";
 import type { PledgeView, WalletResponse } from "@/lib/tripwire/types";
@@ -77,6 +78,7 @@ export async function GET(request: NextRequest) {
   }
 
   const tier = tierForBalance(Number(balance));
+  const sectorWins = await countSectorWins(wallet);
 
   const body: WalletResponse = {
     ok: true,
@@ -89,6 +91,7 @@ export async function GET(request: NextRequest) {
     badges,
     pledges,
     burned,
+    sectorWins,
     canAccessSignals: tierUnlocksSignalDesk(tier.key),
     rpc,
     ...(dbError ? { error: dbError } : {}),

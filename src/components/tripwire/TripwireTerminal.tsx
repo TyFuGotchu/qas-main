@@ -11,6 +11,7 @@ import { RankCard } from "./RankCard";
 import { RankProgress } from "./RankProgress";
 import { Roadmap } from "./Roadmap";
 import { Scanner } from "./Scanner";
+import { SectorGrid } from "./SectorGrid";
 import { StatusFeed } from "./StatusFeed";
 import { TierPanel } from "./TierPanel";
 import { TokenBar } from "./TokenBar";
@@ -82,6 +83,7 @@ function TerminalBody() {
     <div className="space-y-6">
       <TokenBar />
       <StatusFeed />
+      <SectorGrid wallet={wallet} />
       <RankProgress wallet={wallet} />
 
       <div className="grid gap-6 lg:grid-cols-12">
