@@ -204,3 +204,36 @@ export function tierUnlocksAlertFeed(tier: TierKey): boolean {
 export function tierUnlocksQuantVault(tier: TierKey): boolean {
   return rankForTier(tier) >= 13;
 }
+
+/**
+ * Quicksilver Quant Protocol access. One gate only: hold 1,000,000 $TRIPWIRE
+ * (Tier 13, Quant Sentinel) in the wallet. Hourly Sector Control round wins,
+ * burns, and badges never grant it.
+ */
+export function hasQuantProtocolAccess(input: {
+  balanceTokens: number;
+  tierRank: number;
+}): boolean {
+  return (
+    Number.isFinite(input.balanceTokens) &&
+    input.balanceTokens >= QUANT_PROTOCOL_MIN_TOKENS &&
+    input.tierRank >= 13
+  );
+}
+
+/**
+ * Configs, presets, and config previews are locked to wallets that clear both
+ * bars: the 1,000,000 $TRIPWIRE holding (Tier 13+) and active Quant Protocol
+ * access. Nothing else in the terminal — including a Sector Commander round win
+ * — can open them.
+ */
+export function hasQuantConfigAccess(input: {
+  tier: TierView;
+  balanceTokens: number;
+}): boolean {
+  return (
+    hasQuantProtocolAccess({ balanceTokens: input.balanceTokens, tierRank: input.tier.rank }) &&
+    tierUnlocksQuantVault(input.tier.key) &&
+    input.tier.quant.unlocked
+  );
+}
