@@ -141,6 +141,8 @@ export interface WalletResponse {
   badges: EarnedBadge[];
   pledges: PledgeView[];
   burned: string;
+  /** Hourly C3 rounds won in Tripwire Sector Control. */
+  sectorWins: number;
   canAccessSignals: boolean;
   rpc: boolean;
   error?: string;

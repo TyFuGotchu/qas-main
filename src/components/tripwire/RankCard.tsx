@@ -18,6 +18,8 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
   const earnedNames = earnedKeys.map(
     (key) => TRIPWIRE_BADGES[key as BadgeKey]?.name ?? key
   );
+  const sectorWins = wallet.snapshot?.sectorWins ?? 0;
+  const badgeNames = sectorWins > 0 ? [...earnedNames, "Sector Commander"] : earnedNames;
 
   const quantUnlocked = tier.quant.unlocked;
 
@@ -26,7 +28,7 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
       rank: tier.rank,
       tierName: tier.name,
       balance: `${formatExactTokens(balanceTokens)}`,
-      badges: earnedNames,
+      badges: badgeNames,
     });
     window.open(buildShareUrl(text), "_blank", "noopener,noreferrer");
   }
@@ -86,20 +88,27 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
               Badges
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {earnedNames.length > 0 ? (
-                earnedNames.map((name) => (
+              {sectorWins > 0 ? (
+                <span className="rounded-[4px] border border-[#F5C451]/30 bg-[#F5C451]/[0.08] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#F5C451]">
+                  Sector Commander{sectorWins > 1 ? ` ×${sectorWins}` : ""}
+                </span>
+              ) : null}
+              {earnedNames.length > 0
+                ? earnedNames.map((name) => (
                   <span
                     key={name}
                     className="rounded-[4px] border border-[#7FE7DC]/25 bg-[#7FE7DC]/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#7FE7DC]"
                   >
                     {name}
                   </span>
-                ))
-              ) : (
-                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#5B6472]">
-                  No badges earned yet
-                </span>
-              )}
+                  ))
+                : badgeNames.length === 0
+                  ? (
+                      <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#5B6472]">
+                        No badges earned yet
+                      </span>
+                    )
+                  : null}
             </div>
           </div>
 

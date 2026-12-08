@@ -331,6 +331,48 @@ model TripwireBurn {
   @@index([wallet])
 }
 
+/// One tile of the Tripwire Sector Control 5x5 King of the Hill grid.
+/// ring = outer | inner | core. Shields decay 50% at every hourly rollover.
+model TripwireGridTile {
+  tileId         String    @id
+  ring           String
+  ownerWallet    String?
+  ownerTierRank  Int       @default(0)
+  shieldAmount   Float     @default(0)
+  effectiveShield Float    @default(0)
+  mined          Boolean   @default(false)
+  capturedAt     DateTime?
+  updatedAt      DateTime  @updatedAt
+}
+
+/// A verified $TRIPWIRE micro-burn that moved the grid. txHash is the idempotency key.
+model TripwireGridAction {
+  id           String   @id @default(cuid())
+  txHash       String   @unique
+  wallet       String
+  tileId       String
+  action       String
+  burnedAmount Float
+  roundNumber  Int
+  createdAt    DateTime @default(now())
+
+  @@index([wallet, roundNumber])
+  @@index([roundNumber, createdAt])
+}
+
+/// One hourly UTC round. The C3 Core holder at the top of the hour is the winner.
+model TripwireGridRound {
+  roundNumber       Int      @id
+  startedAt         DateTime
+  endsAt            DateTime
+  winnerWallet      String?
+  winnerTile        String   @default("C3")
+  totalBurnedInRound Float   @default(0)
+  settled           Boolean  @default(false)
+
+  @@index([settled, roundNumber])
+}
+
 /// People who requested Quant Protocol / bot access on TradeLocker (marketplace leads)
 model TradeLockerBotRequest {
   id        String   @id @default(cuid())
