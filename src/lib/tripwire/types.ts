@@ -1,4 +1,7 @@
-export type TierKey = "public-recon" | "operator" | "sentinel" | "apex";
+export type TierRank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+
+/** Rank 0 is unranked free access; ranks 1-15 are the holding ladder. */
+export type TierKey = "public-recon" | `tier-${TierRank}`;
 
 export type BadgeKey = "iron-hands" | "supply-reaper" | "rug-dodger";
 
@@ -86,17 +89,40 @@ export interface PledgeView {
   lastCheckedAt: string | null;
 }
 
+export interface LadderTierView {
+  key: TierKey;
+  rank: number;
+  name: string;
+  group: string;
+  minTokens: number;
+  perks: string;
+}
+
 export interface NextTierView {
   key: TierKey;
+  rank: number;
   name: string;
+  group: string;
   minTokens: number;
+  perks: string;
+  tokensNeeded: number;
 }
 
 export interface TierView {
   key: TierKey;
+  rank: number;
   name: string;
+  group: string;
   minTokens: number;
+  perks: string;
   next: NextTierView | null;
+  /** Tier 13 / 1,000,000 $TRIPWIRE — Quant Protocol access and the preset vault. */
+  quant: {
+    rank: number;
+    minTokens: number;
+    tokensAway: number;
+    unlocked: boolean;
+  };
 }
 
 export interface EarnedBadge {

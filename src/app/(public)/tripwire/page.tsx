@@ -96,19 +96,47 @@ export default function TripwirePage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-[#F3F5F7]">Tiers and holder access</h2>
+          <h2 className="text-2xl font-semibold text-[#F3F5F7]">The 15-tier ladder</h2>
+          <p className="mt-3 text-base leading-relaxed text-[#C9C2D6]">
+            Rank is read from the connected Base wallet, 50,000 to 10,000,000+ $TRIPWIRE. Every rung
+            is a holding threshold, and the terminal shows exactly how many tokens sit between the
+            wallet and the next one.
+          </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-5">
-              <h3 className="text-lg font-semibold text-[#F3F5F7]">Free scans</h3>
+              <h3 className="text-lg font-semibold text-[#F3F5F7]">Public Recon</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#C9C2D6]">
-                Public Recon needs no holding. Paste a contract and read the score.
+                No holding required. Paste a contract and read the score, the flags, and the status
+                feed.
               </p>
             </div>
             <div className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-5">
-              <h3 className="text-lg font-semibold text-[#F3F5F7]">Sentinel</h3>
+              <h3 className="text-lg font-semibold text-[#F3F5F7]">
+                Recon Ladder · Tiers 1–6
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#C9C2D6]">
-                Holding 300,000 $TRIPWIRE in a connected wallet unlocks the Quicksilver signal desk
-                and the full scanner report.
+                50,000 to 300,000 $TRIPWIRE unlocks the live Tripwire alert feed and the weekly
+                session and volatility drops. Tier 6 also opens the Quicksilver alert desk and the
+                full scanner report.
+              </p>
+            </div>
+            <div className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-5">
+              <h3 className="text-lg font-semibold text-[#F3F5F7]">
+                Operator Ladder · Tiers 7–12
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#C9C2D6]">
+                400,000 to 900,000 $TRIPWIRE adds scanner priority and the weekly macro and session
+                notes.
+              </p>
+            </div>
+            <div className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-5">
+              <h3 className="text-lg font-semibold text-[#F3F5F7]">
+                Tier 13 · Quant Sentinel
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#C9C2D6]">
+                1,000,000 $TRIPWIRE unlocks the full holder-only preset and config vault and the
+                Quant Protocol claim for TradeLocker Desktop. Holding only — no burn is required.
+                Tiers 14 and 15 add priority onboarding and the founding engineering room.
               </p>
             </div>
           </div>

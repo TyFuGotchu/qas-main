@@ -3,7 +3,12 @@ import { formatUnits } from "viem";
 import { isLiveSignalsEnabled } from "@/lib/signals/feature";
 import { startSignalEngine } from "@/lib/signals/engine";
 import { getActiveSignals } from "@/lib/signals/store";
-import { TRIPWIRE_TOKEN_ADDRESS, tierForBalance, tierMeetsSentinel } from "@/lib/tripwire/config";
+import {
+  SIGNAL_DESK_MIN_TOKENS,
+  TRIPWIRE_TOKEN_ADDRESS,
+  tierForBalance,
+  tierUnlocksSignalDesk,
+} from "@/lib/tripwire/config";
 import { readTokenBalance, readTokenDecimals } from "@/lib/tripwire/rpc";
 import type { SignalsResponse } from "@/lib/tripwire/types";
 import { isEvmAddress, normalizeAddress } from "@/lib/tripwire/validation";
@@ -48,12 +53,12 @@ export async function GET(request: NextRequest) {
 
   const tier = tierForBalance(Number(formatUnits(balanceValue, decimals)));
 
-  if (!tierMeetsSentinel(tier.key)) {
+  if (!tierUnlocksSignalDesk(tier.key)) {
     const body: SignalsResponse = {
       ok: false,
       tier,
       code: "tier_locked",
-      error: "Sentinel tier (300,000 $TRIPWIRE) unlocks the Quicksilver signal desk.",
+      error: `Tier 6 (${SIGNAL_DESK_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE) unlocks the Quicksilver signal desk.`,
     };
     return NextResponse.json(body, { status: 403 });
   }

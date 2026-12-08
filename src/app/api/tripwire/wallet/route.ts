@@ -3,7 +3,7 @@ import { formatUnits } from "viem";
 import {
   TRIPWIRE_TOKEN_ADDRESS,
   tierForBalance,
-  tierMeetsSentinel,
+  tierUnlocksSignalDesk,
 } from "@/lib/tripwire/config";
 import { listBadges, listBurnsRaw, listPledges } from "@/lib/tripwire/db";
 import { verifyPledge } from "@/lib/tripwire/pledges";
@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
     badges,
     pledges,
     burned,
-    canAccessSignals: tierMeetsSentinel(tier.key),
+    canAccessSignals: tierUnlocksSignalDesk(tier.key),
     rpc,
     ...(dbError ? { error: dbError } : {}),
   };

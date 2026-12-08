@@ -44,6 +44,13 @@ export function formatTokenAmount(value: string | number | null | undefined): st
   }).format(parsed);
 }
 
+export function formatExactTokens(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return "—";
+  const parsed = typeof value === "string" ? Number(value) : value;
+  if (!Number.isFinite(parsed)) return "—";
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(parsed);
+}
+
 export function formatPercentValue(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return "—";
   return `${value.toFixed(2)}%`;
