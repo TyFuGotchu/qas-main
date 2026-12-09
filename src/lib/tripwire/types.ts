@@ -19,6 +19,8 @@ export interface RiskFlag {
   points: number;
 }
 
+export type LpVenue = "uniswap-v4" | "standard" | "unknown";
+
 export interface TokenMetrics {
   name: string | null;
   symbol: string | null;
@@ -28,6 +30,8 @@ export interface TokenMetrics {
   buyTaxPct: number | null;
   sellTaxPct: number | null;
   lpLockedPct: number | null;
+  /** Where the deepest pool lives, so v4 NFT positions are not read as unlocked ERC-20 LP. */
+  lpVenue: LpVenue;
   ownerAddress: string | null;
   creatorAddress: string | null;
   verifiedSource: boolean | null;

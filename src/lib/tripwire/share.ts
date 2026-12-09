@@ -1,19 +1,24 @@
-import { TRIPWIRE_SITE_URL, TRIPWIRE_X_HANDLE } from "./config";
+import { TRIPWIRE_PUBLIC_URL, TRIPWIRE_X_HANDLE } from "./config";
 import type { RiskLevel } from "./types";
+
+/**
+ * Every share string ends with the canonical production URL. The request origin
+ * and NEXT_PUBLIC_* values are deliberately ignored so a local or preview build
+ * can never post a localhost link.
+ */
+const SHARE_URL = TRIPWIRE_PUBLIC_URL;
 
 export function buildShareText(input: {
   address: string;
   score: number;
   level: RiskLevel;
-  siteUrl?: string;
 }): string {
-  const site = (input.siteUrl ?? TRIPWIRE_SITE_URL).replace(/\/+$/, "");
   return [
     `Scanned ${input.address} on Base with ${TRIPWIRE_X_HANDLE}.`,
     "",
     `Tripwire Risk Score: ${input.score}/100 (${input.level.toUpperCase()})`,
     "",
-    `Check any Base token before you buy: ${site}/tripwire`,
+    `Check any Base token before you buy: ${SHARE_URL}`,
   ].join("\n");
 }
 
@@ -27,9 +32,7 @@ export function buildRankShareText(input: {
   tierName: string;
   balance: string;
   badges: string[];
-  siteUrl?: string;
 }): string {
-  const site = (input.siteUrl ?? TRIPWIRE_SITE_URL).replace(/\/+$/, "");
   const lines = [
     input.rank > 0
       ? `My Tripwire rank: Tier ${input.rank} of 15 · ${input.tierName}`
@@ -41,7 +44,7 @@ export function buildRankShareText(input: {
     lines.push(`Badges: ${input.badges.join(" · ")}`);
   }
 
-  lines.push("", `Scan any Base token before you buy with ${TRIPWIRE_X_HANDLE}: ${site}/tripwire`);
+  lines.push("", `Scan any Base token before you buy with ${TRIPWIRE_X_HANDLE}: ${SHARE_URL}`);
   return lines.join("\n");
 }
 
@@ -50,13 +53,11 @@ export function buildTerritoryShareText(input: {
   tileId: string;
   roundNumber: number;
   shield: number;
-  siteUrl?: string;
 }): string {
-  const site = (input.siteUrl ?? TRIPWIRE_SITE_URL).replace(/\/+$/, "");
   return [
     `Sector ${input.tileId} is mine on Tripwire Sector Control · Round #${input.roundNumber}`,
     `${Math.round(input.shield).toLocaleString("en-US")} $TRIPWIRE shield on Base`,
     "",
-    `Hold C3 when the hour closes to take Commander. ${TRIPWIRE_X_HANDLE}: ${site}/tripwire`,
+    `Hold C3 when the hour closes to take Commander. ${TRIPWIRE_X_HANDLE}: ${SHARE_URL}`,
   ].join("\n");
 }

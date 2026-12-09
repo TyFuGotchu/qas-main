@@ -1,7 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { TRIPWIRE_BASESCAN_TOKEN_URL } from "@/lib/tripwire/config";
+import {
+  LP_V4_STATUS_LABEL,
+  TRIPWIRE_BASESCAN_HOLDERS_URL,
+  TRIPWIRE_BASESCAN_TOKEN_URL,
+  TRIPWIRE_DEXSCREENER_POOL_URL,
+} from "@/lib/tripwire/config";
 import type { RiskFlag, ScanResponse, ScanResult } from "@/lib/tripwire/types";
 import { shortAddress } from "@/lib/tripwire/validation";
 import { fetchJson } from "./api";
@@ -73,6 +78,20 @@ function ScanReport({ scan }: { scan: ScanResult }) {
   const levelColor = LEVEL_COLORS[scan.level] ?? "#7FE7DC";
   const metrics = scan.metrics;
 
+  const lpIsV4 = metrics.lpVenue === "uniswap-v4";
+  const lpChipLabel = lpIsV4
+    ? "Uniswap v4"
+    : metrics.lpVenue === "standard"
+      ? "v2 / v3 LP"
+      : "LP unverified";
+  const lpStatusText = lpIsV4
+    ? LP_V4_STATUS_LABEL
+    : metrics.lpLockedPct === null
+      ? "ERC-20 LP lock data is not available for this contract. Verify the position on the links below."
+      : metrics.lpLockedPct <= 0
+        ? "No ERC-20 LP position is locked. The pool can be pulled."
+        : `${formatPercentValue(metrics.lpLockedPct)} of the LP position is locked.`;
+
   const ownerLabel = metrics.ownerAddress
     ? metrics.ownerAddress === "0x0000000000000000000000000000000000000000"
       ? "Renounced"
@@ -112,15 +131,9 @@ function ScanReport({ scan }: { scan: ScanResult }) {
 
       <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
         <Metric label="Contract" value={shortAddress(scan.address, 6)} />
-        <Metric label="Buy tax" value={formatPercentValue(metrics.buyTaxPct)} />
-        <Metric label="Sell tax" value={formatPercentValue(metrics.sellTaxPct)} />
         <Metric
           label="Holders"
           value={metrics.holderCount === null ? "—" : String(metrics.holderCount)}
-        />
-        <Metric
-          label="LP locked"
-          value={metrics.lpLockedPct === null ? "Unknown" : formatPercentValue(metrics.lpLockedPct)}
         />
         <Metric label="Owner" value={ownerLabel} />
         <Metric
@@ -142,6 +155,70 @@ function ScanReport({ scan }: { scan: ScanResult }) {
           }
           tone={metrics.verifiedSource === false ? "text-[#FBBF24]" : undefined}
         />
+      </div>
+
+      <div className="mt-5 rounded-[8px] border border-white/[0.06] bg-[#070A0F] px-3 py-3">
+        <p className={LABEL}>Tax &amp; fees</p>
+        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#C9C2D6]">
+            Token Transfer Tax (Buy / Sell)
+          </p>
+          <p className="font-mono text-[12px] tabular-nums text-[#E8EEF6]">
+            {formatPercentValue(metrics.buyTaxPct)} / {formatPercentValue(metrics.sellTaxPct)}
+          </p>
+        </div>
+        <p
+          className="mt-2 flex items-start gap-1.5 font-mono text-[9px] leading-relaxed tracking-[0.08em] text-[#7A8494]"
+          title="ERC-20 transfer taxes are charged by the token contract on every transfer and are separate from the Uniswap v4 pool swap fee, which the pool tier sets. A 0% transfer tax does not mean zero trading cost."
+        >
+          <span
+            aria-hidden
+            className="mt-[1px] flex h-3 w-3 shrink-0 items-center justify-center rounded-full border border-[#5B6472] text-[8px] leading-none text-[#7A8494]"
+          >
+            i
+          </span>
+          <span>DEX Pool Swap Fee: Check live pool tier (Clanker v5 default: 1.0%)</span>
+        </p>
+      </div>
+
+      <div className="mt-3 rounded-[8px] border border-white/[0.06] bg-[#070A0F] px-3 py-3">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <p className={LABEL}>Liquidity &amp; pool</p>
+          <span
+            className={`inline-flex items-center gap-1 rounded-[4px] border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${
+              lpIsV4
+                ? "border-[#FBBF24]/30 bg-[#FBBF24]/[0.08] text-[#FBBF24]"
+                : "border-white/[0.1] text-[#9AA3B2]"
+            }`}
+          >
+            {lpChipLabel}
+          </span>
+        </div>
+        <p
+          className={`mt-2 text-[12px] leading-relaxed ${
+            lpIsV4 ? "text-[#FBBF24]" : "text-[#C9C2D6]"
+          }`}
+        >
+          {lpStatusText}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <a
+            href={TRIPWIRE_BASESCAN_HOLDERS_URL(scan.address)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC] hover:underline"
+          >
+            BaseScan Token &amp; Holders ↗
+          </a>
+          <a
+            href={TRIPWIRE_DEXSCREENER_POOL_URL(scan.address)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC] hover:underline"
+          >
+            DEX Screener Live Pool ↗
+          </a>
+        </div>
       </div>
 
       <div className="mt-5">

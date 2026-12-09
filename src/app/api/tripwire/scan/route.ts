@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     }
 
     const address = normalizeAddress(payload.address);
-    const scan = await scanToken(address, request.nextUrl.origin);
+    const scan = await scanToken(address);
 
     if (isEvmAddress(payload.wallet) && scan.score >= RISK_SHARE_THRESHOLD) {
       try {
