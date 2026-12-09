@@ -5,6 +5,7 @@ interface DexPair {
   dexId?: string;
   url?: string;
   pairAddress?: string;
+  labels?: string[] | null;
   priceUsd?: string;
   fdv?: number;
   liquidity?: { usd?: number };
@@ -12,11 +13,20 @@ interface DexPair {
   priceChange?: { h24?: number };
 }
 
+export interface PoolVenue {
+  dexId: string | null;
+  labels: string[];
+  /** Uniswap v4 pools carry the "v4" label; their liquidity is an NFT position. */
+  uniswapV4: boolean;
+  liquidityUsd: number | null;
+  url: string | null;
+}
+
 interface DexResponse {
   pairs?: DexPair[] | null;
 }
 
-export async function fetchMarketSummary(address: string): Promise<MarketSummary | null> {
+async function fetchBasePairs(address: string): Promise<DexPair[]> {
   try {
     const response = await fetch(
       `https://api.dexscreener.com/latest/dex/tokens/${encodeURIComponent(address)}`,
@@ -27,16 +37,49 @@ export async function fetchMarketSummary(address: string): Promise<MarketSummary
       }
     );
 
-    if (!response.ok) return null;
+    if (!response.ok) return [];
 
     const payload = (await response.json()) as DexResponse;
     const pairs = Array.isArray(payload.pairs) ? payload.pairs : [];
-    if (pairs.length === 0) return null;
-
     const basePairs = pairs.filter((pair) => pair.chainId === "base");
-    const candidates = basePairs.length > 0 ? basePairs : pairs;
+    return basePairs.length > 0 ? basePairs : pairs;
+  } catch {
+    return [];
+  }
+}
 
-    const best = candidates.sort(
+/**
+ * Where the token's deepest pool lives. Used to tell an unreadable Uniswap v4
+ * NFT position apart from a genuinely unlocked ERC-20 LP.
+ */
+export async function fetchPoolVenue(address: string): Promise<PoolVenue | null> {
+  const candidates = await fetchBasePairs(address);
+  if (candidates.length === 0) return null;
+
+  const best = [...candidates].sort(
+    (a, b) => (b.liquidity?.usd ?? 0) - (a.liquidity?.usd ?? 0)
+  )[0];
+  if (!best) return null;
+
+  const labels = (Array.isArray(best.labels) ? best.labels : []).map((label) =>
+    String(label).toLowerCase()
+  );
+
+  return {
+    dexId: typeof best.dexId === "string" ? best.dexId : null,
+    labels,
+    uniswapV4: labels.includes("v4"),
+    liquidityUsd: typeof best.liquidity?.usd === "number" ? best.liquidity.usd : null,
+    url: typeof best.url === "string" ? best.url : null,
+  };
+}
+
+export async function fetchMarketSummary(address: string): Promise<MarketSummary | null> {
+  try {
+    const candidates = await fetchBasePairs(address);
+    if (candidates.length === 0) return null;
+
+    const best = [...candidates].sort(
       (a, b) => (b.liquidity?.usd ?? 0) - (a.liquidity?.usd ?? 0)
     )[0];
 

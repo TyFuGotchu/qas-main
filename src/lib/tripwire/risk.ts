@@ -1,4 +1,5 @@
-import type { RiskFlag, RiskLevel, TokenMetrics } from "./types";
+import { LP_V4_STATUS_LABEL } from "./config";
+import type { LpVenue, RiskFlag, RiskLevel, TokenMetrics } from "./types";
 
 export interface RiskInput {
   honeypot: boolean | null;
@@ -19,6 +20,8 @@ export interface RiskInput {
   antiWhaleModifiable: boolean | null;
   holderCount: number | null;
   lpLockedPct: number | null;
+  /** "uniswap-v4" means liquidity is an NFT position that LP lock data cannot read. */
+  lpVenue?: LpVenue;
   verifiedSource: boolean | null;
   creatorIsOwner: boolean | null;
 }
@@ -305,7 +308,17 @@ export function computeRisk(input: RiskInput): RiskResult {
     });
   }
 
-  if (input.lpLockedPct !== null) {
+  if (input.lpVenue === "uniswap-v4") {
+    // A v4 position is an NFT, so GoPlus LP lock data never applies. Say what is
+    // true instead of claiming the pool can be pulled.
+    flags.push({
+      key: "lp-uniswap-v4",
+      label: "Uniswap v4 position",
+      detail: `${LP_V4_STATUS_LABEL}. v4 liquidity sits in the PoolManager as an NFT, so LP lock data cannot be read on-chain.`,
+      severity: "low",
+      points: 0,
+    });
+  } else if (input.lpLockedPct !== null) {
     if (input.lpLockedPct <= 0) {
       add({
         key: "lp-unlocked",
@@ -345,7 +358,7 @@ export function computeRisk(input: RiskInput): RiskResult {
     });
   }
 
-  if (input.lpLockedPct !== null && input.lpLockedPct >= 50) {
+  if (input.lpVenue !== "uniswap-v4" && input.lpLockedPct !== null && input.lpLockedPct >= 50) {
     flags.push({
       key: "lp-locked",
       label: "Liquidity locked",
@@ -401,6 +414,7 @@ export function metricsToRiskInput(
     sellTaxPct: metrics.sellTaxPct,
     holderCount: metrics.holderCount,
     lpLockedPct: metrics.lpLockedPct,
+    lpVenue: metrics.lpVenue,
     verifiedSource: metrics.verifiedSource,
     proxy: metrics.proxy,
     ...extra,

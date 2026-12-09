@@ -38,6 +38,25 @@ export const TRIPWIRE_SITE_URL = (
   "https://quicksilveralgo.com"
 ).replace(/\/+$/, "");
 
+/**
+ * Canonical public share URL. Hardcoded on purpose: share text must never inherit
+ * the request origin or a local env var, or a localhost:8080 build mints
+ * "localhost:8080/tripwire" links into every post.
+ */
+export const TRIPWIRE_PUBLIC_URL = "https://quicksilveralgo.com/tripwire";
+
+/** Uniswap v4 PoolManager on Base. v4 liquidity is an NFT position, not an ERC-20 LP. */
+export const UNISWAP_V4_POOL_MANAGER = "0x498581ff718922c3f8e6a244956af099b2652b2b";
+
+/** Accurate LP status for v4 pools, where GoPlus cannot read a locked LP balance. */
+export const LP_V4_STATUS_LABEL = "Uniswap v4 Position — Verify LP NFT Lock on Explorer";
+
+export const TRIPWIRE_BASESCAN_HOLDERS_URL = (address: string) =>
+  `https://basescan.org/token/${address}#balances`;
+
+export const TRIPWIRE_DEXSCREENER_POOL_URL = (address: string) =>
+  `https://dexscreener.com/base/${address}`;
+
 export const TRIPWIRE_X_HANDLE = "@tripwirescanner";
 
 export const TRIPWIRE_BASESCAN_TOKEN_URL = `https://basescan.org/token/${TRIPWIRE_TOKEN_ADDRESS}`;

@@ -1,5 +1,6 @@
 import { fetchBaseScanContractInfo, hasBaseScanKey } from "./basescan";
-import { TRIPWIRE_CHAIN_ID } from "./config";
+import { LP_V4_STATUS_LABEL, TRIPWIRE_CHAIN_ID } from "./config";
+import { fetchPoolVenue } from "./dexscreener";
 import { fetchGoPlusSecurity } from "./goplus";
 import { computeRisk, metricsToRiskInput, type RiskInput } from "./risk";
 import { readTokenMetadata } from "./rpc";
@@ -16,14 +17,17 @@ export class ScanError extends Error {
   }
 }
 
-export async function scanToken(address: `0x${string}`, origin?: string): Promise<ScanResult> {
+export async function scanToken(address: `0x${string}`): Promise<ScanResult> {
   const warnings: string[] = [];
 
-  const [goplus, contract, source] = await Promise.all([
+  const [goplus, contract, source, venue] = await Promise.all([
     fetchGoPlusSecurity(address).catch(() => null),
     readTokenMetadata(address).catch(() => null),
     fetchBaseScanContractInfo(address).catch(() => null),
+    fetchPoolVenue(address).catch(() => null),
   ]);
+
+  const lpVenue = venue?.uniswapV4 ? "uniswap-v4" : goplus ? "standard" : "unknown";
 
   if (!contract && !goplus) {
     throw new ScanError(
@@ -45,6 +49,7 @@ export async function scanToken(address: `0x${string}`, origin?: string): Promis
     buyTaxPct: goplus?.buyTaxPct ?? null,
     sellTaxPct: goplus?.sellTaxPct ?? null,
     lpLockedPct: goplus?.lpLockedPct ?? null,
+    lpVenue,
     ownerAddress: goplus?.ownerAddress ?? contract?.ownerAddress ?? null,
     creatorAddress: goplus?.creatorAddress ?? source?.creator ?? null,
     verifiedSource: source ? source.verified : null,
@@ -102,7 +107,11 @@ export async function scanToken(address: `0x${string}`, origin?: string): Promis
   if (!contract) {
     warnings.push("Base RPC did not return token metadata or supply.");
   }
-  if (goplus && goplus.lpLockedPct === null) {
+  if (lpVenue === "uniswap-v4") {
+    warnings.push(
+      `${LP_V4_STATUS_LABEL}. Uniswap v4 liquidity is an NFT position in the PoolManager, so LP lock percentages from ERC-20 holder data do not apply.`
+    );
+  } else if (goplus && goplus.lpLockedPct === null) {
     warnings.push("LP lock data was not available for this contract.");
   }
 
@@ -110,7 +119,6 @@ export async function scanToken(address: `0x${string}`, origin?: string): Promis
     address,
     score: risk.score,
     level: risk.level,
-    siteUrl: origin,
   });
 
   return {
