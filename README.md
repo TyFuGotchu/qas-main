@@ -7,7 +7,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 | Token Name / Ticker | Tripwire ($TRIPWIRE) |
 | Network | Base (Chain ID 8453) |
 | Contract Address | `0x2fAFaf712abed849dCf74e9394B84b654Cb7CccC` |
-| Creator / Reward Wallet | `0xB303c98412fDE07780D574BFcBB8Be65074...` (`tyfugotchu.base.eth`) |
+| Creator / Reward Wallet | `0xb303c98412fde07780d574bfcbb8be650745d8c7` (`tyfugotchu.base.eth`) |
 | Official Terminal & Grid | https://quicksilveralgo.com/tripwire |
 
 **Utility & Gating**
