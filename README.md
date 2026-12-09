@@ -1,5 +1,24 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## $TRIPWIRE Utility Token (Base)
+
+| Field | Value |
+| --- | --- |
+| Token Name / Ticker | Tripwire ($TRIPWIRE) |
+| Network | Base (Chain ID 8453) |
+| Contract Address | `0x2fAFaf712abed849dCf74e9394B84b654Cb7CccC` |
+| Creator / Reward Wallet | `0xb303c98412fde07780d574bfcbb8be650745d8c7` (`tyfugotchu.base.eth`) |
+| Official Terminal & Grid | https://quicksilveralgo.com/tripwire |
+
+**Utility & Gating**
+
+- Holding 1,000,000+ $TRIPWIRE (Tier 13+) gates access to Quicksilver Quant Protocol and the private trading configs.
+- `/tripwire` includes a free Base token risk scanner and the 5x5 Sector Control grid.
+
+**Verification Proof**
+
+- Published BaseScan Verified Signature #96325 confirming creator/reward wallet control.
+
 ## Getting Started
 
 First, run the development server:
