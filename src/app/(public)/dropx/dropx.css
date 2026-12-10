@@ -1,0 +1,89 @@
+/* DropX surface — scoped to the /dropx route tree so the rest of the site is untouched. */
+.dropx {
+  --dropx-blue: #2563eb;
+  --dropx-gold: #c9a962;
+  --dropx-gold-bright: #e8d5a3;
+  --dropx-obsidian: #07080c;
+}
+
+.dropx-jackpot-glow {
+  position: absolute;
+  inset: -50% -10% auto -10%;
+  height: 320px;
+  background:
+    radial-gradient(ellipse at 25% 0%, rgba(201, 169, 98, 0.22), transparent 62%),
+    radial-gradient(ellipse at 78% 8%, rgba(37, 99, 235, 0.26), transparent 66%);
+  filter: blur(34px);
+  pointer-events: none;
+  animation: dropx-float 9s ease-in-out infinite alternate;
+}
+
+.dropx-live-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+  animation: dropx-pulse 1.6s ease-in-out infinite;
+}
+
+.dropx-duel-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.dropx-duel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(201, 169, 98, 0.14) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: dropx-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dropx-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes dropx-float {
+  0% {
+    opacity: 0.55;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateY(6px) scale(1.05);
+  }
+}
+
+@keyframes dropx-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropx-jackpot-glow,
+  .dropx-live-dot,
+  .dropx-duel-card::after {
+    animation: none !important;
+  }
+}

@@ -197,7 +197,8 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/webhooks/tradingview") ||
     pathname.startsWith("/api/arsenal/request") ||
     pathname.startsWith("/api/engagement/capture") ||
-    pathname.startsWith("/api/tripwire")
+    pathname.startsWith("/api/tripwire") ||
+    pathname.startsWith("/api/dropx")
   ) {
     return NextResponse.next();
   }
