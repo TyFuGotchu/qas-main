@@ -8,6 +8,7 @@ export function GET() {
     `- ${SITE}/ — Quicksilver | TradeLocker Trading Bot`,
     `- ${SITE}/tripwire — Tripwire Scanner. Check a Base token before you buy.`,
     `- ${SITE}/tripwire/how-to-spot-a-rug — How to spot a honeypot, hidden tax, unlocked liquidity, and a risky deployer on Base.`,
+    `- ${SITE}/dropx — DropX. Self-destructing USDC/ETH drop links and oracle-settled price duels on Base.`,
     `- ${SITE}/pricing — Pricing`,
     `- ${SITE}/support — Support`,
     `- ${SITE}/legal — Legal notice`,
@@ -38,6 +39,10 @@ Tripwire Scanner checks a Base token before a buy: honeypot simulation, hidden b
 Bot: https://t.me/TripwireScannerBot
 Page: ${SITE}/tripwire
 Guide: ${SITE}/tripwire/how-to-spot-a-rug
+
+## DropX
+DropX is a separate app on Base for two things: self-destructing drop links (lock USDC or ETH, share a link, first click or a multi-winner rain split takes it) and peer-to-peer price duels (Above/Below a BTC, ETH, SOL or Base asset price by expiry). A 2% protocol fee applies, waived for holders of 100,000+ $DROPX. $DROPX is on Base at contract 0x2813845ad40Ebb425dc621Afc83D7158680cccCC. It is not $TRIPWIRE and has no promised returns.
+Page: ${SITE}/dropx
 
 ## Where to buy
 Whop store: ${WHOP_LINKS.store}

@@ -2,6 +2,7 @@
 export const PUBLIC_CONTENT_PREFIXES = [
   "/tradelocker-trading-bot",
   "/tripwire",
+  "/dropx",
   "/affiliates",
   "/prop-firm-trading",
   "/strategies",

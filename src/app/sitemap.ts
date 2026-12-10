@@ -24,6 +24,12 @@ const STATIC_PAGES: {
     changeFrequency: "monthly",
   },
   {
+    path: "/dropx",
+    file: "src/app/(public)/dropx/page.tsx",
+    priority: 0.8,
+    changeFrequency: "weekly",
+  },
+  {
     path: "/pricing",
     file: "src/app/(public)/pricing/page.tsx",
     priority: 0.8,

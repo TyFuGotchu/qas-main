@@ -12,6 +12,7 @@ export const LEGAL_FOOTER =
 export const PUBLIC_NAV = [
   { href: "/tradelocker-trading-bot", label: "Trading Bot", external: false },
   { href: "/tripwire", label: "Tripwire", external: false },
+  { href: "/dropx", label: "DropX", external: false },
   { href: "/prop-firm-trading", label: "Prop Firms", external: false },
   { href: "/strategies", label: "Strategies", external: false },
   { href: "/markets", label: "Markets", external: false },
