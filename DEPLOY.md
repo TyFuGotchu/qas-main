@@ -8,7 +8,7 @@ The live site is Railway. `railway.toml` builds with `npm run build`, migrates P
 
 1. Review branch `valid8-build` and merge it yourself.
 2. Set the production env vars from `.env.example`. Required for the existing site: `DATABASE_URL`, `NEXTAUTH_SECRET` (32+ characters), `WHOP_API_KEY`, `WHOP_WEBHOOK_SECRET`.
-3. Create a free Turso database and set `DB_URL` (`libsql://...`) and `DB_AUTH_TOKEN`. Local dev uses `DB_URL=file:./data/validation.db`.
+3. Valid8 uses the same `DATABASE_URL` Postgres database. Do not create a Turso database.
 4. Set `TOKEN_ADDRESS` and `NEXT_PUBLIC_TOKEN_ADDRESS` to the minted VLD8 address. See "Update, Dec 11, 2026" below. Do not leave them empty on the production deploy.
 5. Leave `WRITER_PRIVATE_KEY` unset until the writer wallet is funded. The worker still probes. It does not publish on-chain.
 6. Deploy the site with the host you already use. Do not point Railway at a second app.
@@ -18,7 +18,7 @@ The live site is Railway. `railway.toml` builds with `npm run build`, migrates P
 Default is tick mode.
 
 - Public repo: `.github/workflows/validator-tick.yml` is cron `*/30 * * * *` plus `workflow_dispatch`. GitHub will not run it until the file is on the default branch and Actions are allowed. Enable it after merge.
-- The workflow must reference `DB_URL`, `DB_AUTH_TOKEN`, and `RPC_URLS` as encrypted secrets. It must not contain a private key. Add `WRITER_PRIVATE_KEY` only when you want chain writes, and only as a secret.
+- The workflow reads `DATABASE_URL` from the GitHub Actions secret `DATABASE_PUBLIC_URL`. `RPC_URLS` is optional. Do not add `WRITER_PRIVATE_KEY` or `COMPANION_ADDRESS` until you want chain writes.
 - VPS alternative: `docker compose up` runs the web app and `WORKER_MODE=daemon`. Docker was not installed on the build machine, so the image was not built here. `deploy/Caddyfile` is an example reverse proxy.
 
 ## Contract
@@ -38,9 +38,9 @@ Do this after the product is up.
 
 ## Seed and backup
 
-`npm run seed:valid8` is resumable and read-only against Base. It writes `SEED_REPORT.md` and `data/validation.db`. Import that file into Turso or run the seed again against the production `DB_URL`.
+`npm run seed:valid8` is resumable and read-only against Base. It writes `SEED_REPORT.md` and the Valid8 tables in the Postgres database from `DATABASE_URL`.
 
-Back up libSQL by copying the file, or `turso db dump`. Prisma Postgres stays on its own backup path. The two databases are not the same.
+Back up that Postgres database with the host's backup. Valid8 is not a separate database.
 
 ## Update, Dec 11, 2026
 

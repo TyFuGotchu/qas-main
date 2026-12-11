@@ -390,3 +390,244 @@ model TradeLockerBotRequest {
   @@index([status, createdAt])
   @@index([createdAt])
 }
+
+/// Valid8 directory. Raw SQL uses these snake_case tables. No relations to app models.
+model Valid8SchemaMigration {
+  id        String @id
+  appliedAt Int    @map("applied_at")
+
+  @@map("schema_migrations")
+}
+
+model Valid8Meta {
+  key   String @id
+  value String
+
+  @@map("meta")
+}
+
+model Valid8Agent {
+  agentId         Int     @id @map("agent_id")
+  owner           String?
+  agentUri        String? @map("agent_uri")
+  uriHost         String? @map("uri_host")
+  registeredBlock Int?    @map("registered_block")
+  regStatus       String  @default("pending") @map("reg_status")
+  regJson         String? @map("reg_json")
+  name            String?
+  description     String?
+  image           String?
+  servicesJson    String? @map("services_json")
+  x402            Int     @default(0)
+  active          Int?
+  bulkGroup       String? @map("bulk_group")
+  protocols       String?
+  firstSeen       Int?    @map("first_seen")
+  lastIndexed     Int?    @map("last_indexed")
+  lastProbedAt    Int?    @map("last_probed_at")
+  score           Int?
+  statusLabel     String? @map("status_label")
+  latencyMs       Int?    @map("latency_ms")
+  uptime7d        Float?  @map("uptime_7d")
+  founding        Int     @default(0)
+  foundingRank    Int?    @map("founding_rank")
+  foundingAt      Int?    @map("founding_at")
+  onchainTx       String? @map("onchain_tx")
+  onchainAt       Int?    @map("onchain_at")
+  optOut          Int     @default(0) @map("opt_out")
+
+  @@index([score(sort: Desc), uptime7d(sort: Desc), latencyMs(sort: Asc)], map: "idx_agents_leaderboard")
+  @@index([uriHost], map: "idx_agents_host")
+  @@index([regStatus, lastProbedAt], map: "idx_agents_status")
+  @@index([founding, foundingRank], map: "idx_agents_founding")
+  @@map("agents")
+}
+
+model Valid8Probe {
+  id               Int     @id @default(autoincrement())
+  agentId          Int     @map("agent_id")
+  probedAt         Int     @map("probed_at")
+  ok               Int     @default(0)
+  latencyMs        Int?    @map("latency_ms")
+  statusCode       Int?    @map("status_code")
+  protocol         String?
+  measurementsJson String? @map("measurements_json")
+  error            String?
+
+  @@index([agentId, probedAt], map: "idx_probes_agent_time")
+  @@map("probes")
+}
+
+model Valid8Score {
+  id            Int     @id @default(autoincrement())
+  agentId       Int     @map("agent_id")
+  probedAt      Int     @map("probed_at")
+  score         Int
+  statusLabel   String? @map("status_label")
+  breakdownJson String  @map("breakdown_json")
+  responseHash  String  @map("response_hash")
+  rubric        String  @default("rubric-v1")
+
+  @@index([agentId, probedAt(sort: Desc)], map: "idx_scores_agent_time")
+  @@index([responseHash], map: "idx_scores_hash")
+  @@map("scores")
+}
+
+model Valid8Evidence {
+  responseHash String @id @map("response_hash")
+  bodyJson     String @map("body_json")
+  createdAt    Int    @map("created_at")
+
+  @@map("evidence")
+}
+
+model Valid8ChainWrite {
+  id        Int     @id @default(autoincrement())
+  txHash    String? @map("tx_hash")
+  block     Int?
+  agentIds  String? @map("agent_ids")
+  status    String
+  error     String?
+  createdAt Int     @map("created_at")
+
+  @@map("chain_writes")
+}
+
+model Valid8ApiKey {
+  id         Int     @id @default(autoincrement())
+  wallet     String
+  keyHash    String  @unique @map("key_hash")
+  createdAt  Int     @map("created_at")
+  lastUsed   Int?    @map("last_used")
+  tierCached Int?    @map("tier_cached")
+
+  @@index([wallet], map: "idx_api_keys_wallet")
+  @@map("api_keys")
+}
+
+model Valid8Credit {
+  wallet    String @id
+  balance   Int    @default(0)
+  updatedAt Int    @map("updated_at")
+
+  @@map("credits")
+}
+
+model Valid8DailyFree {
+  wallet String
+  day    String
+  used   Int    @default(0)
+
+  @@id([wallet, day])
+  @@map("daily_free")
+}
+
+model Valid8Burn {
+  txHash    String  @id @map("tx_hash")
+  wallet    String
+  amount    String
+  agentId   Int?    @map("agent_id")
+  credited  Int
+  block     Int?
+  createdAt Int     @map("created_at")
+
+  @@map("burns")
+}
+
+model Valid8Alert {
+  id         Int     @id @default(autoincrement())
+  wallet     String
+  agentId    Int     @map("agent_id")
+  kind       String
+  webhookUrl String? @map("webhook_url")
+  secretHash String? @map("secret_hash")
+  active     Int     @default(1)
+  createdAt  Int     @map("created_at")
+
+  @@index([wallet, active], map: "idx_alerts_wallet")
+  @@map("alerts")
+}
+
+model Valid8AlertEvent {
+  id       Int     @id @default(autoincrement())
+  alertId  Int     @map("alert_id")
+  agentId  Int     @map("agent_id")
+  kind     String
+  payload  String?
+  sentAt   Int?    @map("sent_at")
+  status   String?
+
+  @@map("alert_events")
+}
+
+model Valid8Holder {
+  wallet            String  @id
+  firstReceiveBlock Int?    @map("first_receive_block")
+  firstReceiveTs    Int?    @map("first_receive_ts")
+  firstLogIndex     Int?    @map("first_log_index")
+  firstRank         Int?    @map("first_rank")
+  lastBalance       String? @map("last_balance")
+  lastChecked       Int?    @map("last_checked")
+
+  @@map("holders")
+}
+
+model Valid8SigninNonce {
+  nonce   String @id
+  expires Int
+  used    Int    @default(0)
+
+  @@map("signin_nonces")
+}
+
+model Valid8Session {
+  tokenHash String  @id @map("token_hash")
+  nonce     String?
+  wallet    String
+  expires   Int
+
+  @@map("sessions")
+}
+
+model Valid8Job {
+  id         Int     @id @default(autoincrement())
+  kind       String
+  agentId    Int?    @map("agent_id")
+  priority   Int     @default(0)
+  status     String  @default("queued")
+  runAfter   Int     @map("run_after")
+  leaseUntil Int?    @map("lease_until")
+  attempts   Int     @default(0)
+  payload    String?
+  lastError  String? @map("last_error")
+  wallet     String?
+  createdAt  Int     @map("created_at")
+  updatedAt  Int     @map("updated_at")
+
+  @@index([status, priority(sort: Desc), runAfter], map: "idx_jobs_due")
+  @@map("jobs")
+}
+
+model Valid8Waitlist {
+  wallet    String @id
+  createdAt Int    @map("created_at")
+
+  @@map("waitlist")
+}
+
+model Valid8RateBucket {
+  bucketKey String @id @map("bucket_key")
+  tokens    Float
+  updatedAt Int    @map("updated_at")
+
+  @@map("rate_buckets")
+}
+
+model Valid8BurnTotal {
+  sink      String @id
+  amount    String
+  updatedAt Int    @map("updated_at")
+  lastBlock Int?   @map("last_block")
+
+  @@map("burn_totals")
+}

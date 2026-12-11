@@ -23,11 +23,7 @@ jobs:
         env:
           WORKER_MODE: tick
           WORKER_TICK_SECONDS: "270"
-          DB_URL: ${{ secrets.DB_URL }}
-          DB_AUTH_TOKEN: ${{ secrets.DB_AUTH_TOKEN }}
+          DATABASE_URL: ${{ secrets.DATABASE_PUBLIC_URL }}
           RPC_URLS: ${{ secrets.RPC_URLS }}
-          WRITER_PRIVATE_KEY: ${{ secrets.WRITER_PRIVATE_KEY }}
-          VALIDATOR_ADDRESS: ${{ secrets.VALIDATOR_ADDRESS }}
-          COMPANION_ADDRESS: ${{ secrets.COMPANION_ADDRESS }}
           TOKEN_ADDRESS: ${{ secrets.TOKEN_ADDRESS }}
           SITE_URL: https://quicksilveralgo.com

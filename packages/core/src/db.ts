@@ -1,7 +1,8 @@
-import { createClient, type Client, type InArgs } from "@libsql/client";
+import { createClient, type Client, type InArgs, type InStatement, type ResultSet } from "@libsql/client";
 import { mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Pool, type PoolClient, type QueryResult } from "pg";
 
 let singleton: Client | null = null;
 
@@ -18,14 +19,181 @@ export function dbPathFromUrl(url: string): string | null {
   return join(process.cwd(), path);
 }
 
-export function openDatabase(url = process.env.DB_URL || "file:./data/validation.db"): Client {
-  if (singleton) return singleton;
-  const filePath = dbPathFromUrl(url);
-  if (filePath) mkdirSync(dirname(filePath), { recursive: true });
-  singleton = createClient({
-    url,
-    authToken: process.env.DB_AUTH_TOKEN || undefined,
+function isPostgres(db: Client): boolean {
+  return (db as Client & { dialect?: string }).dialect === "postgres";
+}
+
+/** Turn SQLite `?` placeholders into `$1` without rewriting quoted text or comments. */
+export function translateSqlPlaceholders(sql: string): string {
+  let out = "";
+  let count = 0;
+  for (let i = 0; i < sql.length; i++) {
+    const char = sql[i];
+    if (char === "'" || char === '"') {
+      out += char;
+      i += 1;
+      while (i < sql.length) {
+        const next = sql[i];
+        out += next;
+        if (next === char) {
+          if (sql[i + 1] === char) {
+            out += sql[i + 1];
+            i += 2;
+            continue;
+          }
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+    if (char === "-" && sql[i + 1] === "-") {
+      while (i < sql.length && sql[i] !== "\n") {
+        out += sql[i];
+        i += 1;
+      }
+      i -= 1;
+      continue;
+    }
+    if (char === "?") {
+      count += 1;
+      out += `$${count}`;
+      continue;
+    }
+    out += char;
+  }
+  return out;
+}
+
+function leaseConflictSql(dialect: "postgres" | "sqlite"): string {
+  const until =
+    dialect === "postgres" ? "(meta.value::json->>'until')" : "json_extract(meta.value, '$.until')";
+  const owner =
+    dialect === "postgres" ? "(meta.value::json->>'owner')" : "json_extract(meta.value, '$.owner')";
+  return `INSERT INTO meta (key, value) VALUES ('worker_lease', ?)
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value
+      WHERE CAST(${until} AS INTEGER) <= ?
+         OR ${owner} = ?
+         OR ${until} IS NULL`;
+}
+
+function databaseUrl(explicit?: string): string {
+  const value = (explicit ?? process.env["DATABASE_URL"] ?? "").trim();
+  if (!value) throw new Error("DATABASE_URL is required");
+  if (value.startsWith("file:") || value.startsWith("libsql:")) {
+    throw new Error("Valid8 storage is Postgres. file: and libsql: URLs are not used.");
+  }
+  if (!/^postgres(ql)?:/i.test(value)) {
+    throw new Error("DATABASE_URL must be a postgres connection string");
+  }
+  return value;
+}
+
+function redactDatabaseError(error: unknown): Error {
+  const message = error instanceof Error ? error.message : "database error";
+  const clean = message.replace(/postgres(?:ql)?:\/\/\S+/gi, "postgres://***");
+  const next = new Error(clean);
+  if (error instanceof Error && error.stack) {
+    next.stack = error.stack.replace(/postgres(?:ql)?:\/\/\S+/gi, "postgres://***");
+  }
+  return next;
+}
+
+function normalizeArgs(args: InArgs | undefined): unknown[] {
+  if (args == null) return [];
+  if (!Array.isArray(args)) {
+    throw new Error("Valid8 Postgres statements take positional arguments");
+  }
+  return args.map((value) => (value === undefined ? null : value));
+}
+
+function makeResult(columns: string[], rows: ResultSet["rows"], rowsAffected: number): ResultSet {
+  return {
+    columns,
+    columnTypes: [] as string[],
+    rows,
+    rowsAffected,
+    lastInsertRowid: undefined,
+    toJSON() {
+      return { columns: this.columns, rows: this.rows, rowsAffected: this.rowsAffected };
+    },
+  };
+}
+
+function emptyResult(): ResultSet {
+  return makeResult([], [], 0);
+}
+
+function toResult(result: QueryResult): ResultSet {
+  return makeResult(
+    result.fields.map((field) => field.name),
+    result.rows as ResultSet["rows"],
+    result.rowCount ?? 0
+  );
+}
+
+function poolConfig(connectionString: string): { connectionString: string; ssl?: { rejectUnauthorized: false } } {
+  const parsed = new URL(connectionString);
+  const sslMode = parsed.searchParams.get("sslmode");
+  parsed.searchParams.delete("sslmode");
+  const railwayHost = /(?:^|\.)(?:rlwy\.net|railway\.app)$/i.test(parsed.hostname);
+  const needsSsl = railwayHost || (sslMode != null && sslMode.toLowerCase() !== "disable");
+  return needsSsl
+    ? { connectionString: parsed.toString(), ssl: { rejectUnauthorized: false } }
+    : { connectionString: parsed.toString() };
+}
+
+function createPostgresClient(connectionString: string): Client {
+  const pool = new Pool({
+    ...poolConfig(connectionString),
+    max: 10,
+    connectionTimeoutMillis: 15_000,
   });
+  const run = async (client: Pool | PoolClient, statement: InStatement): Promise<ResultSet> => {
+    const sql = typeof statement === "string" ? statement : statement.sql;
+    const args = typeof statement === "string" ? [] : normalizeArgs(statement.args);
+    if (/^\s*PRAGMA\b/i.test(sql)) return emptyResult();
+    try {
+      const result = await client.query(translateSqlPlaceholders(sql), args);
+      return toResult(result);
+    } catch (error) {
+      throw redactDatabaseError(error);
+    }
+  };
+  const client = {
+    dialect: "postgres",
+    async execute(statement: InStatement): Promise<ResultSet> {
+      return run(pool, statement);
+    },
+    async batch(statements: InStatement[], _mode?: "write" | "read" | "deferred"): Promise<ResultSet[]> {
+      const held = await pool.connect();
+      try {
+        await held.query("BEGIN");
+        const results: ResultSet[] = [];
+        for (const statement of statements) results.push(await run(held, statement));
+        await held.query("COMMIT");
+        return results;
+      } catch (error) {
+        try {
+          await held.query("ROLLBACK");
+        } catch {
+          // The original query error is the one to surface.
+        }
+        throw redactDatabaseError(error);
+      } finally {
+        held.release();
+      }
+    },
+    async close(): Promise<void> {
+      await pool.end();
+    },
+  };
+  return client as unknown as Client;
+}
+
+export function openDatabase(url?: string): Client {
+  if (singleton) return singleton;
+  singleton = createPostgresClient(databaseUrl(url));
   return singleton;
 }
 
@@ -35,6 +203,7 @@ export function setDatabaseForTests(client: Client | null): void {
 }
 
 export async function migrate(db: Client, migrationsDir?: string): Promise<string[]> {
+  if (isPostgres(db)) return [];
   try {
     await db.execute("PRAGMA journal_mode = WAL");
   } catch {
@@ -107,11 +276,7 @@ export async function acquireLease(
   const until = now + ttlSeconds;
   const value = JSON.stringify({ owner, until } satisfies Lease);
   const result = await db.execute({
-    sql: `INSERT INTO meta (key, value) VALUES ('worker_lease', ?)
-      ON CONFLICT(key) DO UPDATE SET value = excluded.value
-      WHERE CAST(json_extract(meta.value, '$.until') AS INTEGER) <= ?
-         OR json_extract(meta.value, '$.owner') = ?
-         OR json_extract(meta.value, '$.until') IS NULL`,
+    sql: leaseConflictSql(isPostgres(db) ? "postgres" : "sqlite"),
     args: [value, now, owner],
   });
   return Number(result.rowsAffected) > 0;

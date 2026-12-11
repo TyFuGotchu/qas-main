@@ -2,23 +2,22 @@
 
 Owner steps. Do not run these against production from a coding session. Nothing here deploys the companion contract or sends a mainnet transaction.
 
-The local seed is read-only against Base mainnet. It writes a libSQL file and `SEED_REPORT.md`. The overnight report from 2026-12-11T04:17:34Z recorded discovered 29961, with URIs 22676, junk 8210, scored 784.
+The seed is read-only against Base mainnet. It writes the Valid8 tables in the Postgres database from `DATABASE_URL`, plus `SEED_REPORT.md`. The overnight report from 2026-12-11T04:17:34Z recorded discovered 29961, with URIs 22676, junk 8210, scored 784.
 
 ## 1. Set production env
 
-Set these on the host. Do not commit the private key or the database token.
+Set these on the host. Do not commit the database URL or a private key.
 
 - `TOKEN_ADDRESS=0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2`
 - `NEXT_PUBLIC_TOKEN_ADDRESS=0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2`
 - `LAUNCH_AT=2026-12-13T17:00:00Z`
-- `DB_URL` (libSQL / Turso URL)
-- `DB_AUTH_TOKEN`
+- `DATABASE_URL` (Railway Postgres; the private URL on the app, the public URL from a laptop)
 
-Leave `COMPANION_ADDRESS` and `WRITER_PRIVATE_KEY` empty until the later contract step.
+Leave `COMPANION_ADDRESS` and `WRITER_PRIVATE_KEY` empty until the later contract step. The GitHub Actions tick needs the secret `DATABASE_PUBLIC_URL`, which the workflow maps to `DATABASE_URL`.
 
 ## 2. Confirm the database is reachable
 
-From the deployed app, or from a machine that has the production `DB_URL`:
+From the deployed app, or from a machine that has the production `DATABASE_URL`:
 
 ```
 npm run seed:valid8 -- --report-only
@@ -31,7 +30,7 @@ npm run seed:valid8 -- --report-only
 Use a local file database and public Base RPCs. This does not write to mainnet.
 
 ```
-$env:DB_URL = "file:./data/validation.db"
+$env:DATABASE_URL = "postgresql://user:password@localhost:5432/quicksilver_algo"
 $env:RPC_URLS = "https://mainnet.base.org,https://base-rpc.publicnode.com"
 npm run seed:valid8
 ```
@@ -40,7 +39,7 @@ Read `SEED_REPORT.md`. Confirm indexed, scored, and the histogram before touchin
 
 ## 4. Run the seed in production
 
-Point `DB_URL` at production, then either:
+Point `DATABASE_URL` at production, then either:
 
 ```
 npm run seed:valid8

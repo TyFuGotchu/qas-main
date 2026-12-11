@@ -31,6 +31,7 @@ const securityHeaders = [
 const nextConfig = {
   experimental: {
     instrumentationHook: true,
+    serverComponentsExternalPackages: ["pg"],
   },
   async redirects() {
     const bot = "/tradelocker-trading-bot";

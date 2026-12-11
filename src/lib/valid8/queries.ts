@@ -132,10 +132,10 @@ export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[];
   }
   const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const sortMap: Record<string, string> = {
-    score: "score DESC",
-    latency: "latency_ms ASC",
-    uptime: "uptime_7d DESC",
-    checked: "last_probed_at DESC",
+    score: "score DESC NULLS LAST",
+    latency: "latency_ms ASC NULLS LAST",
+    uptime: "uptime_7d DESC NULLS LAST",
+    checked: "last_probed_at DESC NULLS LAST",
     id: "agent_id DESC",
   };
   const order = sortMap[query.sort ?? "score"] ?? sortMap.score;
@@ -162,13 +162,13 @@ export async function leaderboard(kind: string): Promise<AgentRow[]> {
   if (kind === "week") {
     const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600;
     const result = await db.execute({
-      sql: `SELECT ${COLUMNS} FROM agents WHERE ${base} AND last_probed_at >= ? ORDER BY score DESC, uptime_7d DESC, latency_ms ASC LIMIT 100`,
+      sql: `SELECT ${COLUMNS} FROM agents WHERE ${base} AND last_probed_at >= ? ORDER BY score DESC NULLS LAST, uptime_7d DESC NULLS LAST, latency_ms ASC NULLS LAST LIMIT 100`,
       args: [since],
     });
     return result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>));
   }
   const result = await db.execute(
-    `SELECT ${COLUMNS} FROM agents WHERE ${base} ORDER BY score DESC, uptime_7d DESC, latency_ms ASC LIMIT 100`
+    `SELECT ${COLUMNS} FROM agents WHERE ${base} ORDER BY score DESC NULLS LAST, uptime_7d DESC NULLS LAST, latency_ms ASC NULLS LAST LIMIT 100`
   );
   return result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>));
 }

@@ -3,7 +3,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { acquireLease, checkpoint, metaGet, migrate, releaseLease } from "./db";
+import { acquireLease, checkpoint, metaGet, migrate, releaseLease, translateSqlPlaceholders } from "./db";
 
 function tempDb() {
   const dir = mkdtempSync(join(tmpdir(), "valid8-"));
@@ -38,5 +38,21 @@ describe("tick checkpoint and lease", () => {
     await migrate(db);
     expect(await acquireLease(db, "tick-a", 10, 100)).toBe(true);
     expect(await acquireLease(db, "tick-b", 10, 111)).toBe(true);
+  });
+
+  it("translates placeholders outside quotes and skips Postgres schema migrate", async () => {
+    expect(translateSqlPlaceholders("SELECT * FROM agents WHERE agent_id = ? AND name = ?")).toBe(
+      "SELECT * FROM agents WHERE agent_id = $1 AND name = $2"
+    );
+    expect(translateSqlPlaceholders("SELECT * FROM agents WHERE name = 'what?' AND agent_id = ?")).toBe(
+      "SELECT * FROM agents WHERE name = 'what?' AND agent_id = $1"
+    );
+    const postgres = {
+      dialect: "postgres",
+      execute() {
+        throw new Error("postgres migrate must not run sqlite SQL");
+      },
+    };
+    expect(await migrate(postgres as never)).toEqual([]);
   });
 });

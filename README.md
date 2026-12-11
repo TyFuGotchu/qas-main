@@ -33,7 +33,7 @@ npm run build
 npm start
 ```
 
-Valid8 data is libSQL, separate from the Prisma Postgres database. Local default is `DB_URL=file:./data/validation.db`. Production can be a Turso `libsql://` URL with `DB_AUTH_TOKEN`. Copy `.env.example` and leave secrets out of git. `WRITER_PRIVATE_KEY` is read from the environment only.
+Valid8 tables live in the same Postgres database as the rest of the app (`DATABASE_URL`). Copy `.env.example` and leave secrets out of git. `WRITER_PRIVATE_KEY` is read from the environment only.
 
 ```bash
 npm run worker:tick
