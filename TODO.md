@@ -2,6 +2,15 @@
 
 Stretch and follow-ups. The core directory, badges, pre-token probes, and site shell are in this branch.
 
+## Owner, after reviewing `valid8-fixes`
+
+- [ ] Merge and deploy yourself. This session does not push.
+- [ ] Set production `TOKEN_ADDRESS`, `NEXT_PUBLIC_TOKEN_ADDRESS`, and `LAUNCH_AT`. Commands are in `DEPLOY.md` and `SEEDING_PLAN.md`.
+- [ ] Run `SEEDING_PLAN.md` against production after the local report looks right.
+- [ ] Later, deploy the companion contract with your own key, set `COMPANION_ADDRESS`, and fund the writer wallet.
+- [ ] `www.quicksilveralgo.com` needs a DNS or hosting fix. It is not a code change.
+- [ ] Decide the prop-firm and affiliate sentences listed in the Dec 11 review. They were not rewritten.
+
 - [x] MCP tools over `POST /mcp` (hand-rolled JSON-RPC, protocol 2025-06-18). Demo: `npx tsx scripts/mcp-demo.ts` against a running server.
 - [ ] Replace the hand-rolled MCP handler with `@modelcontextprotocol/sdk` if a client rejects it.
 - [x] Public Atom feeds: `/feed.atom` and `/feed/agents/{id}.atom`.

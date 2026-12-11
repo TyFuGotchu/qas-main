@@ -43,9 +43,11 @@ npm run curve
 npm run check:burn
 ```
 
-`WORKER_MODE=tick` is the default. A tick stops after `WORKER_TICK_SECONDS` (270) and the next tick resumes from the database. The GitHub Actions file is `.github/workflows/validator-tick.yml`. It is not enabled by this branch. Turn it on only after review.
+`WORKER_MODE=tick` is the default. A tick stops after `WORKER_TICK_SECONDS` (270) and the next tick resumes from the database. The GitHub Actions file is `.github/workflows/validator-tick.yml`. It is already active on `main`. This fix branch does not change that file.
 
-Leave `TOKEN_ADDRESS` empty until the token exists. The site then runs in pre-token mode: reads and badges are free, and on-demand checks are rate-limited. Set `TOKEN_ADDRESS` and `LAUNCH_AT` and restart to turn token gating on. No code change.
+VLD8 is minted on Base at `0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2`. The code default for `LAUNCH_AT` is `2026-12-13T17:00:00Z`. An env value still overrides it. Before that instant the site shows the minted state: the address, Basescan, and Mint Club, with reads and badges free. After that instant, token gating turns on. Leave the address unset only when you want the "token not launched yet" preview. The address is public and is already in `.env.example`.
+
+Local directory data, if present, is `data/validation.db` (gitignored). An empty database shows "First validation run scheduled". Production seeding is `SEEDING_PLAN.md`. This branch does not seed production and does not deploy the companion contract.
 
 Back up the Valid8 database by copying `data/validation.db` (local) or with `turso db dump` (production). Do not commit the database file.
 

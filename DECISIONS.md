@@ -62,3 +62,17 @@ Per-agent feeds are `/feed/agents/{id}.atom`, rewritten to `/feed/agents/{id}`. 
 - Whether a real VLD8 token accepts `transfer` to itself. The token does not exist yet. `scripts/check-burn.ts` does the static `eth_call` once `TOKEN_ADDRESS` is set and refuses to send a mainnet transaction.
 - Mint Club creation fee. Docs said about 0.0007 ETH. Re-check in the Mint Club UI on the day you create the token.
 - Public RPC uptime for `https://base-rpc.publicnode.com` and `https://1rpc.io/base`. The worker drops an endpoint that fails `eth_chainId` at startup.
+
+## Fix pass, Dec 11, 2026
+
+- Sidebar badge: `Soon` when the token address is unset, `Minted` when it is set and now is before `LAUNCH_AT`, `live` at or after launch. The homepage project row stays "Coming soon" until the phase is live.
+- `LAUNCH_AT` defaults to `2026-12-13T17:00:00Z` in `DEFAULT_LAUNCH_AT`. `.env.example` already had that timestamp. The env var still overrides.
+- No market quote, price, market cap, holders, or volume for VLD8 before the phase is live. A missing number is an em dash.
+- The Valid8 submenu is collapsed outside `/valid8`, expanded on `/valid8` and its children, and toggled with the chevron for the session only. The override is `useState`, not `localStorage`. Crossing into or out of `/valid8` resets it. The TradeLocker group still uses `localStorage` and defaults open.
+- `/community` returns 200 with `noindex, nofollow`. It is not in the sitemap, sidebar, or footer unless `COMMUNITY_URL` is set.
+- Tripwire AppKit sets `--w3m-font-family` so Reown does not preload `fonts.reown.com`. `font-src` was not widened. A local browser check cannot boot AppKit because `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` is unset in the local env.
+- Only the standalone "Earn 30% recurring as an affiliate" buttons point at the existing Whop affiliate URL. Inline sentences were unlinked and left as the owner's words.
+- Article `minWords` floors were lowered to the counts left after dead related-link labels were removed. Copy was not padded.
+- The founding line uses the required Eastern sentence and then the UTC instant.
+- The about page, and the unrouted affiliates article, describe the terms, privacy, and refund pages as published site text.
+- The waitlist count is returned only when the table has at least 50 rows.

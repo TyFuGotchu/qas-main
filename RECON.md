@@ -218,3 +218,43 @@ The minted token address supplied for this pass is public: `0xB0056eD040Fe446e98
 - Local `data/validation.db` may still hold the Dec 11 seed. Production stats are zero. Do not seed production and do not point the production database at the laptop file from this session.
 - Railway inlines some `process.env` reads at build time. Production `TOKEN_ADDRESS` and `LAUNCH_AT` have to be present for the deploy the owner runs. This session does not set them on Railway.
 - Prop-firm and affiliate sentences on kept pages stay. This pass lists them. It does not rewrite them, except where a sentence is only a hyperlink to a removed URL.
+
+## Fix pass results, Dec 11, 2026
+
+Source commits on `valid8-fixes`, not pushed, no upstream: `b8edc74` audit, `1adac08` fix pass, `da8094e` word floors, `a807c7a` published-legal sentences. The doc update is the commit that adds this section.
+
+`git diff --stat a2ca7b8..a807c7a` before the doc commit: 62 files, +1098 / −539. No hand edit existed after `a2ca7b8`. `git status` was clean at the audit and again before this doc update. Nothing of the owner's was overwritten because there was nothing uncommitted to keep. Prices, Whop URLs, auth, admin, dashboard, and Tripwire scanner logic were not rewritten. Tripwire edits are the retired bot buttons, `llms.txt` scanner line, and the AppKit font variable.
+
+### Token and launch
+
+`LAUNCH_AT` in `.env.example` was already `2026-12-13T17:00:00Z`. The code default was empty. It is now the same timestamp in `DEFAULT_LAUNCH_AT`, and the env var still overrides. `TOKEN_ADDRESS` in `.env.example` is the public mint `0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2`. It was not written into the local `.env`.
+
+Local production smokes of that build:
+
+- Address unset, empty database: health `token: "pre-token"`, stats indexed 0, "Token not launched yet", "First validation run scheduled" on `/valid8`, `/valid8/agents`, and `/valid8/leaderboard`, sidebar Soon, founding window "Sunday, Dec 13, 12:00 PM ET".
+- Address set, `LAUNCH_AT` unset so the code default applies, seeded database: health `token: "minted"`, stats indexed 29961, scored 784, healthy 75, burned null. Homepage row "Coming soon". Token page shows the address, Basescan, and Mint Club.
+- Address set, `LAUNCH_AT=2020-01-01T00:00:00Z`: health `token: "live"`, homepage row Live, founding window closed, no buy control, no minted sentence. No mainnet transaction.
+
+The local seed file was moved aside for the empty smoke and restored. It was not re-seeded. Counts match the overnight `SEED_REPORT.md`.
+
+### Links, draft, and public wording
+
+A crawl of the public pages found 135 internal non-API hrefs. Zero returned a 4xx. Zero redirected to `/`. Direct requests still 301 `/strategies`, `/markets`, and `/prop-firm-trading` (and a subpath) to `/`, and 302 `/affiliates`, `/affiliates/faq`, and `/dropx` to `/`. `/bot` and `/quant-protocol` still 301 to `/tradelocker-trading-bot`.
+
+No rendered page contains `t.me/TripwireScannerBot`. The historical mention remains in the audit section above. Unchanged Telegram wording is listed in the review, not edited.
+
+Visible scan of the public HTML for DRAFT, draft, needs review, owner review, TODO, lorem, env-style names, "stretch pass", "indexer is still", and "seed may" returned zero hits. Input `placeholder` attributes remain on search and auth fields. They are not visible copy.
+
+`/login`, `/register`, `/forgot-password`, and the 404 page use their own titles, canonical URLs, and `/og?title=` images. Login robots stay `noindex, nofollow`.
+
+Lighthouse mobile, measured on the `da8094e` server before the two-sentence commit (those sentences are not on the measured URLs): `/` performance 93 accessibility 100, `/pricing` 92 and 100, `/valid8/agents` 98 and 100.
+
+`npm test`: 10 files, 35 tests passed. `npm run build` exit 0. Lint warnings that remain are the pre-existing `<img>` notices and the Tripwire `SectorGrid` dependency notice. They were not "fixed".
+
+### Risks left for the owner
+
+- Production env is still unset. The live site will keep saying pre-token until you set the address and launch time and redeploy.
+- The companion contract is not deployed. Do not treat this branch as a deploy of it.
+- AppKit font skipping is confirmed in the installed ThemeUtil source when `--w3m-font-family` is set. The local browser did not load Reown because the WalletConnect project id is unset, so the production 16-error case was not replayed here.
+- Prop-firm and affiliate sentences on kept pages are listed for a decision. They were not rewritten.
+- `www.quicksilveralgo.com` still needs a DNS or hosting fix.
