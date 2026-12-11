@@ -33,8 +33,8 @@ export const sitePages: SeoPage[] = [
         heading: "What the course covers",
         paragraphs: [
           "The first lessons are setup. TradeLocker Desktop is required. The web app does not run this marketplace bot. The course walks the same path as the [install guide](/tradelocker-trading-bot/install): confirm the desktop app, attach the bot to one symbol, and leave it off until the risk inputs match a loss you can name in account currency.",
-          "Later lessons cover the ideas the bot actually uses. That is a [SuperTrend](/strategies/supertrend) filter, [Asia and New York sessions](/strategies/session-trading), and [levels](/strategies/level-based-trading) that are already on the chart. The [glossary](/glossary#supertrend) is the short definition list if a word is new. The course is the longer walk-through with the product in view.",
-          "Risk lessons sit beside the strategy lessons on purpose. A trend rule without a daily loss cap is a story. The [prop firm trading](/prop-firm-trading) pages explain daily loss and position size in generic terms. Academy points at those pages. It does not replace the rule sheet of any firm you might use.",
+          "Later lessons cover the ideas the bot actually uses. That is a SuperTrend filter, Asia and New York sessions, and levels that are already on the chart. The [glossary](/glossary#supertrend) is the short definition list if a word is new. The course is the longer walk-through with the product in view.",
+          "Risk lessons sit beside the strategy lessons on purpose. A trend rule without a daily loss cap is a story. The prop firm trading pages explain daily loss and position size in generic terms. Academy points at those pages. It does not replace the rule sheet of any firm you might use.",
         ],
       },
       {
@@ -49,7 +49,7 @@ export const sitePages: SeoPage[] = [
         id: "not",
         heading: "What Academy is not",
         paragraphs: [
-          "It is not a library of break-of-structure, order-block, or fair-value-gap lessons. That material was removed because it ranked for searches this product does not serve. Do not look for it under a new URL. The replacement topics are the [strategy cluster](/strategies) and the six [markets](/markets) Quant Protocol is built around.",
+          "It is not a library of break-of-structure, order-block, or fair-value-gap lessons. That material was removed because it ranked for searches this product does not serve. Do not look for it under a new URL. The replacement topics are the strategy cluster and the six markets Quant Protocol is built around.",
           "It is not a pass course. No lesson says a challenge will be passed if you finish the module. Firms change rules. Markets gap. Software can fail to send an order. The honest line is on every page: education and software only, results are not guaranteed.",
           "It is not mentorship. A course is the same material for every member. [1-on-1 mentorship](/mentorship) is two private 1-hour sessions for $179, paid once. A [custom bot](/custom-bots) is a build from $349. Academy does not write a private bot and does not sit on a call.",
         ],
@@ -66,7 +66,7 @@ export const sitePages: SeoPage[] = [
         id: "who",
         heading: "Who it is for",
         paragraphs: [
-          "It fits a subscriber who will install TradeLocker Desktop and read the risk number before enabling the bot. It fits someone who wants the session and level vocabulary in one place, linked to [NAS100](/markets/nas100), [US30](/markets/us30), [gold](/markets/gold), [silver](/markets/silver), [USDCAD](/markets/usdcad), and [US Oil](/markets/us-oil).",
+          "It fits a subscriber who will install TradeLocker Desktop and read the risk number before enabling the bot. It fits someone who wants the session and level vocabulary in one place, linked to NAS100, US30, gold, silver, USDCAD, and US Oil.",
           "Skip it if you need a broker, a funded account, or a person to click for you. Skip it if you only have a phone browser and will not install the desktop app. The [FAQ](/faq) answers billing and platform questions in shorter form. The [about page](/about) says who builds the software.",
         ],
       },
@@ -74,7 +74,7 @@ export const sitePages: SeoPage[] = [
         id: "affiliates",
         heading: "Sharing the course",
         paragraphs: [
-          "Educators who want to refer members use the [affiliate program](/affiliates). The rate is 30% of each payment while that member stays subscribed, paid through Whop. The rate is not an income target. Do not advertise Academy with a profit screenshot, a win rate, or a line that says a student will pass a challenge.",
+          "Educators who want to refer members use the affiliate program. The rate is 30% of each payment while that member stays subscribed, paid through Whop. The rate is not an income target. Do not advertise Academy with a profit screenshot, a win rate, or a line that says a student will pass a challenge.",
           "The free Prop Firm Protocol on Whop is a checklist, not the course and not the bot. Linking it is fine. Calling it a pass kit is not. Promo rules are on the affiliate page. If a claim is banned there, it is banned in a course comment too.",
         ],
       },
@@ -82,7 +82,6 @@ export const sitePages: SeoPage[] = [
     links: [
       { href: "/tradelocker-trading-bot", label: "TradeLocker algo trading bot" },
       { href: "/tradelocker-trading-bot/install", label: "How to install the bot in TradeLocker Studio" },
-      { href: "/strategies", label: "Strategies the course explains" },
       { href: "/briefs", label: "Market brief template" },
       { href: "/faq", label: "Billing and platform FAQ" },
     ],
@@ -126,7 +125,7 @@ export const sitePages: SeoPage[] = [
         heading: "The template",
         paragraphs: [
           "Title names the session and the date in plain language, such as the New York open on a specific calendar day. The date is the trading day the note refers to, written so a reader six months later can tell it is old. An undated 'current bias' is not a brief. It is a stale opinion wearing a fresh headline.",
-          "Instruments are chosen from the six markets the bot is built around: [NAS100](/markets/nas100), [US30](/markets/us30), [gold](/markets/gold), [silver](/markets/silver), [USDCAD](/markets/usdcad), and [US Oil](/markets/us-oil). A brief does not suddenly cover a seventh symbol because it was loud on social media.",
+          "Instruments are chosen from the six markets the bot is built around: NAS100, US30, gold, silver, USDCAD, and US Oil. A brief does not suddenly cover a seventh symbol because it was loud on social media.",
         ],
         bullets: [
           "Title and date, so the note cannot pretend to be timeless",
@@ -140,15 +139,15 @@ export const sitePages: SeoPage[] = [
         id: "levels",
         heading: "Levels and news",
         paragraphs: [
-          "A level in a brief is a price the market has already traded, not a private indicator value. The [level-based trading](/strategies/level-based-trading) page explains that limit. If a brief lists a level, a reader should be able to see that high or low on a chart without our software.",
-          "News is named, not dramatized. A scheduled release can be a reason to stand down. It is not a forecast of the print. [US Oil](/markets/us-oil) inventory and US data that move [NAS100](/markets/nas100) are examples of clocks, not of calls. The brief says the clock exists. It does not say which way the number will surprise.",
+          "A level in a brief is a price the market has already traded, not a private indicator value. The level-based trading page explains that limit. If a brief lists a level, a reader should be able to see that high or low on a chart without our software.",
+          "News is named, not dramatized. A scheduled release can be a reason to stand down. It is not a forecast of the print. US Oil inventory and US data that move NAS100 are examples of clocks, not of calls. The brief says the clock exists. It does not say which way the number will surprise.",
         ],
       },
       {
         id: "bias",
         heading: "How bias is allowed to be written",
         paragraphs: [
-          "Bias is a conditional sentence. 'If New York holds above the Asia high, the trend filter is still long' is a description of a rule. 'Buy now' is not a brief. The [session trading](/strategies/session-trading) page is the standing explanation of Asia and New York. A daily note only says what those clocks look like on that date.",
+          "Bias is a conditional sentence. 'If New York holds above the Asia high, the trend filter is still long' is a description of a rule. 'Buy now' is not a brief. The session trading page is the standing explanation of Asia and New York. A daily note only says what those clocks look like on that date.",
           "Bias expires. The next session can invalidate it. We will not edit yesterday's brief to match today's close. A wrong bias stays on the page with its date. That is how a reader can tell notes from marketing.",
         ],
       },
@@ -157,7 +156,7 @@ export const sitePages: SeoPage[] = [
         heading: "Why the index is empty",
         paragraphs: [
           "Publishing a stack of backdated posts to look active would be a fake archive. There is no Article entry for a brief that was not written. This index is a Collection page that describes the format. When the first real brief is published, it will be its own page, linked from here, with a real date.",
-          "Until then, use the market pages for session behavior and the [strategy hub](/strategies) for the rules. The Whop community may discuss the day in chat. Chat is not this index. Do not treat a chat line as a published brief.",
+          "Until then, use the market pages for session behavior and the strategy hub for the rules. The Whop community may discuss the day in chat. Chat is not this index. Do not treat a chat line as a published brief.",
         ],
       },
       {
@@ -165,7 +164,7 @@ export const sitePages: SeoPage[] = [
         heading: "What a brief does not change",
         paragraphs: [
           "Quant Protocol stays a [TradeLocker algo trading bot](/tradelocker-trading-bot) with the same install path and the same prices: $199 a month or $1,499 for 12 months, one payment, no auto-renewal. A brief does not discount the bot and does not add a symbol.",
-          "If you trade prop accounts, a brief is not permission to ignore a daily loss limit. Read [daily loss limits](/prop-firm-trading/daily-loss-limits) and the free Prop Firm Protocol before you treat a bias sentence as a green light. The protocol is a checklist. It is not a pass.",
+          "If you trade prop accounts, a brief is not permission to ignore a daily loss limit. Read daily loss limits and the free Prop Firm Protocol before you treat a bias sentence as a green light. The protocol is a checklist. It is not a pass.",
         ],
       },
       {
@@ -178,9 +177,6 @@ export const sitePages: SeoPage[] = [
       },
     ],
     links: [
-      { href: "/markets", label: "Markets the briefs will cover" },
-      { href: "/strategies/session-trading", label: "Asia and New York session trading" },
-      { href: "/strategies/level-based-trading", label: "How we use levels" },
       { href: "/academy", label: "Quicksilver Academy" },
       { href: "/tradelocker-trading-bot", label: "The bot the briefs do not auto-trade" },
     ],
@@ -217,56 +213,56 @@ export const sitePages: SeoPage[] = [
         id: "supertrend",
         heading: "SuperTrend",
         paragraphs: [
-          "SuperTrend is a trailing filter that flips when price crosses a band built from average true range. Traders use the flip as a trend label: one side is 'with the move,' the other side is 'the move failed.' It is not a promise that the next flip will pay. Quicksilver does not publish a magic length on the public site. The [SuperTrend page](/strategies/supertrend) explains the idea without turning a setting into a product claim.",
+          "SuperTrend is a trailing filter that flips when price crosses a band built from average true range. Traders use the flip as a trend label: one side is 'with the move,' the other side is 'the move failed.' It is not a promise that the next flip will pay. Quicksilver does not publish a magic length on the public site. The SuperTrend page explains the idea without turning a setting into a product claim.",
         ],
       },
       {
         id: "session",
         heading: "Session",
         paragraphs: [
-          "A session is a clock window when a market tends to be more active. We write about the Asia open and the New York open. Asia often builds a range. New York often decides whether that range holds. London matters as context for gold and for the handoff into New York. It is not a separate Quicksilver system. See [session trading](/strategies/session-trading).",
+          "A session is a clock window when a market tends to be more active. We write about the Asia open and the New York open. Asia often builds a range. New York often decides whether that range holds. London matters as context for gold and for the handoff into New York. It is not a separate Quicksilver system. See session trading.",
         ],
       },
       {
         id: "level",
         heading: "Level",
         paragraphs: [
-          "A level here means a prior high, a prior low, or a session boundary the chart already printed. You should be able to see it without a private feed. It is not an order block and not a hidden liquidity pool. The [level-based setups](/strategies/level-based-trading) page is the longer note. Briefs, when published, will only cite this kind of level.",
+          "A level here means a prior high, a prior low, or a session boundary the chart already printed. You should be able to see it without a private feed. It is not an order block and not a hidden liquidity pool. The level-based setups page is the longer note. Briefs, when published, will only cite this kind of level.",
         ],
       },
       {
         id: "adx",
         heading: "ADX, DI, and squeeze",
         paragraphs: [
-          "ADX is a trend-strength reading. DI lines compare upward and downward movement. A squeeze describes a compression that traders watch for a later expansion. An ADX value above 25 is a textbook illustration, not a Quicksilver rule and not a setting inside Quant Protocol that we are publishing. The [ADX page](/strategies/adx-squeeze) keeps that line bright.",
+          "ADX is a trend-strength reading. DI lines compare upward and downward movement. A squeeze describes a compression that traders watch for a later expansion. An ADX value above 25 is a textbook illustration, not a Quicksilver rule and not a setting inside Quant Protocol that we are publishing. The ADX page keeps that line bright.",
         ],
       },
       {
         id: "drawdown",
         heading: "Drawdown",
         paragraphs: [
-          "Drawdown is the decline from a peak in the account, measured in money or in percent, until a new peak. A strategy can be fine over a year and still show a drawdown that breaks a prop rule in a week. Quant Protocol does not cap your firm's drawdown for you. You have to know the number before you enable the bot. Start at [prop firm trading](/prop-firm-trading).",
+          "Drawdown is the decline from a peak in the account, measured in money or in percent, until a new peak. A strategy can be fine over a year and still show a drawdown that breaks a prop rule in a week. Quant Protocol does not cap your firm's drawdown for you. You have to know the number before you enable the bot. Start at prop firm trading.",
         ],
       },
       {
         id: "daily-loss",
         heading: "Daily loss limit",
         paragraphs: [
-          "A daily loss limit is the loss, usually from the day's start, that ends trading for that day under a firm or personal rule. It is different from a single trade stop. Several small losses can hit it. The [daily loss page](/prop-firm-trading/daily-loss-limits) is the practical version. The bot does not know your firm's number unless you respect it yourself.",
+          "A daily loss limit is the loss, usually from the day's start, that ends trading for that day under a firm or personal rule. It is different from a single trade stop. Several small losses can hit it. The daily loss page is the practical version. The bot does not know your firm's number unless you respect it yourself.",
         ],
       },
       {
         id: "position-size",
         heading: "Position size",
         paragraphs: [
-          "Position size is how much you trade. Cash at risk is size times the stop distance, in account currency. A wide stop on gold is not the same cash risk as a tight stop on NAS100 at the same 'lot.' We do not publish a safe lot. The arithmetic is on the [position sizing](/prop-firm-trading/position-sizing) page.",
+          "Position size is how much you trade. Cash at risk is size times the stop distance, in account currency. A wide stop on gold is not the same cash risk as a tight stop on NAS100 at the same 'lot.' We do not publish a safe lot. The arithmetic is on the position sizing page.",
         ],
       },
       {
         id: "instruments",
         heading: "Instruments we name",
         paragraphs: [
-          "[NAS100](/markets/nas100) and [US30](/markets/us30) are US index products with a cash session and a shared equity bet if you trade both. [Gold](/markets/gold) (XAUUSD) and [silver](/markets/silver) (XAGUSD) are metals; silver often exaggerates gold and should not copy gold's size. [USDCAD](/markets/usdcad) has two economic calendars. [US Oil](/markets/us-oil) has an inventory print worth standing down for. The [markets hub](/markets) is the map.",
+          "NAS100 and US30 are US index products with a cash session and a shared equity bet if you trade both. Gold (XAUUSD) and silver (XAGUSD) are metals; silver often exaggerates gold and should not copy gold's size. USDCAD has two economic calendars. US Oil has an inventory print worth standing down for. The markets hub is the map.",
         ],
       },
       {
@@ -280,15 +276,12 @@ export const sitePages: SeoPage[] = [
         id: "affiliate",
         heading: "Affiliate commission",
         paragraphs: [
-          "The Quicksilver affiliate program pays 30% of each payment while the referred member stays subscribed. Whop tracks and pays it. Thirty percent is a rate. It is not a salary and not an estimate of monthly income. The old site referral that paid a small fixed reward is off. Details are on the [affiliate page](/affiliates).",
+          "The Quicksilver affiliate program pays 30% of each payment while the referred member stays subscribed. Whop tracks and pays it. Thirty percent is a rate. It is not a salary and not an estimate of monthly income. The old site referral that paid a small fixed reward is off. Details are on the affiliate page.",
         ],
       },
     ],
     links: [
-      { href: "/strategies/supertrend", label: "SuperTrend explained" },
-      { href: "/strategies/session-trading", label: "Session trading" },
       { href: "/glossary#level", label: "Level, on this page" },
-      { href: "/prop-firm-trading", label: "Prop firm rules, without a pass promise" },
       { href: "/tradelocker-trading-bot", label: "Quant Protocol" },
     ],
     faqs: [
@@ -325,7 +318,7 @@ export const sitePages: SeoPage[] = [
         heading: "What the two sessions are for",
         paragraphs: [
           "Bring the questions a course cannot see. Which symbol is on the chart. Whether TradeLocker Desktop is actually open. What the daily loss is in money. What you did after a stop, besides moving the next one. The review is about those facts. It is not a live call that shouts entries.",
-          "You should be able to state the stop distance and the cash at risk before the call. If that sentence is missing, the sessions are about building it, not about adding a second strategy. The [position sizing](/prop-firm-trading/position-sizing) page is the arithmetic we will point you at.",
+          "You should be able to state the stop distance and the cash at risk before the call. If that sentence is missing, the sessions are about building it, not about adding a second strategy. The position sizing page is the arithmetic we will point you at.",
         ],
       },
       {
@@ -333,8 +326,8 @@ export const sitePages: SeoPage[] = [
         heading: "What mentorship does not include",
         paragraphs: [
           "It does not write a bot. A rule you want coded is a [custom TradeLocker bot](/custom-bots), from $349, and it starts as an inquiry. The [development guide](/tradelocker-trading-bot/custom-development) explains that process. Buying mentorship does not start a build, and buying a build does not include these two sessions.",
-          "It does not include a funded account, a broker introduction, or a firm recommendation. We do not list prop firms here. If you already have a rule sheet, the [prop firm trading](/prop-firm-trading) pages help you read daily loss and drawdown. Mentorship will not guarantee you stay inside them.",
-          "It does not include profit screenshots, a win rate, or a claim about income. If someone selling a seat to this program adds those claims, they are breaking the [affiliate rules](/affiliates) as well as the product description.",
+          "It does not include a funded account, a broker introduction, or a firm recommendation. We do not list prop firms here. If you already have a rule sheet, the prop firm trading pages help you read daily loss and drawdown. Mentorship will not guarantee you stay inside them.",
+          "It does not include profit screenshots, a win rate, or a claim about income. If someone selling a seat to this program adds those claims, they are breaking the affiliate rules as well as the product description.",
         ],
       },
       {
@@ -419,7 +412,7 @@ export const sitePages: SeoPage[] = [
         heading: "What to put in the form",
         paragraphs: [
           "Name the symbol or symbols. Name the session. Name the stop in words a stranger can test: what ends the trade, what happens at the session close, and what should happen if the platform rejects the order. A screenshot of an old inputs tab is a clue, not a specification.",
-          "Name the daily loss you need the operator to respect. We will not invent a safe lot for you. If the brief says 'make it pass a challenge,' it is not a brief we will quote. Firms differ, and we do not sell a pass. The [prop pages](/prop-firm-trading) are the education. They are not a spec for a magic bot.",
+          "Name the daily loss you need the operator to respect. We will not invent a safe lot for you. If the brief says 'make it pass a challenge,' it is not a brief we will quote. Firms differ, and we do not sell a pass. The prop pages are the education. They are not a spec for a magic bot.",
         ],
       },
       {
@@ -434,7 +427,7 @@ export const sitePages: SeoPage[] = [
         id: "versus",
         heading: "Custom work versus the other products",
         paragraphs: [
-          "[Mentorship](/mentorship) is $179 one-time for two private 1-hour sessions. It does not write code. [Academy](/academy) is the shared course on Whop. The [affiliate program](/affiliates) pays 30% recurring when you refer a member to a subscription. A custom build is none of those. If you want to refer people to the public Quant plan, use the affiliate link. Do not resell a custom bot as your own product unless the quote says you can.",
+          "[Mentorship](/mentorship) is $179 one-time for two private 1-hour sessions. It does not write code. [Academy](/academy) is the shared course on Whop. The affiliate program pays 30% recurring when you refer a member to a subscription. A custom build is none of those. If you want to refer people to the public Quant plan, use the affiliate link. Do not resell a custom bot as your own product unless the quote says you can.",
           "Support after delivery is email, listed on the [support page](/support). 'Does this differ from the brief' is the question we can answer. 'Can you make this week green' is not. Keep the brief, the quote, and the test notes in one thread.",
         ],
       },
@@ -495,7 +488,7 @@ export const sitePages: SeoPage[] = [
         heading: "The bot and TradeLocker",
         paragraphs: [
           "Quant Protocol runs in TradeLocker Desktop. The web app cannot run it. There is no second installer hosted as a random download on this website. The path is the [install guide](/tradelocker-trading-bot/install). If you are coming from MetaTrader, read [TradeLocker versus MT4 and MT5](/tradelocker-trading-bot/vs-mt4-mt5) before you look for an .ex5 file.",
-          "The instruments are NAS100, US30, gold, silver, USDCAD, and US Oil. The ideas are SuperTrend, Asia and New York sessions, and levels. Those words are defined in the [glossary](/glossary#supertrend) and taught in the [strategy hub](/strategies). We do not publish internal numeric presets as marketing numbers.",
+          "The instruments are NAS100, US30, gold, silver, USDCAD, and US Oil. The ideas are SuperTrend, Asia and New York sessions, and levels. Those words are defined in the [glossary](/glossary#supertrend) and taught in the strategy hub. We do not publish internal numeric presets as marketing numbers.",
         ],
       },
       {
@@ -510,7 +503,7 @@ export const sitePages: SeoPage[] = [
         id: "affiliate",
         heading: "The 30% affiliate program",
         paragraphs: [
-          "Join on the [Whop affiliate page](" + WHOP_LINKS.affiliate + "), share your link, and earn 30% of each payment while the referred member stays subscribed. That is the rate. It is not an estimate of what you will earn. The old site program that paid a small fixed reward is off and does not pay. Read the [affiliate program](/affiliates) before you write a promo.",
+          "Join on the [Whop affiliate page](" + WHOP_LINKS.affiliate + "), share your link, and earn 30% of each payment while the referred member stays subscribed. That is the rate. It is not an estimate of what you will earn. The old site program that paid a small fixed reward is off and does not pay. Read the affiliate program before you write a promo.",
           "You may describe the products and the price. You may not promise profits, income, or a passed challenge. The free Prop Firm Protocol pays no commission because it is free. Subscription products are the ones the 30% applies to, for as long as that member stays subscribed.",
         ],
       },
@@ -518,7 +511,7 @@ export const sitePages: SeoPage[] = [
         id: "risk",
         heading: "Risk, prop firms, and refunds of hope",
         paragraphs: [
-          "The bot can lose. A good week does not change the next week. We do not publish a win rate. We do not show profit screenshots as proof. If you use a prop account, their daily loss and drawdown rules can end the account even when you like the strategy. Start at [prop firm trading](/prop-firm-trading). We do not name a firm and we do not guarantee a pass.",
+          "The bot can lose. A good week does not change the next week. We do not publish a win rate. We do not show profit screenshots as proof. If you use a prop account, their daily loss and drawdown rules can end the account even when you like the strategy. Start at prop firm trading. We do not name a firm and we do not guarantee a pass.",
           "The free Prop Firm Protocol is a checklist on Whop. It is not the bot and not a pass kit. Custom bots, from $349, are an inquiry on the [custom bots page](/custom-bots). They are not a hidden tier of the $199 plan.",
         ],
       },
@@ -534,7 +527,7 @@ export const sitePages: SeoPage[] = [
         id: "removed",
         heading: "Pages that are gone",
         paragraphs: [
-          "Old guides aimed at unrelated chart-pattern searches return 'gone.' They are not redirected onto the bot, because those queries are not this product. The [prop firm](/prop-firm-trading) and bot URLs are the replacements for the pages that actually sold those topics. If a bookmark 404s or says the page was removed, use the navigation. Do not hunt for a break-of-structure article.",
+          "Old guides aimed at unrelated chart-pattern searches return 'gone.' They are not redirected onto the bot, because those queries are not this product. The prop firm and bot URLs are the replacements for the pages that actually sold those topics. If a bookmark 404s or says the page was removed, use the navigation. Do not hunt for a break-of-structure article.",
           "The [about page](/about) says who builds the software. The [glossary](/glossary) defines the words. If your question is not here, email support rather than assuming a retired page still describes the offer.",
         ],
       },
@@ -542,7 +535,6 @@ export const sitePages: SeoPage[] = [
     links: [
       { href: "/tradelocker-trading-bot", label: "TradeLocker algo trading bot" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/affiliates/faq", label: "Affiliate FAQ" },
       { href: "/refund", label: "Refunds" },
       { href: "/support", label: "Email support" },
     ],
@@ -630,7 +622,7 @@ export const sitePages: SeoPage[] = [
         heading: "What we build",
         paragraphs: [
           "Quant Protocol is the bot. It runs on TradeLocker Desktop, not TradeLocker Web. It is aimed at NAS100, US30, gold, silver, USDCAD, and US Oil, using a SuperTrend filter, Asia and New York sessions, and levels you can see on a chart. The price is $199 a month, or $1,499 for 12 months as one payment with no auto-renewal.",
-          "Around the bot we publish the [strategy cluster](/strategies), the [market pages](/markets), the [glossary](/glossary), and [Quicksilver Academy](/academy) on Whop. [Daily briefs](/briefs) have a template and no published issues yet. We would rather show an empty index than a fake archive.",
+          "Around the bot we publish the strategy cluster, the market pages, the [glossary](/glossary), and [Quicksilver Academy](/academy) on Whop. [Daily briefs](/briefs) have a template and no published issues yet. We would rather show an empty index than a fake archive.",
         ],
       },
       {
@@ -638,7 +630,7 @@ export const sitePages: SeoPage[] = [
         heading: "What we sell, and where",
         paragraphs: [
           "Buying happens on Whop. That includes the bot at $199 every 30 days or $1,499 for 12 months, mentorship at $179 for two sessions, Quant Protocol + Setup & Guidance Session, $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days, and the free Prop Firm Protocol. [Custom bots](/custom-bots) start at $349 and use an inquiry form, not a checkout. The [pricing page](/pricing) repeats the numbers so you do not have to hunt.",
-          "The affiliate program is also Whop. The rate is 30% of each payment while the referral stays subscribed. We state the rate and we do not estimate a person's income. Rules for promos are on the [affiliate page](/affiliates).",
+          "The affiliate program is also Whop. The rate is 30% of each payment while the referral stays subscribed. We state the rate and we do not estimate a person's income. Rules for promos are on the affiliate page.",
         ],
       },
       {
@@ -670,7 +662,7 @@ export const sitePages: SeoPage[] = [
         id: "next",
         heading: "Where to go from here",
         paragraphs: [
-          "If you want the product, start at the [TradeLocker trading bot](/tradelocker-trading-bot) page and then the install guide. If you want to see whether the ideas match you, start at [strategies](/strategies) and the market that you already trade. If you want the free checklist for prop rules, get the Prop Firm Protocol on Whop. It is free, and it is not a pass.",
+          "If you want the product, start at the [TradeLocker trading bot](/tradelocker-trading-bot) page and then the install guide. If you want to see whether the ideas match you, start at strategies and the market that you already trade. If you want the free checklist for prop rules, get the Prop Firm Protocol on Whop. It is free, and it is not a pass.",
           "If you teach or publish and you want to refer members, the affiliate program is the path. Describe the price and the desktop requirement. Leave the income claims out. That is the whole company in one paragraph: a bot, a course, a rate, and a refusal to promise results.",
         ],
       },
@@ -679,7 +671,6 @@ export const sitePages: SeoPage[] = [
       { href: "/tradelocker-trading-bot", label: "Quant Protocol, the TradeLocker bot" },
       { href: "/academy", label: "Quicksilver Academy" },
       { href: "/pricing", label: "Pricing on Whop" },
-      { href: "/affiliates", label: "30% recurring affiliate program" },
       { href: "/support", label: "Support" },
     ],
     faqs: [

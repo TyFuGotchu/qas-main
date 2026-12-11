@@ -5,7 +5,7 @@ import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { LEGAL_FOOTER } from "@/lib/site-ia";
-import { TRIPWIRE_BOT_URL, TRIPWIRE_NOTE } from "@/lib/tripwire";
+import { TRIPWIRE_NOTE } from "@/lib/tripwire";
 
 const TITLE = "How to Spot a Rug on Base | Tripwire";
 const DESCRIPTION =
@@ -169,14 +169,9 @@ export default function HowToSpotARugPage() {
             buy is a separate decision the tool will not make for you.
           </p>
         </div>
-        <a
-          href={TRIPWIRE_BOT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${PRIMARY} mt-6`}
-        >
-          Open the free scanner
-        </a>
+        <Link href="/tripwire" className={`${PRIMARY} mt-6`}>
+          Open the Tripwire scanner
+        </Link>
       </section>
 
       <p className="mt-10 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">{TRIPWIRE_NOTE}</p>

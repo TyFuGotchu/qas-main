@@ -35,8 +35,8 @@ export const propPages: SeoPage[] = [
         id: "daily",
         heading: "Daily loss is a switch, not a suggestion",
         paragraphs: [
-          "A daily loss limit ends the session when the account is down by a set amount. Some firms mark it on closed trades. Some include floating loss. The difference matters at the moment a [SuperTrend](/strategies/supertrend) trade is still open. Read the definition before you pick a stop.",
-          "Size the bot so a normal losing sequence cannot spend the whole daily limit in one open. The [daily loss page](/prop-firm-trading/daily-loss-limits) walks through that. The [position sizing page](/prop-firm-trading/position-sizing) turns a stop distance into cash. Do both before you connect Quant Protocol.",
+          "A daily loss limit ends the session when the account is down by a set amount. Some firms mark it on closed trades. Some include floating loss. The difference matters at the moment a SuperTrend trade is still open. Read the definition before you pick a stop.",
+          "Size the bot so a normal losing sequence cannot spend the whole daily limit in one open. The daily loss page walks through that. The position sizing page turns a stop distance into cash. Do both before you connect Quant Protocol.",
           "If the platform can flatten you at the limit, let it. Do not build a workaround that hides the loss or stacks a second account to 'recover' the day. That is how evaluations die and how accounts get closed.",
         ],
       },
@@ -63,14 +63,14 @@ export const propPages: SeoPage[] = [
         heading: "The free Prop Firm Protocol",
         paragraphs: [
           "The protocol is on Whop and costs nothing. It is there so a trader can walk a checklist: find the daily loss, find the drawdown, find the consistency clause, confirm the platform is TradeLocker Desktop, and only then talk about a bot. It does not place trades and it does not enroll you with a firm.",
-          "Affiliates may mention the protocol as a free starting point. They do not earn 30% on a free download. Commission is on payments, described on the [affiliate page](/affiliates). The wording still cannot say the protocol or the bot will pass anything.",
+          "Affiliates may mention the protocol as a free starting point. They do not earn 30% on a free download. Commission is on payments, described on the affiliate page. The wording still cannot say the protocol or the bot will pass anything.",
         ],
       },
       {
         id: "session",
         heading: "Sessions and news still apply",
         paragraphs: [
-          "Prop rules do not pause for the New York open. A bot that trades the open can do its day's loss in minutes if size is wrong. Read [session trading](/strategies/session-trading) and the market page for the symbol you will actually enable. [NAS100](/markets/nas100) and [gold](/markets/gold) do not move on the same clock.",
+          "Prop rules do not pause for the New York open. A bot that trades the open can do its day's loss in minutes if size is wrong. Read session trading and the market page for the symbol you will actually enable. NAS100 and gold do not move on the same clock.",
           "Scheduled news can blow a stop past the loss you modeled. Some firms restrict news trading. If yours does, the bot has to be off across that window. 'The strategy wanted the trade' is not a defense when the agreement forbids it.",
         ],
       },
@@ -86,8 +86,8 @@ export const propPages: SeoPage[] = [
         id: "sheet",
         heading: "Build the rule sheet before the bot",
         paragraphs: [
-          "Write four numbers on one page before you enable anything. The daily loss limit. The maximum drawdown from the peak or from the start balance, using the definition in your agreement, not a synonym you prefer. The consistency or best-day rule if one exists, in a sentence you could explain out loud. The news or overnight restriction, including whether a position held through a close counts. If any line is blank, the bot is early. Quant Protocol will not look up your firm's PDF. The [daily loss page](/prop-firm-trading/daily-loss-limits) and the [position sizing page](/prop-firm-trading/position-sizing) are the two worksheets. The free Prop Firm Protocol on Whop is a checklist for the same facts. It is not a pass and it is not the bot.",
-          "Then write the session you will allow. Asia and New York are the clocks we explain. A prop account that forbids overnight holds does not care that a trend filter is still long. Flat is a rule. It outranks the indicator. If you trade more than one of the six instruments, decide whether the daily loss is shared across them. Two charts that each risk 'a small amount' can add up to the whole cap. The [markets hub](/markets) is where those symbols are separated so you do not treat gold and NAS100 as the same tick.",
+          "Write four numbers on one page before you enable anything. The daily loss limit. The maximum drawdown from the peak or from the start balance, using the definition in your agreement, not a synonym you prefer. The consistency or best-day rule if one exists, in a sentence you could explain out loud. The news or overnight restriction, including whether a position held through a close counts. If any line is blank, the bot is early. Quant Protocol will not look up your firm's PDF. The daily loss page and the position sizing page are the two worksheets. The free Prop Firm Protocol on Whop is a checklist for the same facts. It is not a pass and it is not the bot.",
+          "Then write the session you will allow. Asia and New York are the clocks we explain. A prop account that forbids overnight holds does not care that a trend filter is still long. Flat is a rule. It outranks the indicator. If you trade more than one of the six instruments, decide whether the daily loss is shared across them. Two charts that each risk 'a small amount' can add up to the whole cap. The markets hub is where those symbols are separated so you do not treat gold and NAS100 as the same tick.",
         ],
       },
       {
@@ -95,15 +95,12 @@ export const propPages: SeoPage[] = [
         heading: "After a red day",
         paragraphs: [
           "A red day inside the limit is the system working, if you sized it that way. The temptation is to raise size, switch symbols, or turn off the filter that just lost. Do those things only with a written reason that would have made sense yesterday. Revenge is not a reason. A prop account ends more often on the second reaction than on the first loss. Stop when the daily number is hit, even if the clock says the session is still open. The agreement does not give you the rest of the hour as a bonus round.",
-          "If the bot did something you cannot explain, turn it off and compare the chart with the [strategy pages](/strategies) before you blame the firm or the software. A SuperTrend flip in a session you enabled is the bot following a rule. A flip you did not know you enabled is an install problem, covered on the [install page](/tradelocker-trading-bot/install). Neither case is a promise that tomorrow recovers today. We do not publish a recovery plan that targets a payout date. There is no such plan on this site. Come back only when the loss limits are numbers you can say without opening the agreement again.",
+          "If the bot did something you cannot explain, turn it off and compare the chart with the strategy pages before you blame the firm or the software. A SuperTrend flip in a session you enabled is the bot following a rule. A flip you did not know you enabled is an install problem, covered on the [install page](/tradelocker-trading-bot/install). Neither case is a promise that tomorrow recovers today. We do not publish a recovery plan that targets a payout date. There is no such plan on this site. Come back only when the loss limits are numbers you can say without opening the agreement again.",
         ],
       },
     ],
     links: [
-      { href: "/prop-firm-trading/daily-loss-limits", label: "Managing daily loss limits" },
-      { href: "/prop-firm-trading/position-sizing", label: "Position sizing for funded accounts" },
       { href: "/tradelocker-trading-bot", label: "Quant Protocol on TradeLocker" },
-      { href: "/strategies", label: "Strategy notes that sit under the rules" },
     ],
     faqs: [
       {
@@ -141,7 +138,7 @@ export const propPages: SeoPage[] = [
     ),
     intro: [
       "A daily loss limit is the amount an account is allowed to lose before trading must stop for that day. On a prop evaluation it is often the rule that fails first. This page is how to respect it when a bot can keep sending orders.",
-      "Start from the [prop firm trading](/prop-firm-trading) overview if you have not written the rest of the rule sheet down. Then use [position sizing](/prop-firm-trading/position-sizing) so the stop and the limit are the same conversation.",
+      "Start from the prop firm trading overview if you have not written the rest of the rule sheet down. Then use position sizing so the stop and the limit are the same conversation.",
     ],
     sections: [
       {
@@ -173,14 +170,14 @@ export const propPages: SeoPage[] = [
         heading: "Turning the bot off is part of the system",
         paragraphs: [
           "Decide the flat condition in advance. When the day's loss reaches your fraction, disable new orders. If the firm flattens at the official limit, do not fight the flatten with a second login. Re-read [how the bot is installed](/tradelocker-trading-bot/install) so you know which switch is the real off switch.",
-          "News and the New York open are when a quiet plan becomes a full daily loss in one candle. If you trade [NAS100](/markets/nas100) or [US Oil](/markets/us-oil) into a scheduled release, assume the spread can jump. Some agreements forbid that window. Honor the agreement.",
+          "News and the New York open are when a quiet plan becomes a full daily loss in one candle. If you trade NAS100 or US Oil into a scheduled release, assume the spread can jump. Some agreements forbid that window. Honor the agreement.",
         ],
       },
       {
         id: "after",
         heading: "After a breach",
         paragraphs: [
-          "Stop. Do not open a new evaluation in the same hour to win the feeling back. Write what the bot did and whether it matched the rule you thought you coded. A breach can be correct software and a bad size. Those are different problems. Size is the [position sizing](/prop-firm-trading/position-sizing) page. A rule you wanted changed is a [custom bot](/custom-bots) conversation, not a promise we will hide the loss.",
+          "Stop. Do not open a new evaluation in the same hour to win the feeling back. Write what the bot did and whether it matched the rule you thought you coded. A breach can be correct software and a bad size. Those are different problems. Size is the position sizing page. A rule you wanted changed is a [custom bot](/custom-bots) conversation, not a promise we will hide the loss.",
           "The free Prop Firm Protocol is the checklist to run before the next attempt. It still will not pass the account for you. Nothing on this site will.",
         ],
       },
@@ -189,14 +186,11 @@ export const propPages: SeoPage[] = [
         heading: "A loss budget you can say out loud",
         paragraphs: [
           "Split the daily limit into slices before the open, not after the third loss. If the cap is a number you are willing to lose today, decide how many full stops fit inside it. Two full stops is a different day from six. The bot does not know which budget you picked. You know, because you wrote it down. Include commissions and a worse fill than the chart line. A limit that looks intact on the indicator can already be breached once the platform marks the account. Read the platform's number, not your memory of the entry.",
-          "Floating loss counts when the agreement says it counts. Traders get this wrong by closing the platform and calling the day unfinished. If the rule marks open risk, an open trade is already spending the budget. Flatten is then a risk decision, not a mood. [Position sizing](/prop-firm-trading/position-sizing) is how the slice stays small enough that one idea cannot spend the whole day. The [parent guide](/prop-firm-trading) is where drawdown, the other cap, sits next to this one. Hitting either cap ends the conversation for that account, even if the strategy page still looks interesting.",
+          "Floating loss counts when the agreement says it counts. Traders get this wrong by closing the platform and calling the day unfinished. If the rule marks open risk, an open trade is already spending the budget. Flatten is then a risk decision, not a mood. Position sizing is how the slice stays small enough that one idea cannot spend the whole day. The parent guide is where drawdown, the other cap, sits next to this one. Hitting either cap ends the conversation for that account, even if the strategy page still looks interesting.",
         ],
       },
     ],
     links: [
-      { href: "/prop-firm-trading", label: "Prop firm trading rules and automation" },
-      { href: "/prop-firm-trading/position-sizing", label: "Position sizing for funded accounts" },
-      { href: "/strategies/session-trading", label: "Why the session clock matters" },
     ],
     faqs: [
       {
@@ -223,8 +217,8 @@ export const propPages: SeoPage[] = [
       { name: "Position sizing", path: "/prop-firm-trading/position-sizing" }
     ),
     intro: [
-      "Position size is how much money a stop loses. On a funded or evaluation account that number has to fit under a [daily loss limit](/prop-firm-trading/daily-loss-limits) and a max drawdown. This page is the arithmetic. It is not a lot-size signal.",
-      "Use it with [Quant Protocol](/tradelocker-trading-bot) or with a manual order. The math does not care which finger clicked buy. The [prop firm overview](/prop-firm-trading) is the rule context.",
+      "Position size is how much money a stop loses. On a funded or evaluation account that number has to fit under a daily loss limit and a max drawdown. This page is the arithmetic. It is not a lot-size signal.",
+      "Use it with [Quant Protocol](/tradelocker-trading-bot) or with a manual order. The math does not care which finger clicked buy. The prop firm overview is the rule context.",
     ],
     sections: [
       {
@@ -232,7 +226,7 @@ export const propPages: SeoPage[] = [
         heading: "The only formula that matters",
         paragraphs: [
           "Cash at risk equals size times the distance from entry to stop, converted into the account currency. If you cannot write that sentence with your symbol's tick value, you do not have a size yet. You have a guess.",
-          "Indices, gold, silver, USDCAD, and oil do not share a tick value. A one-point stop on NAS100 is not a one-point stop on US30, and neither is a ten-cent stop on gold. Look up the contract spec inside TradeLocker for the ticker you will actually trade. The [market pages](/markets) explain behavior, not the broker's dollar-per-tick.",
+          "Indices, gold, silver, USDCAD, and oil do not share a tick value. A one-point stop on NAS100 is not a one-point stop on US30, and neither is a ten-cent stop on gold. Look up the contract spec inside TradeLocker for the ticker you will actually trade. The market pages explain behavior, not the broker's dollar-per-tick.",
         ],
       },
       {
@@ -247,8 +241,8 @@ export const propPages: SeoPage[] = [
         id: "stop",
         heading: "Put the stop where the idea is wrong",
         paragraphs: [
-          "A [level](/strategies/level-based-trading) stop sits beyond the level that should have held. A volatility stop sits beyond the noise of that session. A stop placed only because it makes the lot size look brave is not a stop. It is a wish. Move the size, not the invalidation, when the cash number is too big.",
-          "[SuperTrend](/strategies/supertrend) can trail. A trail that starts wide still has a first-stop distance. Size from that first distance. Do not size from the hope that the trail will lock in quickly.",
+          "A level stop sits beyond the level that should have held. A volatility stop sits beyond the noise of that session. A stop placed only because it makes the lot size look brave is not a stop. It is a wish. Move the size, not the invalidation, when the cash number is too big.",
+          "SuperTrend can trail. A trail that starts wide still has a first-stop distance. Size from that first distance. Do not size from the hope that the trail will lock in quickly.",
         ],
       },
       {
@@ -271,15 +265,12 @@ export const propPages: SeoPage[] = [
         id: "switch",
         heading: "When you change symbol, redo the math",
         paragraphs: [
-          "A lot that risks a small slice of the daily loss on NAS100 can risk the entire day on gold or silver if you paste it. Oil is another contract. USDCAD is another pip value. The [market pages](/markets) exist so you notice the instrument changed before the bot does. Write the stop distance in price, convert it to money, then choose size so that money is the slice you already named. If you cannot convert it, you are not ready to enable that chart. Guessing a lot because the last symbol 'felt fine' is how a funded account ends on a market you barely trade.",
-          "Two positions at once need a shared budget. Half the daily loss on NAS100 plus half on US30 is still the whole day, and the two indexes often move together, so the diversification is smaller than the symbol list suggests. Correlation is not a second account. If the agreement also has a trailing drawdown, a day that survives the daily cap can still push the peak-to-valley number. Size for the tighter of the two limits. The [daily loss page](/prop-firm-trading/daily-loss-limits) is the other half of this worksheet. Neither page will name a firm or a magic lot. If the math feels tedious, that is the point of doing it before the bot is on.",
+          "A lot that risks a small slice of the daily loss on NAS100 can risk the entire day on gold or silver if you paste it. Oil is another contract. USDCAD is another pip value. The market pages exist so you notice the instrument changed before the bot does. Write the stop distance in price, convert it to money, then choose size so that money is the slice you already named. If you cannot convert it, you are not ready to enable that chart. Guessing a lot because the last symbol 'felt fine' is how a funded account ends on a market you barely trade.",
+          "Two positions at once need a shared budget. Half the daily loss on NAS100 plus half on US30 is still the whole day, and the two indexes often move together, so the diversification is smaller than the symbol list suggests. Correlation is not a second account. If the agreement also has a trailing drawdown, a day that survives the daily cap can still push the peak-to-valley number. Size for the tighter of the two limits. The daily loss page is the other half of this worksheet. Neither page will name a firm or a magic lot. If the math feels tedious, that is the point of doing it before the bot is on.",
         ],
       },
     ],
     links: [
-      { href: "/prop-firm-trading", label: "Back to prop firm trading rules" },
-      { href: "/prop-firm-trading/daily-loss-limits", label: "Daily loss limits" },
-      { href: "/markets/gold", label: "How gold sessions change stop distance" },
     ],
     faqs: [
       {

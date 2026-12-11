@@ -103,11 +103,7 @@ export default async function AdminSocialKitPage() {
           <Link href="/tradelocker-trading-bot" className="text-cyan-400 hover:underline">
             /tradelocker-trading-bot
           </Link>
-          . Prop firm posts can use{" "}
-          <Link href="/prop-firm-trading" className="text-cyan-400 hover:underline">
-            /prop-firm-trading
-          </Link>
-          .
+          . Prop firm posts can use /prop-firm-trading, which now redirects home.
         </p>
         <CopyBlock label="Link in bio" text={SOCIAL_LINKS.quantBio} />
         <CopyBlock label="X — quant-protocol" text={SOCIAL_LINKS.quantX} />

@@ -11,7 +11,7 @@ export function GET() {
     `- ${SITE}/pricing — Pricing`,
     `- ${SITE}/support — Support`,
     `- ${SITE}/legal — Legal notice`,
-    `- ${SITE}/terms — Terms of service (draft)`,
+    `- ${SITE}/terms — Terms of service`,
     `- ${SITE}/privacy — Privacy policy`,
     `- ${SITE}/refund — Refund policy`,
     ...routedSeoPages
@@ -35,8 +35,7 @@ export function GET() {
 
 ## Tripwire
 Tripwire Scanner checks a Base token before a buy: honeypot simulation, hidden buy/sell tax, LP lock, deployer/owner checks, and a 0-100 risk score. Free scans are open to everyone. Holding 300,000 $TRIPWIRE, verified in the bot with /verify, unlocks unlimited scans, full reports, alerts, and /watch. $TRIPWIRE is on Base at contract 0x2fAFaf712abed849dCf74e9394B84b654Cb7CccC. It is a utility token. No returns are promised.
-Bot: https://t.me/TripwireScannerBot
-Page: ${SITE}/tripwire
+Scanner: ${SITE}/tripwire
 Guide: ${SITE}/tripwire/how-to-spot-a-rug
 
 ## Where to buy
@@ -46,7 +45,7 @@ Whop store: ${WHOP_LINKS.store}
 The site referral program is off. It does not pay a fixed reward.
 Quicksilver's affiliate program pays 30% of each payment while the referred member stays subscribed. That rate is not an income estimate.
 Affiliate join URL (sourced from WHOP_LINKS.affiliate in src/lib/whop.ts): ${WHOP_LINKS.affiliate}
-Program page: ${SITE}/affiliates
+Program page: ${WHOP_LINKS.affiliate}
 
 ## Pages
 ${pages}

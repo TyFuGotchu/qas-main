@@ -15,17 +15,17 @@ const config = createConfig({
   ssr: true,
 });
 
-export function WalletPanel() {
+export function WalletPanel({ onSignedIn }: { onSignedIn?: () => Promise<void> | void }) {
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <Panel />
+        <Panel onSignedIn={onSignedIn} />
       </QueryClientProvider>
     </WagmiProvider>
   );
 }
 
-function Panel() {
+function Panel({ onSignedIn }: { onSignedIn?: () => Promise<void> | void }) {
   const { address, isConnected } = useAccount();
   const { connect, connectors, isPending } = useConnect();
   const { disconnect } = useDisconnect();
@@ -56,6 +56,10 @@ function Panel() {
       setNote(verified.error?.message || "Sign-in failed");
       return;
     }
+    if (onSignedIn) {
+      await onSignedIn();
+      return;
+    }
     const meRes = await fetch("/api/v1/me");
     const body = (await meRes.json()) as { tier?: string; note?: string };
     setMe(body.tier ? `Tier: ${body.tier}` : "");
@@ -69,7 +73,7 @@ function Panel() {
         <div className="mt-2 flex flex-wrap gap-2">
           {connectors.map((connector) => (
             <button key={connector.uid} type="button" disabled={isPending} className="rounded border border-[#1b222c] px-2 py-1" onClick={() => connect({ connector })}>
-              {connector.name}
+              {connector.name === "Injected" ? "Browser wallet" : connector.name}
             </button>
           ))}
         </div>

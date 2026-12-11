@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FirstRun } from "@/components/valid8/FirstRun";
+import { DISCLAIMER } from "@/config/brand";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ago, num } from "@/lib/valid8/format";
-import { leaderboard } from "@/lib/valid8/queries";
+import { leaderboard, stats } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +28,15 @@ export default async function LeaderboardPage({
   const raw = searchParams.tab;
   const tab = (Array.isArray(raw) ? raw[0] : raw) || "all";
   const kind = TABS.some((item) => item.id === tab) ? tab : "all";
-  const rows = await leaderboard(kind);
+  const [rows, live] = await Promise.all([leaderboard(kind), stats()]);
+  if (live.indexed === 0) {
+    return (
+      <div className="space-y-3">
+        <h1 className="text-[20px] font-semibold">Leaderboard</h1>
+        <FirstRun />
+      </div>
+    );
+  }
   return (
     <div>
       <h1 className="text-[20px] font-semibold">Leaderboard</h1>
@@ -51,7 +61,7 @@ export default async function LeaderboardPage({
             </tr>
           </thead>
           <tbody>
-            {rows.length === 0 && <tr><td colSpan={6} className="px-3 py-6 text-[#7d8590]">No scored agents yet.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={6} className="px-3 py-6 text-[#7d8590]">No agents match.</td></tr>}
             {rows.map((agent, index) => (
               <tr key={agent.agent_id} className="border-t border-[#1b222c] hover:bg-[#11161d]">
                 <td className="px-2 py-1.5 font-mono tabular-nums">{index + 1}</td>
@@ -68,6 +78,7 @@ export default async function LeaderboardPage({
           </tbody>
         </table>
       </div>
+      <p className="mt-3 text-[12px] text-[#7d8590]">{DISCLAIMER}</p>
     </div>
   );
 }

@@ -107,9 +107,9 @@ export default function PricingPage() {
             TradeLocker algo trading bot
           </Link>
           {" · "}
-          <Link href="/affiliates" className="text-[#7FE7DC] hover:underline">
+          <a href={WHOP_LINKS.affiliate} className="text-[#7FE7DC] hover:underline" target="_blank" rel="noopener noreferrer">
             Earn 30% recurring as an affiliate
-          </Link>
+          </a>
         </p>
         <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">
           {LEGAL_FOOTER}

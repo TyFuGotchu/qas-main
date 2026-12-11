@@ -43,6 +43,7 @@ if (appKitEnabled && appKitAdapter && typeof window !== "undefined") {
       projectId: WALLETCONNECT_PROJECT_ID,
       metadata,
       themeMode: "dark",
+      themeVariables: { "--w3m-font-family": "Inter, ui-sans-serif, system-ui, sans-serif" },
     });
   } catch (error) {
     console.error("[tripwire] AppKit initialization failed:", error);

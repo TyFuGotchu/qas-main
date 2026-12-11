@@ -29,7 +29,7 @@ export const botPages: SeoPage[] = [
         paragraphs: [
           "A TradeLocker bot is a set of rules that can place, manage, and close orders from inside the TradeLocker platform. Quant Protocol is that kind of software. You connect it to a TradeLocker account you already have. The broker or prop firm still holds the account. Quicksilver sells the bot and the education around it.",
           "The current product is one bot, Quicksilver Quant Protocol. More bots are being built and will be included for the same subscribers when they are released. There is no separate $39 tier, no lifetime plan for sale, and no old site referral credit. Billing is on Whop.",
-          "The style is trend-following, not a promise that every session will trend. The working tools are a [SuperTrend](/strategies/supertrend) filter, [session opens](/strategies/session-trading) in Asia and New York, and [levels](/strategies/level-based-trading) the market has already printed. If those words are new, the strategy cluster explains them without turning this page into a signal service.",
+          "The style is trend-following, not a promise that every session will trend. The working tools are a SuperTrend filter, session opens in Asia and New York, and levels the market has already printed. If those words are new, the strategy cluster explains them without turning this page into a signal service.",
         ],
       },
       {
@@ -45,9 +45,9 @@ export const botPages: SeoPage[] = [
         id: "markets",
         heading: "Markets the bot is built around",
         paragraphs: [
-          "Quant Protocol is aimed at six instruments: [NAS100](/markets/nas100), [US30](/markets/us30), [gold (XAUUSD)](/markets/gold), [silver (XAGUSD)](/markets/silver), [USDCAD](/markets/usdcad), and [US Oil](/markets/us-oil). Each page covers the session, the drivers, and the kind of news that moves that market. The bot is not a scanner for every symbol on the platform.",
+          "Quant Protocol is aimed at six instruments: NAS100, US30, gold (XAUUSD), silver (XAGUSD), USDCAD, and US Oil. Each page covers the session, the drivers, and the kind of news that moves that market. The bot is not a scanner for every symbol on the platform.",
           "Index products such as NAS100 and US30 spend a lot of their range in the New York cash session. Gold and silver care about the dollar, real yields, and scheduled macro releases. USDCAD cares about both dollars and oil. US Oil cares about inventories and the New York energy hours. A trend filter that ignores the session will take trades when the book is thin. That is why session rules sit next to SuperTrend, not underneath it as an afterthought.",
-          "The [markets hub](/markets) is the map. Daily notes, when they are published, will live on the [briefs](/briefs) index. No brief is published yet. The template is there so later notes stay in one shape: title, date, instruments, levels, news, and bias.",
+          "The markets hub is the map. Daily notes, when they are published, will live on the [briefs](/briefs) index. No brief is published yet. The template is there so later notes stay in one shape: title, date, instruments, levels, news, and bias.",
         ],
       },
       {
@@ -55,7 +55,7 @@ export const botPages: SeoPage[] = [
         heading: "Strategy style, without the folklore",
         paragraphs: [
           "SuperTrend is a trailing trend tool. It flips when price closes far enough against the current direction. It does not know why the market moved. Used alone, it will flip in a choppy session and give the account a series of small losses. Quant Protocol treats it as a direction filter, then asks whether the session and the nearby level agree.",
-          "Asia open and New York open are clocks, not magic. Asia often sets a range. New York often decides whether that range breaks or fails. A level is a prior high, low, or session boundary that traders can see without a private feed. The [strategies hub](/strategies) walks through SuperTrend, trend-following versus scalping, session trading, level-based setups, and the ADX and squeeze tools people use to tell a trend from a pause.",
+          "Asia open and New York open are clocks, not magic. Asia often sets a range. New York often decides whether that range breaks or fails. A level is a prior high, low, or session boundary that traders can see without a private feed. The strategies hub walks through SuperTrend, trend-following versus scalping, session trading, level-based setups, and the ADX and squeeze tools people use to tell a trend from a pause.",
           "None of that is a win-rate claim. A ruleset can be coherent and still lose money for weeks. Backtests on one symbol are not a forecast. If a page on the wider internet promises a pass, a payout, or a fixed monthly return from this bot, it is not our page.",
         ],
       },
@@ -73,8 +73,8 @@ export const botPages: SeoPage[] = [
         heading: "Risk controls that have to exist before the bot does",
         paragraphs: [
           "The bot can send orders. It cannot feel a bad day. The controls that matter are the ones the account will enforce even if the software misbehaves: a daily loss limit, a max drawdown, a maximum position size, and a time when you shut it off. On a prop account those numbers are often written by the firm. On a personal account you have to write them yourself.",
-          "Position size is the lever. A SuperTrend flip on gold with a wide stop is a different trade from the same flip on NAS100 with a tight stop. If you do not convert the stop distance into a cash loss before the order, the bot is choosing size by accident. The [position sizing page](/prop-firm-trading/position-sizing) shows the arithmetic without a funded-account fantasy.",
-          "[Daily loss limits](/prop-firm-trading/daily-loss-limits) are the other hard stop. Many evaluations end because one session exceeded a loss cap, not because the strategy had no edge over a year. Quant Protocol does not raise that cap. If you trade prop accounts, start at the [prop firm trading](/prop-firm-trading) pillar and the free Prop Firm Protocol on Whop. The protocol is a lead magnet and a checklist. It is not a pass.",
+          "Position size is the lever. A SuperTrend flip on gold with a wide stop is a different trade from the same flip on NAS100 with a tight stop. If you do not convert the stop distance into a cash loss before the order, the bot is choosing size by accident. The position sizing page shows the arithmetic without a funded-account fantasy.",
+          "Daily loss limits are the other hard stop. Many evaluations end because one session exceeded a loss cap, not because the strategy had no edge over a year. Quant Protocol does not raise that cap. If you trade prop accounts, start at the prop firm trading pillar and the free Prop Firm Protocol on Whop. The protocol is a lead magnet and a checklist. It is not a pass.",
         ],
       },
       {
@@ -82,7 +82,7 @@ export const botPages: SeoPage[] = [
         heading: "Pricing on Whop",
         paragraphs: [
           "Quant Protocol is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Custom bot builds start at $349 and go through the inquiry form, not a buy button. The Prop Firm Protocol is free on Whop.",
-          "All of those checkouts open the [Whop store](https://whop.com/quicksilver-algo/). This website does not charge the card. Cancel, refunds, and receipts are handled in Whop. The [pricing page](/pricing) lists the same numbers next to the buttons. The [refund note](/refund) says the same thing in policy language, and it is still marked as a draft for the owner to review.",
+          "All of those checkouts open the [Whop store](https://whop.com/quicksilver-algo/). This website does not charge the card. Cancel, refunds, and receipts are handled in Whop. The [pricing page](/pricing) lists the same numbers next to the buttons. The [refund note](/refund) says the same thing in policy language.",
           "Access to the paid bot follows an active Quant membership: the monthly plan or the 12-month plan. Mentorship by itself is not the bot. The free protocol by itself is not the bot. When a paid Quant membership ends, paid access ends. Lifetime access is not a product on this site.",
         ],
       },
@@ -90,7 +90,7 @@ export const botPages: SeoPage[] = [
         id: "who",
         heading: "Who it is for, and who should skip it",
         paragraphs: [
-          "It fits a trader who already has, or is about to open, a TradeLocker account and wants rules executed the same way on NAS100, US30, gold, silver, USDCAD, or US Oil. It fits someone who will read the daily loss number before they click enable. It also fits educators and community owners who would rather [refer members through the affiliate program](/affiliates) than invent a second checkout. The commission is 30% of each payment while that member stays subscribed. That is the rate. It is not an income target.",
+          "It fits a trader who already has, or is about to open, a TradeLocker account and wants rules executed the same way on NAS100, US30, gold, silver, USDCAD, or US Oil. It fits someone who will read the daily loss number before they click enable. It also fits educators and community owners who would rather refer members through the affiliate program than invent a second checkout. The commission is 30% of each payment while that member stays subscribed. That is the rate. It is not an income target.",
           "Skip it if you need a broker, a funded account, or a person to place the trades for you. Skip it if you want a guarantee that a challenge will be passed. Skip it if you only trade from a phone browser and will not install TradeLocker Desktop. The [about page](/about) says who builds the software. The [FAQ](/faq) answers billing, TradeLocker, risk, and affiliates in shorter form.",
         ],
       },
@@ -100,7 +100,6 @@ export const botPages: SeoPage[] = [
       { href: "/tradelocker-trading-bot/vs-mt4-mt5", label: "TradeLocker bots compared with MT4 and MT5 EAs" },
       { href: "/tradelocker-trading-bot/custom-development", label: "How custom TradeLocker bot development works" },
       { href: "/pricing", label: "Pricing for Quant Protocol, mentorship, and setup guidance" },
-      { href: "/strategies", label: "Strategy notes: SuperTrend, sessions, and levels" },
     ],
     faqs: [
       {
@@ -161,8 +160,8 @@ export const botPages: SeoPage[] = [
         id: "inputs",
         heading: "Set risk before you enable orders",
         paragraphs: [
-          "Write the daily loss in account currency on a note you can see. Then set size so one full stop loses a slice of that number you can name out loud. The [position sizing](/prop-firm-trading/position-sizing) page is the arithmetic. The [daily loss](/prop-firm-trading/daily-loss-limits) page is why the cap exists.",
-          "Session filters matter here. If you do not want Asia-range noise, do not enable a session you will not watch. [Session trading](/strategies/session-trading) explains Asia and New York opens. The bot should not be your first look at those clocks.",
+          "Write the daily loss in account currency on a note you can see. Then set size so one full stop loses a slice of that number you can name out loud. The position sizing page is the arithmetic. The daily loss page is why the cap exists.",
+          "Session filters matter here. If you do not want Asia-range noise, do not enable a session you will not watch. Session trading explains Asia and New York opens. The bot should not be your first look at those clocks.",
         ],
       },
       {
@@ -185,7 +184,7 @@ export const botPages: SeoPage[] = [
         id: "after",
         heading: "After it is on",
         paragraphs: [
-          "Watch the first session you enabled. A SuperTrend flip in a dead hour is information, not a reason to widen size. Read [SuperTrend](/strategies/supertrend) if the flips surprise you. Read the market page for the symbol on the chart so the session you picked matches the way that market actually moves.",
+          "Watch the first session you enabled. A SuperTrend flip in a dead hour is information, not a reason to widen size. Read SuperTrend if the flips surprise you. Read the market page for the symbol on the chart so the session you picked matches the way that market actually moves.",
           "If the platform rejects orders, read the firm or broker message before you change ten inputs. Rejects are often a symbol permission, a lot step, or a daily loss that has already tripped. Quicksilver cannot see that account. Support is email, listed on the [support page](/support).",
         ],
       },
@@ -193,7 +192,6 @@ export const botPages: SeoPage[] = [
     links: [
       { href: "/tradelocker-trading-bot", label: "Back to the TradeLocker algo trading bot" },
       { href: "/tradelocker-trading-bot/vs-mt4-mt5", label: "How this differs from an MT4 or MT5 EA" },
-      { href: "/markets", label: "Markets Quant Protocol is built around" },
     ],
     faqs: [
       {
@@ -241,7 +239,7 @@ export const botPages: SeoPage[] = [
         id: "execution",
         heading: "Execution still belongs to the account",
         paragraphs: [
-          "Both worlds send orders to someone else's matching engine. Spreads, swaps, lot steps, and symbol names are set by the broker or the prop firm. A strategy that needed a 0.1 lot minimum on MT5 may be a different size on TradeLocker. Recheck [position sizing](/prop-firm-trading/position-sizing) instead of pasting the old lot.",
+          "Both worlds send orders to someone else's matching engine. Spreads, swaps, lot steps, and symbol names are set by the broker or the prop firm. A strategy that needed a 0.1 lot minimum on MT5 may be a different size on TradeLocker. Recheck position sizing instead of pasting the old lot.",
           "Hedging rules differ by account. Some MetaTrader accounts allow buy and sell on the same symbol. Some TradeLocker or prop accounts net the position or ban the second side. Read the account specification. The bot will not invent a hedge the server refuses.",
         ],
       },
@@ -249,8 +247,8 @@ export const botPages: SeoPage[] = [
         id: "logic",
         heading: "What is worth carrying over",
         paragraphs: [
-          "The idea can move even when the file cannot. A [SuperTrend](/strategies/supertrend) filter, a session window, and a level are platform-neutral concepts. Quant Protocol is built on those, aimed at NAS100, US30, gold, silver, USDCAD, and US Oil. If your old EA was a news spike scalper or a grid, it is a different product. Do not expect this bot to imitate it.",
-          "[Trend-following versus scalping](/strategies/trend-following-vs-scalping) is the decision to make before you miss the old EA. Scalping depends on spread and on being allowed to trade the exact minute you want. Prop daily-loss rules punish a cluster of small losses. Trend rules wait longer and lose differently. Neither is free money.",
+          "The idea can move even when the file cannot. A SuperTrend filter, a session window, and a level are platform-neutral concepts. Quant Protocol is built on those, aimed at NAS100, US30, gold, silver, USDCAD, and US Oil. If your old EA was a news spike scalper or a grid, it is a different product. Do not expect this bot to imitate it.",
+          "Trend-following versus scalping is the decision to make before you miss the old EA. Scalping depends on spread and on being allowed to trade the exact minute you want. Prop daily-loss rules punish a cluster of small losses. Trend rules wait longer and lose differently. Neither is free money.",
         ],
       },
       {
@@ -266,7 +264,7 @@ export const botPages: SeoPage[] = [
         heading: "Testers, ticks, and false confidence",
         paragraphs: [
           "MT5's strategy tester is a laboratory for MQL. It is not a laboratory for a TradeLocker bot. A pretty equity curve from 2019 on a different symbol spec does not transfer. If you must compare, compare the rules in words: session, filter, stop, daily stop. Then watch live or demo orders on TradeLocker and see if those words are what the bot did.",
-          "Demo fills are still not live fills. Spreads and slippage change. Use the demo to catch 'it bought when the rule said sell,' not to publish a win rate. We do not publish one. If an old EA's marketing was a win-rate screenshot, leave that screenshot behind when you move. The [strategy pages](/strategies) describe the ideas Quant Protocol uses. They are not a track record.",
+          "Demo fills are still not live fills. Spreads and slippage change. Use the demo to catch 'it bought when the rule said sell,' not to publish a win rate. We do not publish one. If an old EA's marketing was a win-rate screenshot, leave that screenshot behind when you move. The strategy pages describe the ideas Quant Protocol uses. They are not a track record.",
         ],
       },
       {
@@ -340,7 +338,7 @@ export const botPages: SeoPage[] = [
         id: "off-the-shelf",
         heading: "When Quant Protocol is the better buy",
         paragraphs: [
-          "If your rules are SuperTrend, Asia and New York sessions, and levels on NAS100, US30, gold, silver, USDCAD, or US Oil, start with the product that already exists. It is $199 a month or $1,499 for 12 months. Read the [bot pillar](/tradelocker-trading-bot) and the [strategy notes](/strategies) before you pay for a custom clone of the same idea.",
+          "If your rules are SuperTrend, Asia and New York sessions, and levels on NAS100, US30, gold, silver, USDCAD, or US Oil, start with the product that already exists. It is $199 a month or $1,499 for 12 months. Read the [bot pillar](/tradelocker-trading-bot) and the strategy notes before you pay for a custom clone of the same idea.",
           "Custom work is for a rule we do not ship. Mentorship, at $179 for two sessions, is for review of your process with a person. It is not a build. The [mentorship page](/mentorship) keeps those offers separate so the invoice matches the job.",
         ],
       },
@@ -348,7 +346,7 @@ export const botPages: SeoPage[] = [
         id: "own",
         heading: "What you are buying",
         paragraphs: [
-          "You are buying a build against a written brief, delivered so it can run in TradeLocker Desktop. You are not buying Quicksilver's company, and you are not buying a license to resell the bot as your own product unless that is written in the quote. If you want to refer people to the public Quant Protocol plan, that is the [affiliate program](/affiliates), 30% recurring while the member stays subscribed, paid by Whop.",
+          "You are buying a build against a written brief, delivered so it can run in TradeLocker Desktop. You are not buying Quicksilver's company, and you are not buying a license to resell the bot as your own product unless that is written in the quote. If you want to refer people to the public Quant Protocol plan, that is the affiliate program, 30% recurring while the member stays subscribed, paid by Whop.",
           "Keep the brief, the quote, and the test notes in one email thread. When something looks wrong later, the question is 'does this differ from the brief,' not 'can you make this week green.' That line keeps the project honest. The [custom bots service page](/custom-bots) repeats the price floor and holds the form. Use this page to decide if you even need a custom build.",
         ],
       },
@@ -356,7 +354,7 @@ export const botPages: SeoPage[] = [
         id: "do-not",
         heading: "What we will not write into the spec",
         paragraphs: [
-          "No earnings target. No 'pass the challenge' clause. No hiding of drawdown. No use of the old site referral program. Affiliates who want to talk about a custom offer use the [affiliate rules](/affiliates): 30% recurring on Whop for a subscribed member, and no income screenshot.",
+          "No earnings target. No 'pass the challenge' clause. No hiding of drawdown. No use of the old site referral program. Affiliates who want to talk about a custom offer use the affiliate rules: 30% recurring on Whop for a subscribed member, and no income screenshot.",
           "Send the brief through the form on the [custom bots page](/custom-bots). If email is easier, the address is on the [support page](/support). Include the symbol, the session, the stop logic, and the daily loss. That is enough to say yes, no, or 'not at $349.'",
         ],
       },

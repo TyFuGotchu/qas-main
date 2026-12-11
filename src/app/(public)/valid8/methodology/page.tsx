@@ -17,7 +17,7 @@ export default function MethodologyPage() {
       <p>{DISCLAIMER}</p>
       <h2 className="text-[16px] font-medium">Points</h2>
       <ul className="list-disc space-y-1 pl-5 text-[13px]">
-        <li>15 registration file: resolves (5), valid JSON (3), required EIP fields (4), name and description that are not placeholders (3).</li>
+        <li>15 registration file: resolves (5), valid JSON (3), required EIP fields (4), a name and a description that are filled in (3).</li>
         <li>5 for at least one usable http(s) service endpoint.</li>
         <li>25 liveness: 2xx within 8 seconds with TLS (25), reachable but gated (12), or down (0).</li>
         <li>25 protocol: the best service only. MCP initialize plus tools/list (25), A2A card (25), OpenAPI or .well-known doc (18), generic web 2xx (8), none (0).</li>
@@ -36,7 +36,7 @@ export default function MethodologyPage() {
         {CONTACT_EMAIL ? <> Questions: <a className="text-[#4c8dff]" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : " A contact email is not published yet."}
       </p>
       <h2 className="text-[16px] font-medium">On-chain</h2>
-      <p>Scores are written to the Quicksilver validation registry when that contract address is configured and the writer wallet is funded. Until then the site shows on-chain publishing as pending contract deployment. The response URI is the evidence JSON for the response hash.</p>
+      <p>Scores are written to the Quicksilver validation registry when that contract is live and the writer wallet is funded. Until then on-chain publishing is coming soon. The response URI is the evidence JSON for the response hash.</p>
       <p>In the default tick schedule, non-bulk agents are rechecked about every 6 hours and the top of the leaderboard about every 2 hours. The timestamp on each row is the real last check.</p>
     </article>
   );

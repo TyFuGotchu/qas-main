@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
-  title: "Create account",
+  ...pageMetadata({
+    title: "Create account | Quicksilver Algo",
+    description: "Create a Quicksilver account.",
+    path: "/register",
+  }),
   robots: { index: false, follow: false },
 };
 

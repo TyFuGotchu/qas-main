@@ -182,6 +182,13 @@ function OverviewTab({
             );
           }
           const href = context === "dashboard" ? chip.hrefDash : chip.hrefPublic;
+          if (/^\/(prop-firm-trading|strategies|markets|affiliates|community)(\/|$)/.test(href)) {
+            return (
+              <span key={chip.id} className={className}>
+                {chip.text}
+              </span>
+            );
+          }
           return (
             <Link key={chip.id} href={href} className={className}>
               {chip.text}

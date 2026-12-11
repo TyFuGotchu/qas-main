@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { CopyBlock } from "@/components/social/CopyBlock";
@@ -52,10 +51,7 @@ export default async function AdminSprintPage() {
           ))}
         </ul>
         <p className="mt-4 font-mono text-xs text-slate-500">
-          Prop firm trading:{" "}
-          <Link href="/prop-firm-trading" className="text-cyan-400">
-            /prop-firm-trading
-          </Link>
+          Prop firm trading: /prop-firm-trading (this path now redirects home)
           <br />
           PDF file (send after payment until checkout URL is set):{" "}
           <a href={CHALLENGE_KIT_PDF} className="text-cyan-400" target="_blank" rel="noreferrer">

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
   return (
     <LegalDraft
       title="Privacy Policy"
-      showBanner={false}
+
       crumbs={[
         { name: "Home", path: "/" },
         { name: "Privacy", path: "/privacy" },
@@ -76,9 +76,9 @@ export default function PrivacyPage() {
         </Link>
         .
       </p>
-      <h2>DRAFT - needs review. Valid8</h2>
+      <h2>Valid8</h2>
       <p>
-        DRAFT - needs review. A Valid8 sign-in stores a wallet address and a
+        A Valid8 sign-in stores a wallet address and a
         session cookie. An API key is stored only as a hash. Probe evidence is
         public because the score is public. The site does not ask for a token
         approval. Wallet addresses on the optional founding list are the address

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DISCLAIMER } from "@/config/brand";
-import { TOKEN_ADDRESS, tokenLaunched } from "@/config/site";
+import { tokenAddress, tokenLaunched } from "@/config/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { sparkline, ago, num } from "@/lib/valid8/format";
 import { getAgent, scoreHistory } from "@/lib/valid8/queries";
@@ -78,8 +78,8 @@ export default async function AgentProfile({ params }: { params: Params }) {
       <RequestValidation
         agentId={id}
         tokenLive={tokenLaunched()}
-        tokenAddress={TOKEN_ADDRESS}
-        sink={(process.env.BURN_SINK_ADDRESS || TOKEN_ADDRESS).trim()}
+        tokenAddress={tokenAddress()}
+        sink={(process.env.BURN_SINK_ADDRESS || tokenAddress()).trim()}
         burnTokens={Number(process.env.BURN_PER_VALIDATION || 100)}
       />
       <p className="text-[12px] text-[#7d8590]">{DISCLAIMER}</p>

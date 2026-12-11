@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { foundingWindow, LAUNCH_AT } from "@/config/site";
+import { foundingWindow, launchAt } from "@/config/site";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatLaunchEt, formatLaunchUtc, ago } from "@/lib/valid8/format";
 import { database } from "@/lib/valid8/queries";
-import { ago } from "@/lib/valid8/format";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +19,8 @@ export default async function FoundingPage() {
     "SELECT agent_id, name, founding_rank, founding_at FROM agents WHERE founding = 1 ORDER BY founding_rank ASC LIMIT 200"
   );
   const window = foundingWindow();
+  const launch = launchAt();
+  const before = window.startsAt != null && Date.now() < window.startsAt;
   return (
     <div>
       <h1 className="text-[20px] font-semibold">Founding Validators</h1>
@@ -27,8 +29,17 @@ export default async function FoundingPage() {
       </p>
       <p className="mt-2 font-mono text-[13px] tabular-nums">
         {rows.rows.length.toLocaleString("en-US")} founding agents.
-        {LAUNCH_AT ? ` Window ${window.open ? "open" : "closed"}. Starts ${LAUNCH_AT}.` : " Launch time is not set, so the window is hidden."}
+        {before
+          ? ` Founding Validator window opens ${formatLaunchEt(launch)} and runs 48 hours. ${formatLaunchUtc(launch)}.`
+          : window.open && window.endsAt
+            ? ` Founding Validator window is open until ${formatLaunchEt(new Date(window.endsAt).toISOString())}.`
+            : " Founding Validator window is closed."}
       </p>
+      {before && (
+        <p className="mt-2 text-[13px]">
+          <Link href="/valid8/waitlist" className="text-[#4c8dff]">Get notified when Valid8 opens</Link>
+        </p>
+      )}
       <ul className="mt-3 divide-y divide-[#1b222c] rounded border border-[#1b222c]">
         {rows.rows.length === 0 && <li className="px-3 py-4 text-[13px] text-[#7d8590]">None yet.</li>}
         {rows.rows.map((row) => (

@@ -3,6 +3,8 @@
  * FEATURE_AFFILIATES and FEATURE_DROPX default off.
  */
 
+import { tokenPhaseAt, type TokenPhase } from "@/lib/valid8/token-phase";
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
 
 export const CONTACT_EMAIL = (process.env.CONTACT_EMAIL ?? "").trim();
@@ -19,18 +21,40 @@ export const FEATURE_DROPX = process.env.FEATURE_DROPX === "true";
 export const X_TYFU_URL = "https://x.com/tyfugotchu";
 export const X_TRIPWIRE_URL = "https://x.com/tripwirescanner";
 
-export const TOKEN_ADDRESS = (process.env.NEXT_PUBLIC_TOKEN_ADDRESS || process.env.TOKEN_ADDRESS || "").trim();
-export const LAUNCH_AT = (process.env.LAUNCH_AT ?? "").trim();
-export const FOUNDING_WINDOW_MS = 48 * 60 * 60 * 1000;
+/** Used when LAUNCH_AT is unset. Sunday Dec 13, 2026, 12:00 PM ET. */
+export const DEFAULT_LAUNCH_AT = "2026-12-13T17:00:00Z";
 
-export function tokenLaunched(): boolean {
-  return TOKEN_ADDRESS.length > 0;
+function readEnv(name: string): string {
+  const value = process.env[name];
+  return typeof value === "string" ? value.trim() : "";
 }
 
-export function foundingWindow(now = Date.now()): { open: boolean; endsAt: number | null } {
-  if (!LAUNCH_AT) return { open: false, endsAt: null };
-  const start = Date.parse(LAUNCH_AT);
-  if (!Number.isFinite(start)) return { open: false, endsAt: null };
+export function tokenAddress(): string {
+  return readEnv("NEXT_PUBLIC_TOKEN_ADDRESS") || readEnv("TOKEN_ADDRESS");
+}
+
+export function launchAt(): string {
+  return readEnv("LAUNCH_AT") || DEFAULT_LAUNCH_AT;
+}
+
+export function companionAddress(): string {
+  return readEnv("COMPANION_ADDRESS");
+}
+
+export function tokenPhase(now = Date.now()): TokenPhase {
+  return tokenPhaseAt(tokenAddress(), launchAt(), now);
+}
+
+/** Public launch. A minted token before this instant stays in the coming state. */
+export function tokenLaunched(now = Date.now()): boolean {
+  return tokenPhase(now) === "live";
+}
+
+export const FOUNDING_WINDOW_MS = 48 * 60 * 60 * 1000;
+
+export function foundingWindow(now = Date.now()): { open: boolean; endsAt: number | null; startsAt: number | null } {
+  const start = Date.parse(launchAt());
+  if (!Number.isFinite(start)) return { open: false, endsAt: null, startsAt: null };
   const endsAt = start + FOUNDING_WINDOW_MS;
-  return { open: now >= start && now < endsAt, endsAt };
+  return { open: now >= start && now < endsAt, endsAt, startsAt: start };
 }

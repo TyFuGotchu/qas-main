@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { verifyMessage } from "viem";
 import { burnPriceWei, DISCLAIMER, probeAgent, RUBRIC_ID, verifyBurnTransfer } from "@valid8/core";
 import { liveFetcher, persistProbe } from "../../../../../apps/worker/src/probe-queue";
-import { TOKEN_ADDRESS, tokenLaunched } from "@/config/site";
+import { companionAddress, tokenAddress, tokenLaunched, tokenPhase } from "@/config/site";
 import { nextTier, tierForBalance, tokensToWei } from "@/config/tiers";
 import { cachedTokenBalance, isAddress, readBurnReceipt, writerEthBalance } from "@/lib/valid8/gating";
 import { database, getAgent, leaderboard, listAgents, scoreHistory, stats } from "@/lib/valid8/queries";
@@ -65,7 +65,7 @@ function scorePayload(agent: NonNullable<Awaited<ReturnType<typeof getAgent>>>) 
 }
 
 function burnSink(): `0x${string}` | null {
-  const sink = (process.env.BURN_SINK_ADDRESS || TOKEN_ADDRESS).trim();
+  const sink = (process.env.BURN_SINK_ADDRESS || tokenAddress()).trim();
   return isAddress(sink) ? sink : null;
 }
 
@@ -112,8 +112,10 @@ async function walletFromAuth(request: Request): Promise<string | null> {
 }
 
 async function profile(wallet: string) {
-  const launched = tokenLaunched();
-  const balance = launched ? await cachedTokenBalance(TOKEN_ADDRESS, wallet) : null;
+  const phase = tokenPhase();
+  const launched = phase === "live";
+  const address = tokenAddress();
+  const balance = launched && isAddress(address) ? await cachedTokenBalance(address, wallet) : null;
   const tier = balance == null ? null : tierForBalance(balance);
   const upcoming = tier ? nextTier(tier) : null;
   const db = await database();
@@ -125,20 +127,23 @@ async function profile(wallet: string) {
   const until = tier && upcoming && balance != null ? tokensToWei(upcoming.minTokens) - balance : null;
   return {
     wallet,
-    tier: !launched ? "pre-token" : tier ? tier.name : "unreadable",
+    tier: phase === "unset" ? "pre-token" : phase === "minted" ? "minted" : tier ? tier.name : "unreadable",
     balance: balance == null ? null : balance.toString(),
     credits: Number(credits.rows[0]?.balance ?? 0),
     freeLeftToday: freeLeft,
     nextTier: upcoming?.name ?? null,
     weiUntilNext: until != null && until > 0n ? until.toString() : null,
-    note: !launched
+    note: phase === "unset"
       ? "Token not launched yet. Reads and badges are free."
-      : "Tier follows the current token balance. Off-chain credits are not transferable and are not redeemable for cash.",
+      : phase === "minted"
+        ? "$VLD8 is minted on Base. Public launch coming soon. Reads and badges stay free."
+        : "Tier follows the current token balance. Off-chain credits are not transferable and are not redeemable for cash.",
   };
 }
 
 async function takeValidationSlot(wallet: string): Promise<boolean> {
-  const balance = await cachedTokenBalance(TOKEN_ADDRESS, wallet);
+  const address = tokenAddress();
+  const balance = isAddress(address) ? await cachedTokenBalance(address, wallet) : null;
   const tier = tierForBalance(balance ?? 0n);
   const db = await database();
   const day = new Date().toISOString().slice(0, 10);
@@ -171,9 +176,15 @@ export async function GET(request: Request, { params }: { params: { path: string
       ok: true,
       writer: process.env.VALIDATOR_ADDRESS || null,
       writerEthBalance: await writerEthBalance(process.env.VALIDATOR_ADDRESS),
-      onChain: process.env.COMPANION_ADDRESS ? "configured" : "pending contract deployment",
-      token: tokenLaunched() ? "live" : "pre-token",
+      onChain: companionAddress() ? "live" : "coming soon",
+      token: tokenPhase() === "live" ? "live" : tokenPhase() === "minted" ? "minted" : "pre-token",
     });
+  }
+  if (path === "waitlist") {
+    const db = await database();
+    const count = await db.execute("SELECT COUNT(*) AS c FROM waitlist");
+    const n = Number(count.rows[0]?.c ?? 0);
+    return json({ count: n >= 50 ? n : null });
   }
   if (path === "stats") return json(await stats());
   if (path === "leaderboard") return json({ agents: await leaderboard(url.searchParams.get("tab") || "all"), rubric: RUBRIC_ID, disclaimer: DISCLAIMER });
@@ -290,7 +301,8 @@ export async function POST(request: Request, { params }: { params: { path: strin
   if (path === "burns/confirm") {
     const wallet = await sessionWallet(request);
     if (!wallet) return fail("unauthorized", "Sign in required", 401);
-    if (!tokenLaunched() || !isAddress(TOKEN_ADDRESS)) return fail("pre_token", "Token not launched yet", 409);
+    const address = tokenAddress();
+    if (!tokenLaunched() || !isAddress(address)) return fail("pre_token", "Token not launched yet", 409);
     const sink = burnSink();
     if (!sink) return fail("sink_unset", "Burn sink is not configured", 500);
     const txHash = String(body.txHash ?? "");
@@ -304,7 +316,7 @@ export async function POST(request: Request, { params }: { params: { path: strin
     const check = verifyBurnTransfer(
       {
         logs: receipt.logs,
-        tokenAddress: TOKEN_ADDRESS as `0x${string}`,
+        tokenAddress: address as `0x${string}`,
         from: wallet as `0x${string}`,
         sink,
         requiredWei: price,
@@ -374,6 +386,7 @@ export async function POST(request: Request, { params }: { params: { path: strin
     }
   }
   if (path === "waitlist") {
+    if (!(await allow(`waitlist:${ipOf(request)}`, 5))) return fail("rate_limited", "Too many requests", 429);
     const wallet = await sessionWallet(request);
     if (!wallet) return fail("unauthorized", "Sign in required", 401);
     const db = await database();

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { TrackedExternalLink } from "@/components/seo/TrackedExternalLink";
 import { COMMUNITY_BENEFITS, WHOP_LINKS } from "@/lib/whop";
 
@@ -37,9 +36,9 @@ export function WhopCommunitySection() {
         </TrackedExternalLink>
       </div>
       <p className="mt-6 text-sm text-[#9AA3B2]">
-        <Link href="/affiliates" className="text-[#7FE7DC] hover:underline">
+        <a href={WHOP_LINKS.affiliate} className="text-[#7FE7DC] hover:underline" target="_blank" rel="noopener noreferrer">
           Earn 30% recurring as an affiliate
-        </Link>
+        </a>
       </p>
     </section>
   );

@@ -1,9 +1,5 @@
-import Link from "next/link";
 import { Rocket } from "lucide-react";
-import {
-  PLAYBOOK_LAUNCH_PATH,
-  PLAYBOOK_LAUNCH_TAGLINE,
-} from "@/lib/playbook-launch";
+import { PLAYBOOK_LAUNCH_TAGLINE } from "@/lib/playbook-launch";
 import { PREMIUM_PRICE } from "@/lib/pricing-constants";
 
 export function PlaybookLaunchStrip() {
@@ -17,12 +13,9 @@ export function PlaybookLaunchStrip() {
         <p className="font-mono text-xs text-slate-300">
           {PLAYBOOK_LAUNCH_TAGLINE} — Premium {PREMIUM_PRICE}/mo
         </p>
-        <Link
-          href={PLAYBOOK_LAUNCH_PATH}
-          className="font-mono text-xs font-semibold text-cyan-accent hover:underline"
-        >
+        <span className="font-mono text-xs font-semibold text-slate-300">
           Start the 7-day challenge →
-        </Link>
+        </span>
       </div>
     </div>
   );

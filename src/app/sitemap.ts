@@ -77,6 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/valid8/docs",
     "/valid8/mcp",
     "/valid8/token",
+    "/valid8/waitlist",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date("2026-12-11"),

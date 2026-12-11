@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { TICKER_DISPLAY } from "@/config/brand";
-import { LAUNCH_AT, TOKEN_ADDRESS, tokenLaunched } from "@/config/site";
-import { TIERS } from "@/config/tiers";
-import { pageMetadata } from "@/lib/seo/metadata";
-import { stats } from "@/lib/valid8/queries";
+import Link from "next/link";
+import { FollowOnX } from "@/components/brand/FollowOnX";
+import { TokenChip } from "@/components/valid8/TokenChip";
 import { WalletPanel } from "@/components/valid8/WalletPanel";
+import { TICKER_DISPLAY } from "@/config/brand";
+import { TIERS } from "@/config/tiers";
+import { companionAddress, launchAt, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { formatLaunchEt, formatLaunchUtc } from "@/lib/valid8/format";
+import { stats } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -16,18 +20,38 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function TokenPage() {
   const live = await stats();
+  const phase = tokenPhase();
+  const address = tokenAddress();
+  const launch = launchAt();
+  const companion = companionAddress();
+  const launched = phase === "live";
   return (
     <article className="max-w-3xl space-y-3 text-[14px]">
       <h1 className="text-[20px] font-semibold">{TICKER_DISPLAY}</h1>
-      {tokenLaunched() ? (
-        <p className="font-mono text-[13px] break-all">Token {TOKEN_ADDRESS}</p>
+      {phase === "unset" || !address ? (
+        <p className="rounded border border-[#1b222c] bg-[#0d1117] px-3 py-2">Token not launched yet. Reads and badges stay free.</p>
+      ) : launched ? (
+        <TokenChip address={address} />
       ) : (
-        <p className="rounded border border-[#1b222c] bg-[#0d1117] px-3 py-2">Token not launched yet. Reads and badges stay free. {LAUNCH_AT ? `Planned launch ${LAUNCH_AT}.` : ""}</p>
+        <div className="space-y-2 rounded border border-[#1b222c] bg-[#0d1117] px-3 py-2">
+          <p>{TICKER_DISPLAY} is minted on Base. Public launch coming soon.</p>
+          <p className="font-mono text-[13px] tabular-nums text-[#7d8590]">
+            {formatLaunchEt(launch)}. {formatLaunchUtc(launch)}.
+          </p>
+          <p className="text-[13px] text-[#7d8590]">Reads and badges stay free.</p>
+          <TokenChip address={address} />
+        </div>
       )}
+      {phase !== "live" && (
+        <p>
+          <Link href="/valid8/waitlist" className="text-[#4c8dff]">Get notified when Valid8 opens</Link>
+        </p>
+      )}
+      <FollowOnX href={X_TYFU_URL} />
       <p className="text-[13px] text-[#7d8590]">
         Holding {TICKER_DISPLAY} sets an API tier from the current balance. Spending is a plain transfer to the burn sink. Valid8 never asks for a token approval and never holds funds. Off-chain validation credits are not transferable and are not redeemable for cash.
       </p>
-      <p className="font-mono text-[13px] tabular-nums">Burned by usage: {tokenLaunched() && live.burned ? `${live.burned} ${TICKER_DISPLAY}` : "—"}</p>
+      <p className="font-mono text-[13px] tabular-nums">Burned by usage: {launched && live.burned ? `${live.burned} ${TICKER_DISPLAY}` : "—"}</p>
       <table className="w-full text-left text-[13px]">
         <thead className="text-[#7d8590]">
           <tr><th className="py-1 font-medium">Tier</th><th className="font-medium">Balance</th><th className="font-medium">API</th><th className="font-medium">Free checks / day</th></tr>
@@ -44,7 +68,18 @@ export default async function TokenPage() {
         </tbody>
       </table>
       <WalletPanel />
-      <p className="text-[12px] text-[#7d8590]">On-chain publishing: pending contract deployment until COMPANION_ADDRESS is set.</p>
+      <p className="text-[12px] text-[#7d8590]">
+        {companion ? (
+          <>
+            On-chain publishing: live.{" "}
+            <a className="text-[#4c8dff]" href={`https://basescan.org/address/${companion}`}>
+              Basescan
+            </a>
+          </>
+        ) : (
+          "On-chain publishing: coming soon."
+        )}
+      </p>
     </article>
   );
 }

@@ -19,7 +19,7 @@ export default function RefundPage() {
   return (
     <LegalDraft
       title="Refund Policy"
-      showBanner={false}
+
       crumbs={[
         { name: "Home", path: "/" },
         { name: "Refunds", path: "/refund" },

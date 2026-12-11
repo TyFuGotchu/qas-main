@@ -177,9 +177,9 @@ export function ArticleView({ page }: { page: SeoPage }) {
 
         {page.showAffiliateLink ? (
           <p className="mt-6 text-sm text-[#9AA3B2]">
-            <Link href="/affiliates" className="text-[#7FE7DC] hover:underline">
+            <a href={WHOP_LINKS.affiliate} className="text-[#7FE7DC] hover:underline" target="_blank" rel="noopener noreferrer">
               Earn 30% recurring as an affiliate
-            </Link>
+            </a>
           </p>
         ) : null}
 

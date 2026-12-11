@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
-  title: "Login",
-  description: "Log in to your Quicksilver Quant Protocol account.",
+  ...pageMetadata({
+    title: "Login | Quicksilver Algo",
+    description: "Log in to your Quicksilver account.",
+    path: "/login",
+  }),
   robots: { index: false, follow: false },
 };
 

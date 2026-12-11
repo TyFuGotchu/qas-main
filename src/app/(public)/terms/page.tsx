@@ -24,7 +24,7 @@ export default function TermsPage() {
         { name: "Terms", path: "/terms" },
       ]}
     >
-      <p>Last updated December 4, 2026. Draft for owner review.</p>
+      <p>Last updated December 4, 2026.</p>
       <p>
         Quicksilver Algo Systems provides education and software, including the
         Quicksilver Quant Protocol bot for TradeLocker. The software is a tool.
@@ -79,9 +79,9 @@ export default function TermsPage() {
         </Link>
         .
       </p>
-      <h2>DRAFT - needs review. Valid8</h2>
+      <h2>Valid8</h2>
       <p>
-        DRAFT - needs review. Valid8 scores are automated technical checks of
+        Valid8 scores are automated technical checks of
         agent endpoints. They are not an audit, an endorsement, or a statement
         about an agent owner. Quicksilver does not custody tokens. VLD8, when it
         exists, is access, burn, and status only. A validation credit stored by

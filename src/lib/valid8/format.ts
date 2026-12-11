@@ -1,3 +1,35 @@
+export function formatLaunchEt(iso: string): string {
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return "—";
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
+  const clock = `${get("hour")}:${get("minute")} ${get("dayPeriod")}`;
+  return `${get("weekday")}, ${get("month")} ${get("day")}, ${clock} ET`;
+}
+
+export function formatLaunchUtc(iso: string): string {
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return "—";
+  const formatted = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+  return `${formatted} UTC`;
+}
+
 export function ago(unix: number | null): string {
   if (!unix) return "—";
   const delta = Math.max(0, Math.floor(Date.now() / 1000) - unix);

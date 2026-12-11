@@ -1,6 +1,6 @@
 import { WHOP_LINKS } from "@/lib/whop";
 import { BOT_PATH } from "@/lib/seo/public-paths";
-import { FEATURE_AFFILIATES, FEATURE_DROPX, COMMUNITY_URL, tokenLaunched } from "@/config/site";
+import { FEATURE_AFFILIATES, FEATURE_DROPX, COMMUNITY_URL, tokenPhase } from "@/config/site";
 
 export interface NavLink {
   href: string;
@@ -13,7 +13,7 @@ export interface NavItem {
   label: string;
   href?: string;
   ticker?: string;
-  status?: "live" | "soon";
+  status?: "live" | "soon" | "minted";
   children?: NavLink[];
   external?: boolean;
 }
@@ -39,7 +39,7 @@ export function getNav(): { projects: NavItem[]; bot: NavItem; academy: NavItem;
       label: "Valid8",
       href: "/valid8",
       ticker: "$VLD8",
-      status: tokenLaunched() ? "live" : "soon",
+      status: tokenPhase() === "live" ? "live" : tokenPhase() === "minted" ? "minted" : "soon",
       children: VALID8_LINKS,
     },
   ];

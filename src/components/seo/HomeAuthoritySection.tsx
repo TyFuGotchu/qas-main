@@ -52,12 +52,6 @@ export function HomeAuthoritySection() {
           <Link href="/tradelocker-trading-bot" className="text-cyan-400 hover:underline">
             TradeLocker trading bot →
           </Link>
-          <Link href="/prop-firm-trading" className="text-cyan-400 hover:underline">
-            Prop firm trading rules →
-          </Link>
-          <Link href="/strategies" className="text-cyan-400 hover:underline">
-            Strategies →
-          </Link>
         </div>
 
         <div className="mt-16">

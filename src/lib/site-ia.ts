@@ -26,7 +26,6 @@ export const FOOTER_MORE = [
   { href: "/glossary", label: "Glossary" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
-  { href: "/support", label: "Support" },
 ] as const;
 
 export const LEGAL_NAV = [

@@ -9,8 +9,6 @@ import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { LEGAL_FOOTER } from "@/lib/site-ia";
 import {
-  TRIPWIRE_BOT_URL,
-  TRIPWIRE_GROUP_URL,
   TRIPWIRE_NOTE,
   TRIPWIRE_TITLE,
   TRIPWIRE_X_URL,
@@ -72,7 +70,7 @@ export default function TripwirePage() {
         <Overview />
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6" id="scanner">
         <TripwireTerminal />
       </div>
 
@@ -149,11 +147,8 @@ export default function TripwirePage() {
             address, and trade link sit in the token bar above.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <a href={TRIPWIRE_BOT_URL} target="_blank" rel="noopener noreferrer" className={PRIMARY}>
-              Open the Telegram scanner
-            </a>
-            <a href={TRIPWIRE_GROUP_URL} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-              Add it to your group
+            <a href="#scanner" className={PRIMARY}>
+              Open the Tripwire scanner
             </a>
             <a href={TRIPWIRE_X_URL} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
               Follow on X

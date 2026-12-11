@@ -7,7 +7,7 @@ import {
   getPremiumCheckoutUrl,
   PREMIUM_PRICE,
 } from "@/lib/pricing-constants";
-import { PLAYBOOK_LAUNCH_PATH } from "@/lib/playbook-launch";
+
 
 export function AuthorityPillarCTA() {
   return (
@@ -36,11 +36,9 @@ export function AuthorityPillarCTA() {
             <ArrowRight className="h-4 w-4" />
           </Button>
         </a>
-        <Link href={PLAYBOOK_LAUNCH_PATH}>
-          <Button variant="ghost" size="lg">
-            View Launch Offer
-          </Button>
-        </Link>
+        <Button variant="ghost" size="lg">
+          View Launch Offer
+        </Button>
         <Link href="/register">
           <Button variant="ghost" size="lg">
             Create Free Account

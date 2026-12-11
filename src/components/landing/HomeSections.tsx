@@ -131,9 +131,7 @@ export function HomePropModule() {
             <Link href={E8_PUBLIC_PATH}>
               <Button variant="gold">E8 Execution Center</Button>
             </Link>
-            <Link href="/prop-firm-trading">
-              <Button variant="secondary">Read the Playbook</Button>
-            </Link>
+            <Button variant="secondary">Read the Playbook</Button>
             <Link href={PROP_FIRM_PLAYBOOK_HREF}>
               <Button variant="ghost">Free preview</Button>
             </Link>

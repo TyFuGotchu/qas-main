@@ -46,7 +46,7 @@ export const affiliatePages: SeoPage[] = [
         heading: "Who it is for",
         paragraphs: [
           "It fits trading educators, signal groups, Discord servers, Telegram channels, X accounts, and YouTubers who already talk to people interested in TradeLocker, algos, or prop-account process. It also fits prop firm traders who explain risk rules and would rather link a tool than pretend to be a broker.",
-          "It does not fit a traffic source you do not control, a bought list of emails, or a page that promises trading income. If your audience wants a 'pass your challenge' guarantee, do not send them here with that sentence. Our [prop firm trading](/prop-firm-trading) pages refuse that guarantee on purpose.",
+          "It does not fit a traffic source you do not control, a bought list of emails, or a page that promises trading income. If your audience wants a 'pass your challenge' guarantee, do not send them here with that sentence. Our prop firm trading pages refuse that guarantee on purpose.",
           "You do not need to be a customer to read this page. You do need to follow Whop's affiliate terms and the rules below. If Whop declines an application, we cannot override that from this website.",
         ],
       },
@@ -65,7 +65,7 @@ export const affiliatePages: SeoPage[] = [
         paragraphs: [
           "Say what is true. Quant Protocol is a TradeLocker bot. The price is $199 a month or $1,499 for 12 months with no auto-renewal. The commission is 30% recurring while the member stays subscribed. The software is education and a tool. Trading can lose money.",
           "Do not promise profits, win rates, funded-account passes, or income from the affiliate link. Do not use fake dashboards, purchased results, or someone else's payout as if it were yours. Do not say Quicksilver is a broker or a prop firm. Do not imply a lifetime plan or a $39 tier. Those are not for sale.",
-          "Do not bid on our brand in a way that impersonates the site, and do not wrap the link in a story about guaranteed returns. Whop can remove an affiliate. We will ask them to if the promotion is a scam. Read the longer note on [recurring commissions](/affiliates/recurring-commissions) and the [program FAQ](/affiliates/faq) before you write a script.",
+          "Do not bid on our brand in a way that impersonates the site, and do not wrap the link in a story about guaranteed returns. Whop can remove an affiliate. We will ask them to if the promotion is a scam. Read the longer note on recurring commissions and the program FAQ before you write a script.",
         ],
         bullets: [
           "Allowed: the price, the 30% rate, the market list, and a link to the bot page.",
@@ -79,7 +79,7 @@ export const affiliatePages: SeoPage[] = [
         paragraphs: [
           "Use the button on this page. It opens the Quicksilver affiliate page on Whop. Follow Whop's join flow there. You should not need a second page or a homemade redirect.",
           "After you have a link, send people to a page that explains the product. The [TradeLocker bot page](/tradelocker-trading-bot) is the right deep link for the algo. The [academy overview](/academy) is the right link for the course and community. Your Whop link still has to be the thing they click to pay, or the sale is not yours.",
-          "If you want ideas for how this rate compares with one-time trading offers, read [trading bot affiliate programs](/affiliates/trading-bot-programs). That guide is about deal structure. It does not rank other companies, and it does not estimate your check.",
+          "If you want ideas for how this rate compares with one-time trading offers, read trading bot affiliate programs. That guide is about deal structure. It does not rank other companies, and it does not estimate your check.",
         ],
       },
       {
@@ -95,14 +95,11 @@ export const affiliatePages: SeoPage[] = [
         heading: "The first link you should publish",
         paragraphs: [
           "Publish the price, the desktop requirement, and the refusal in the same post as the link. A useful caption is: Quant Protocol is a TradeLocker algo trading bot, $199 a month or $1,499 for 12 months on Whop, desktop app only, not a pass and not financial advice. That caption can sit next to your affiliate link. A caption that says a follower will make a monthly income, or will pass a firm, cannot. The [bot page](/tradelocker-trading-bot) is the page to send curious readers before they pay, so they see the instruments and the risk line without your shorthand.",
-          "Keep a second link for people who are not ready to buy. The free protocol is allowed. Say it is a checklist. Do not say it is the bot. If your audience wants the course and the chats, point them at [Academy](/academy) and still send the paid click through Whop. Homemade redirects, coupon codes we did not issue, and screenshots of someone else's payout are how a clean rate turns into a complaint. The [affiliate FAQ](/affiliates/faq) is the short list to reread before a launch post.",
+          "Keep a second link for people who are not ready to buy. The free protocol is allowed. Say it is a checklist. Do not say it is the bot. If your audience wants the course and the chats, point them at [Academy](/academy) and still send the paid click through Whop. Homemade redirects, coupon codes we did not issue, and screenshots of someone else's payout are how a clean rate turns into a complaint. The affiliate FAQ is the short list to reread before a launch post.",
         ],
       },
     ],
     links: [
-      { href: "/affiliates/trading-bot-programs", label: "What to look for in a trading bot affiliate program" },
-      { href: "/affiliates/recurring-commissions", label: "How recurring commission on trading software works" },
-      { href: "/affiliates/faq", label: "Affiliate program questions" },
       { href: "/tradelocker-trading-bot", label: "The bot you are promoting" },
     ],
     faqs: [
@@ -141,7 +138,7 @@ export const affiliatePages: SeoPage[] = [
     ),
     intro: [
       "People search for the best trading bot affiliate program and find a pile of one-time bounties, short cookies, and income screenshots. This page is a checklist for the structure of a deal. It is not a ranking of other companies, and it does not invent their rates.",
-      "The program we run is specific. [Quicksilver's affiliate program](/affiliates) pays 30% of every payment while the referred member stays subscribed, through Whop. Use the checklist, then decide if that structure fits the audience you already have.",
+      "The program we run is specific. Quicksilver's affiliate program pays 30% of every payment while the referred member stays subscribed, through Whop. Use the checklist, then decide if that structure fits the audience you already have.",
     ],
     sections: [
       {
@@ -172,7 +169,7 @@ export const affiliatePages: SeoPage[] = [
         id: "claims",
         heading: "Claims that get a program shut off",
         paragraphs: [
-          "Trading products attract banned sentences: guaranteed pass, fixed monthly profit, and 'students made X.' A serious program forbids those because they are false for a tool that can lose. Our [promo rules](/affiliates) forbid them. A program that supplies the fake screenshot is a program to walk away from, even if the percent looks large.",
+          "Trading products attract banned sentences: guaranteed pass, fixed monthly profit, and 'students made X.' A serious program forbids those because they are false for a tool that can lose. Our promo rules forbid them. A program that supplies the fake screenshot is a program to walk away from, even if the percent looks large.",
           "Also walk away from a deal that pays you a cut of trading profits inside a customer account. That is not a software affiliate. It is a different legal mess. Quicksilver pays a percent of the subscription only.",
         ],
       },
@@ -181,7 +178,7 @@ export const affiliatePages: SeoPage[] = [
         heading: "A simple way to choose",
         paragraphs: [
           "Write one line: who you talk to, what you will say, and which URL they pay on. If you talk to TradeLocker traders and you can say the price without a profit claim, this program fits. If you need a dollar promise to get the click, it does not.",
-          "The companion page on [recurring commissions](/affiliates/recurring-commissions) explains how to talk about a repeating rate without turning it into a salary. The [FAQ](/affiliates/faq) is the short version. Join from the [affiliate pillar](/affiliates) so the link is the Whop link, not a homemade redirect.",
+          "The companion page on recurring commissions explains how to talk about a repeating rate without turning it into a salary. The FAQ is the short version. Join from the affiliate pillar so the link is the Whop link, not a homemade redirect.",
         ],
       },
       {
@@ -194,8 +191,6 @@ export const affiliatePages: SeoPage[] = [
       },
     ],
     links: [
-      { href: "/affiliates", label: "Quicksilver affiliate program, 30% recurring" },
-      { href: "/affiliates/recurring-commissions", label: "How to explain a recurring commission" },
       { href: "/tradelocker-trading-bot", label: "Quant Protocol, the product behind the link" },
     ],
     faqs: [
@@ -224,7 +219,7 @@ export const affiliatePages: SeoPage[] = [
     ),
     intro: [
       "A recurring commission pays you again when the customer pays again. Quicksilver's rate is 30% of each payment while the person you referred stays subscribed. This page is how to explain that without sliding into 'earn $X a month.'",
-      "The audience for this is educators and community owners, not a crowd you have not met. The [program page](/affiliates) is the offer. This page is the mechanics and the wording.",
+      "The audience for this is educators and community owners, not a crowd you have not met. The program page is the offer. This page is the mechanics and the wording.",
     ],
     sections: [
       {
@@ -240,14 +235,14 @@ export const affiliatePages: SeoPage[] = [
         heading: "What makes it stop",
         paragraphs: [
           "Cancellation stops future commissions. A refunded payment is not a payment you should expect to keep. Whop's report is the source. A subscriber who only grabs the free Prop Firm Protocol never starts the clock.",
-          "Your own promo can stop the relationship too. If the landing page you wrapped around the link promised a pass or a profit, you created a complaint. Whop can drop the affiliate. We will not defend a page we would not publish. The [rules](/affiliates) are short on purpose.",
+          "Your own promo can stop the relationship too. If the landing page you wrapped around the link promised a pass or a profit, you created a complaint. Whop can drop the affiliate. We will not defend a page we would not publish. The rules are short on purpose.",
         ],
       },
       {
         id: "say",
         heading: "Sentences that stay true",
         paragraphs: [
-          "Use: 'If someone subscribes to Quant Protocol through my link and keeps paying, I earn 30% of those payments.' Do not use: 'This link makes $4,000 a month' or 'members pass their challenges.' You do not know either thing, and the second one is the claim our [prop firm pages](/prop-firm-trading) exist to reject.",
+          "Use: 'If someone subscribes to Quant Protocol through my link and keeps paying, I earn 30% of those payments.' Do not use: 'This link makes $4,000 a month' or 'members pass their challenges.' You do not know either thing, and the second one is the claim our prop firm pages exist to reject.",
           "Show the product. A two-minute explanation of a [TradeLocker bot](/tradelocker-trading-bot), the six markets, and the price is a promotion. A screenshot of a balance is not. Link the [academy](/academy) if you are talking about the course, and keep the pay button on your Whop affiliate link.",
         ],
       },
@@ -256,7 +251,7 @@ export const affiliatePages: SeoPage[] = [
         heading: "Where to put the link",
         paragraphs: [
           "Put it where you already teach: a video description, a Discord resources channel, a newsletter that people asked for, or a lesson about session trading that points at a tool. Do not buy a cold email list. Do not spoof the Quicksilver site.",
-          "One clear link beats five disguised ones. Tell people it is an affiliate link. The rate can be mentioned. The income cannot be estimated. If you want a model for comparing structures without fake rankings, use the [program checklist](/affiliates/trading-bot-programs).",
+          "One clear link beats five disguised ones. Tell people it is an affiliate link. The rate can be mentioned. The income cannot be estimated. If you want a model for comparing structures without fake rankings, use the program checklist.",
         ],
       },
       {
@@ -272,13 +267,11 @@ export const affiliatePages: SeoPage[] = [
         heading: "A calendar, not a salary",
         paragraphs: [
           "Recurring commission follows the buyer's billing calendar, not yours. If they pay monthly, you have a chance at 30% of that month's payment while they stay. If they pay $1,499 once for 12 months, you have one commission event for that purchase, then nothing until they buy again. If they take mentorship for two weeks and stop, you have two weeks of that product, not a year. Planning content around 'I need this to pay rent on the 1st' fights the shape of the money. The honest plan is a page that keeps explaining the product, plus a link that stays the same, plus an acceptance that some months are quiet.",
-          "Say the rate when you are asked. Do not multiply it by an invented audience size. '30% recurring while they stay subscribed' is a complete sentence. 'This pays $4,000 a month' is a different sentence, and it is one we will not support if a buyer or a platform asks where it came from. Point people at the [bot](/tradelocker-trading-bot), the [pricing page](/pricing), and the [program overview](/affiliates). Let Whop be the accountant. Your job is the explanation, without a forecast of either their trading account or your affiliate account.",
+          "Say the rate when you are asked. Do not multiply it by an invented audience size. '30% recurring while they stay subscribed' is a complete sentence. 'This pays $4,000 a month' is a different sentence, and it is one we will not support if a buyer or a platform asks where it came from. Point people at the [bot](/tradelocker-trading-bot), the [pricing page](/pricing), and the program overview. Let Whop be the accountant. Your job is the explanation, without a forecast of either their trading account or your affiliate account.",
         ],
       },
     ],
     links: [
-      { href: "/affiliates", label: "Join the Quicksilver affiliate program" },
-      { href: "/affiliates/faq", label: "Affiliate questions" },
       { href: "/pricing", label: "Prices you are allowed to quote" },
     ],
     faqs: [
@@ -306,7 +299,7 @@ export const affiliatePages: SeoPage[] = [
       { name: "FAQ", path: "/affiliates/faq" }
     ),
     intro: [
-      "Short answers for the [Quicksilver affiliate program](/affiliates). The rate is 30% recurring on Whop. The longer pages cover [how to compare programs](/affiliates/trading-bot-programs) and [how recurring commission works](/affiliates/recurring-commissions).",
+      "Short answers for the Quicksilver affiliate program. The rate is 30% recurring on Whop. The longer pages cover how to compare programs and how recurring commission works.",
       "The site-wide [FAQ](/faq) also has an affiliate section plus bot, billing, and risk questions. This page stays on the partner side only.",
     ],
     sections: [
@@ -355,12 +348,11 @@ export const affiliatePages: SeoPage[] = [
         heading: "Lines you can say, and lines to cut",
         paragraphs: [
           "You can say Quant Protocol is a TradeLocker bot for NAS100, US30, gold, silver, USDCAD, and US Oil. You can say it needs the desktop app. You can say the price and that billing is on Whop. You can say the affiliate rate is 30% of payments while the member stays subscribed. You can say the free Prop Firm Protocol is a checklist and pays no commission. You can say mentorship is $179 for two sessions, paid once, and is not a custom build. You can link the [FAQ](/faq) and the [refund page](/refund) when someone asks about refunds. Do not invent a policy the Whop receipt does not match.",
-          "Cut any line that names a monthly income, a win rate, a payout date, or a firm that will be passed. Cut 'risk free,' 'guaranteed,' and 'lifetime' as a product. Cut screenshots of account equity used as proof. Cut the old $5 site referral as if it were still live. If a caption needs those lines to work, the caption is about a different product than the one we sell. Rewrite it or do not post it. The [program page](/affiliates) is the long version of this rule. This FAQ is the card you keep next to the publish button.",
+          "Cut any line that names a monthly income, a win rate, a payout date, or a firm that will be passed. Cut 'risk free,' 'guaranteed,' and 'lifetime' as a product. Cut screenshots of account equity used as proof. Cut the old $5 site referral as if it were still live. If a caption needs those lines to work, the caption is about a different product than the one we sell. Rewrite it or do not post it. The program page is the long version of this rule. This FAQ is the card you keep next to the publish button.",
         ],
       },
     ],
     links: [
-      { href: "/affiliates", label: "Affiliate program overview" },
       { href: "/faq", label: "Full site FAQ, including billing and risk" },
       { href: "/about", label: "Who builds Quicksilver" },
     ],

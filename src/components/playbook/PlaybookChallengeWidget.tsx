@@ -199,10 +199,8 @@ export function PlaybookChallengeWidget({
               Upgrade — 
             </Button>
           </a>
-          <p className="mt-3">
-            <Link href={progress?.guideHref ?? "/prop-firm-trading"} className="font-mono text-xs text-cyan-accent hover:underline">
-              Preview playbook free →
-            </Link>
+          <p className="mt-3 font-mono text-xs text-slate-400">
+            Preview playbook free →
           </p>
         </div>
       ) : isNotStarted ? (
@@ -287,11 +285,9 @@ export function PlaybookChallengeWidget({
                 Day {currentDay} logged ✓
               </Badge>
             )}
-            <Link href={progress?.guideHref ?? "/prop-firm-trading"}>
-              <Button variant="ghost" size="sm">
-                Full guide
-              </Button>
-            </Link>
+            <Button variant="ghost" size="sm">
+              Full guide
+            </Button>
           </div>
         </div>
       ) : null}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavItem, NavLink } from "@/config/nav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { XMark } from "@/components/brand/XMark";
 import { X_TRIPWIRE_URL, X_TYFU_URL } from "@/config/site";
 
 export interface ShellNav {
@@ -47,12 +48,25 @@ export function SiteShell({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [groups, setGroups] = useState<Record<string, boolean>>({});
+  const onValid8 = pathname === "/valid8" || pathname.startsWith("/valid8/");
+  const familyKey = onValid8 ? "in" : "out";
+  const [seenFamily, setSeenFamily] = useState(familyKey);
+  const [valid8Manual, setValid8Manual] = useState<boolean | null>(null);
+  if (seenFamily !== familyKey) {
+    setSeenFamily(familyKey);
+    setValid8Manual(null);
+  }
+  const valid8Open = valid8Manual ?? onValid8;
 
   useEffect(() => {
     try {
       setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
       const raw = localStorage.getItem(GROUP_KEY);
-      if (raw) setGroups(JSON.parse(raw) as Record<string, boolean>);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, boolean>;
+        delete parsed.valid8;
+        setGroups(parsed);
+      }
     } catch {
       // Ignore a broken localStorage value.
     }
@@ -71,6 +85,10 @@ export function SiteShell({
   }, []);
 
   function toggleGroup(id: string) {
+    if (id === "valid8") {
+      setValid8Manual(!(valid8Manual ?? onValid8));
+      return;
+    }
     setGroups((current) => {
       const next = { ...current, [id]: !current[id] };
       localStorage.setItem(GROUP_KEY, JSON.stringify(next));
@@ -105,7 +123,7 @@ export function SiteShell({
               item={item}
               pathname={pathname}
               collapsed={collapsed}
-              open={item.id === "valid8" ? pathname.startsWith("/valid8") || groups[item.id] !== false : groups[item.id] === true}
+              open={item.id === "valid8" ? valid8Open : groups[item.id] === true}
               onToggle={() => toggleGroup(item.id)}
             />
           ))}
@@ -286,6 +304,7 @@ function ItemLink({ item, pathname, collapsed }: { item: NavItem; pathname: stri
       {!collapsed && item.ticker && <span className="font-mono text-[11px] tabular-nums text-[#7d8590]">{item.ticker}</span>}
       {!collapsed && item.status === "live" && <span className="inline-flex items-center gap-1 text-[10px] uppercase text-[#22c55e]"><span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden />live</span>}
       {!collapsed && item.status === "soon" && <span className="rounded border border-[#1b222c] px-1 text-[10px] uppercase text-[#7d8590]">Soon</span>}
+      {!collapsed && item.status === "minted" && <span className="rounded border border-[#1b222c] px-1 text-[10px] uppercase text-[#7d8590]">Minted</span>}
     </span>
   );
   if (item.external) {
@@ -336,7 +355,7 @@ function Logo() {
 function Social({ href, label }: { href: string; label: string }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#7d8590] hover:text-[#4c8dff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c8dff]" title={label}>
-      {label.startsWith("@") ? "X" : "FC"}
+      {label.startsWith("@") ? <XMark className="h-3.5 w-3.5" /> : "FC"}
       <span className="sr-only">{label}</span>
     </a>
   );

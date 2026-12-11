@@ -32,42 +32,10 @@ export const MONEY_PAGES: MoneyPageLink[] = [
     priority: "core",
   },
   {
-    href: "/prop-firm-trading",
-    title: "Prop firm trading rules",
-    description:
-      "Daily loss, drawdown, and position size for automated trading. No pass guarantee.",
-    priority: "core",
-  },
-  {
-    href: "/prop-firm-trading/daily-loss-limits",
-    title: "Daily loss limits",
-    description:
-      "How a daily loss cap ends a session. Generic rules. No firm list and no pass promise.",
-    priority: "core",
-  },
-  {
-    href: "/strategies",
-    title: "Strategies",
-    description: "SuperTrend, sessions, and levels. Education only. No signals.",
-    priority: "learn",
-  },
-  {
-    href: "/markets",
-    title: "Markets",
-    description: "NAS100, US30, gold, silver, USDCAD, and US Oil.",
-    priority: "learn",
-  },
-  {
     href: "/academy",
     title: "Quicksilver Academy",
     description: "The course on Whop. Education only. No fake ratings.",
     priority: "learn",
-  },
-  {
-    href: "/affiliates",
-    title: "Affiliate program",
-    description: "30% recurring while the referred member stays subscribed. No income promise.",
-    priority: "core",
   },
   {
     href: "/faq",

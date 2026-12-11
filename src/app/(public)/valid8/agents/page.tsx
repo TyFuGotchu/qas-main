@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FirstRun } from "@/components/valid8/FirstRun";
+import { DISCLAIMER } from "@/config/brand";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ago, num } from "@/lib/valid8/format";
-import { listAgents, type AgentQuery } from "@/lib/valid8/queries";
+import { listAgents, stats, type AgentQuery } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -37,9 +39,17 @@ export default async function AgentsPage({
   searchParams: Record<string, string | string[] | undefined>;
 }) {
   const query = queryFrom(searchParams);
-  const { rows, total } = await listAgents(query);
+  const [{ rows, total }, live] = await Promise.all([listAgents(query), stats()]);
   const page = query.page ?? 1;
   const pages = Math.max(1, Math.ceil(total / 50));
+  if (live.indexed === 0) {
+    return (
+      <div className="space-y-3">
+        <h1 className="text-[20px] font-semibold">Validated agents</h1>
+        <FirstRun />
+      </div>
+    );
+  }
   return (
     <div>
       <h1 className="text-[20px] font-semibold">Validated agents</h1>
@@ -82,7 +92,7 @@ export default async function AgentsPage({
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={7} className="px-3 py-6 text-[#7d8590]">No agents match. The seed may still be running.</td></tr>
+              <tr><td colSpan={7} className="px-3 py-6 text-[#7d8590]">No agents match.</td></tr>
             )}
             {rows.map((agent) => (
               <tr key={agent.agent_id} className="border-t border-[#1b222c] hover:bg-[#11161d]">
@@ -107,6 +117,7 @@ export default async function AgentsPage({
         <span className="font-mono tabular-nums text-[#7d8590]">{page} / {pages}</span>
         {page < pages && <Link className="text-[#4c8dff] underline underline-offset-2" href={pageHref(query, page + 1)}>Next</Link>}
       </p>
+      <p className="mt-3 text-[12px] text-[#7d8590]">{DISCLAIMER}</p>
     </div>
   );
 }
