@@ -18,6 +18,7 @@ async function count(db: ReturnType<typeof openDatabase>, sql: string): Promise<
 async function main() {
   const db = openDatabase();
   await migrate(db);
+  if (!process.argv.includes("--report-only")) {
   const started = Date.now();
   const indexDeadline = started + 25 * 60 * 1000;
   let indexed = 0;
@@ -91,6 +92,7 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: 12 }, () => worker()));
+  }
 
   const discovered = await count(db, "SELECT COUNT(*) AS c FROM agents");
   const withUris = await count(db, "SELECT COUNT(*) AS c FROM agents WHERE agent_uri IS NOT NULL AND length(agent_uri) > 0");
@@ -124,7 +126,11 @@ async function main() {
      WHERE reg_status = 'ok' AND bulk_group IS NULL AND score IS NOT NULL
      ORDER BY score DESC, latency_ms ASC LIMIT 20`
   );
-  const denom = Math.max(1, scoredCount - junk);
+  const nonJunkScored = await count(
+    db,
+    "SELECT COUNT(*) AS c FROM agents WHERE last_probed_at IS NOT NULL AND reg_status != 'junk'"
+  );
+  const denom = Math.max(1, nonJunkScored);
   const proto = protocols.rows[0] ?? {};
   const hist = histogram.rows[0] ?? {};
   const lines = [
