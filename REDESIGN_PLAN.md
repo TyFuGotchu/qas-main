@@ -8,7 +8,7 @@ FIRST: save this entire prompt as REDESIGN_PLAN.md in the repo root, with every 
   - Near-black navy background (~#0B0B14), slightly lighter panels (~#14141F) with 1px subtle borders and 10-12px rounded corners.
   - Vibrant purple primary accent (~#8B5CF6 / #A78BFA) for active tabs, buttons, selected chips and links; bright green (#22C55E) for positive / healthy, red (#EF4444) for negative / risk, amber for warnings.
   - Clean sans font (Inter), compact dense spacing, small muted gray labels, bold white numbers.
-- [ ] 2. Layout shell on every page:
+- [x] 2. Layout shell on every page:
   - Top bar: horizontal nav tabs (Overview, Agents, Leaderboard, Founding, Tokens, API, MCP) with a purple active underline, and a wide rounded search bar on the right (search agents, tokens, addresses).
   - A row of colored pill chips under it (like GeckoTerminal's chain filters) for projects: All, Valid8, Tripwire, and future tokens, each with its own small colored icon.
   - A thin live-stats ticker line (agents indexed, scored, healthy %, $VLD8 burned, Tripwire scans) in muted text with bold values.

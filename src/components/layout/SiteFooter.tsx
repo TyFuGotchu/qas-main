@@ -24,22 +24,22 @@ export function SiteFooter({
   }
 
   return (
-    <footer className="mt-auto border-t border-white/[0.08] bg-[#07080C]">
+    <footer className="mt-auto border-t border-[var(--qs-border)] bg-[var(--qs-bg)]">
       <div className="mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:px-8 md:grid-cols-2">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--qs-muted)]">
             Quicksilver Algo
           </p>
           {showAffiliates ? (
             <p className="mt-3 text-[13px]">
-              <Link href="/affiliates" className="text-[#4c8dff] hover:underline">
+              <Link href="/affiliates" className="text-[var(--qs-accent-2)] hover:underline">
                 Affiliates
               </Link>
             </p>
           ) : null}
           {communityUrl ? (
             <p className="mt-3 text-[13px]">
-              <a href={communityUrl} className="text-[#4c8dff] hover:underline" rel="noopener noreferrer">
+              <a href={communityUrl} className="text-[var(--qs-accent-2)] hover:underline" rel="noopener noreferrer">
                 Community
               </a>
             </p>
@@ -51,7 +51,7 @@ export function SiteFooter({
                   key={link.href}
                   type="button"
                   onClick={() => void handleLogout()}
-                  className="flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]"
+                  className="flex h-6 items-center text-[13px] text-[var(--qs-muted)] transition-colors hover:text-[var(--qs-accent-2)]"
                 >
                   Logout
                 </button>
@@ -71,7 +71,7 @@ export function SiteFooter({
           </div>
         </div>
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--qs-muted)]">
             Legal
           </p>
           <div className="mt-3 space-y-1">
@@ -81,11 +81,11 @@ export function SiteFooter({
               </FooterLink>
             ))}
           </div>
-          <p className="mt-4 text-[11px] leading-5 text-[#9AA3B2]">{LEGAL_FOOTER}</p>
+          <p className="mt-4 text-[11px] leading-5 text-[var(--qs-muted)]">{LEGAL_FOOTER}</p>
         </div>
       </div>
       <div className="border-t border-white/[0.08] px-6 py-3.5 sm:px-8">
-        <p className="text-center font-mono text-[10px] tracking-wide text-[#9AA3B2]">
+        <p className="text-center font-mono text-[10px] tracking-wide text-[var(--qs-muted)]">
           © {year} Quicksilver Algo Systems · quicksilveralgo.com
         </p>
       </div>
@@ -103,7 +103,7 @@ function FooterLink({
   external?: boolean;
 }) {
   const className =
-    "flex h-6 items-center text-[13px] text-[#9AA3B2] transition-colors hover:text-[#7FE7DC]";
+    "flex h-6 items-center text-[13px] text-[var(--qs-muted)] transition-colors hover:text-[var(--qs-accent-2)]";
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>

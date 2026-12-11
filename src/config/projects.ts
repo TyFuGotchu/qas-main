@@ -17,6 +17,8 @@ export interface ProjectConfig {
   description: string;
   tools: string[];
   links: ProjectLink[];
+  /** Chip and token-page accent. A new project sets this with the rest of the entry. */
+  accent: string;
 }
 
 /**
@@ -39,6 +41,7 @@ export function getProjects(): ProjectConfig[] {
         { label: "X", href: "https://x.com/tripwirescanner" },
         { label: "Basescan", href: `https://basescan.org/token/${TRIPWIRE_CONTRACT}` },
       ],
+      accent: "#F59E0B",
     },
     {
       slug: "valid8",
@@ -51,6 +54,7 @@ export function getProjects(): ProjectConfig[] {
       description: "Public validator for ERC-8004 agents on Base: scores, badges, API and MCP.",
       tools: ["Valid8 validator"],
       links: [{ label: "X", href: "https://x.com/tyfugotchu" }],
+      accent: "#8B5CF6",
     },
   ];
 }
