@@ -44,7 +44,7 @@ function Detail({ label, value, href }: { label: string; value: string; href?: s
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-0.5 block break-all font-mono text-[11px] text-[#7FE7DC] hover:underline"
+          className="mt-0.5 block break-all font-mono text-[11px] text-[#A78BFA] hover:underline"
         >
           {value}
         </a>
@@ -120,7 +120,7 @@ export function ClaimPanel({ wallet }: { wallet: TripwireWalletState }) {
         TradeLocker account email you submit, and support verifies the wallet before enabling it.
       </p>
 
-      <div className="mt-4 rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
+      <div className="mt-4 rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="font-mono text-[11px] text-[#E8EEF6]">
             {wallet.isConnected
@@ -129,7 +129,7 @@ export function ClaimPanel({ wallet }: { wallet: TripwireWalletState }) {
           </p>
           <p
             className={`font-mono text-[9px] uppercase tracking-[0.14em] ${
-              thresholdMet ? "text-[#34D399]" : "text-[#FBBF24]"
+              thresholdMet ? "text-[#22C55E]" : "text-[#FBBF24]"
             }`}
           >
             {wallet.isConnected
@@ -141,16 +141,16 @@ export function ClaimPanel({ wallet }: { wallet: TripwireWalletState }) {
               : "Threshold 1,000,000"}
           </p>
         </div>
-        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1A2130]">
+        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
           <div
-            className={`h-full rounded-full ${thresholdMet ? "bg-[#34D399]" : "bg-[#7FE7DC]"}`}
+            className={`h-full rounded-full ${thresholdMet ? "bg-[#22C55E]" : "bg-[#A78BFA]"}`}
             style={{ width: `${wallet.isConnected ? progress : 0}%` }}
           />
         </div>
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
+        <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
           <p className={LABEL}>Claim details</p>
           <div className="mt-3 space-y-3">
             <Detail
@@ -205,7 +205,7 @@ export function ClaimPanel({ wallet }: { wallet: TripwireWalletState }) {
               autoComplete="off"
             />
             {!txValid ? (
-              <p className="mt-1 text-[10px] text-[#F87171]">
+              <p className="mt-1 text-[10px] text-[#EF4444]">
                 A transaction hash is 0x followed by 64 hex characters.
               </p>
             ) : null}

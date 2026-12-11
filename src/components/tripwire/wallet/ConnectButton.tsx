@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useAppKit } from "@reown/appkit/react";
 import { useConnect, useConnection, useDisconnect } from "wagmi";
 import { shortAddress } from "@/lib/tripwire/validation";
+import { PRIMARY } from "../ui";
 import { appKitEnabled } from "./config";
 
-const BUTTON =
-  "inline-flex h-9 items-center gap-2 rounded-[6px] border border-[#7FE7DC]/30 bg-[#101820] px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#7FE7DC] transition-colors hover:border-[#7FE7DC]/60 disabled:cursor-not-allowed disabled:opacity-50";
+const BUTTON = PRIMARY;
 
 function ConnectedChip({ address, onDisconnect }: { address: string; onDisconnect: () => void }) {
   return (
@@ -17,7 +17,7 @@ function ConnectedChip({ address, onDisconnect }: { address: string; onDisconnec
       className={BUTTON}
       title={`${address} — click to disconnect`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden />
+      <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" aria-hidden />
       {shortAddress(address)}
     </button>
   );
@@ -64,7 +64,7 @@ function InjectedConnect() {
         {isPending ? "Connecting…" : connector ? "Connect Base wallet" : "No wallet found"}
       </button>
       {error ? (
-        <span className="max-w-[220px] text-right text-[10px] leading-tight text-[#F87171]">
+        <span className="max-w-[220px] text-right text-[10px] leading-tight text-[#EF4444]">
           {error.message.split("\n")[0]}
         </span>
       ) : null}

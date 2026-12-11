@@ -35,10 +35,10 @@ export function Roadmap() {
         {ITEMS.map((item) => (
           <div
             key={item.title}
-            className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4"
+            className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4"
           >
             <div className="flex items-start justify-between gap-2">
-              <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-[#7FE7DC]">
+              <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-[#A78BFA]">
                 {item.title}
               </p>
               <span className="shrink-0 rounded-[3px] border border-white/[0.12] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#9AA3B2]">

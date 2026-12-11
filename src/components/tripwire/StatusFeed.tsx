@@ -11,10 +11,10 @@ const STATE_STYLES: Record<
 > = {
   armed: {
     label: "Armed",
-    dot: "bg-[#34D399]",
-    text: "text-[#34D399]",
-    border: "border-[#34D399]/30",
-    bg: "bg-[#34D399]/[0.06]",
+    dot: "bg-[#22C55E]",
+    text: "text-[#22C55E]",
+    border: "border-[#22C55E]/30",
+    bg: "bg-[#22C55E]/[0.06]",
   },
   caution: {
     label: "Caution",
@@ -112,8 +112,8 @@ export function StatusFeed() {
           </>
         ) : (
           <>
-            <div className="h-40 animate-pulse rounded-[10px] border border-white/[0.06] bg-[#070A0F]" />
-            <div className="h-40 animate-pulse rounded-[10px] border border-white/[0.06] bg-[#070A0F]" />
+            <div className="h-40 animate-pulse rounded-[10px] border border-white/[0.06] bg-[#0B0B14]" />
+            <div className="h-40 animate-pulse rounded-[10px] border border-white/[0.06] bg-[#0B0B14]" />
           </>
         )}
       </div>

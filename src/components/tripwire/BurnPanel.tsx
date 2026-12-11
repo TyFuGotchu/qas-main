@@ -182,7 +182,7 @@ export function BurnPanel({ wallet }: { wallet: TripwireWalletState }) {
       </button>
 
       <div className="mt-4">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1A2130]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
           <div className="h-full rounded-full bg-[#FB923C]" style={{ width: `${burnProgress}%` }} />
         </div>
         <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5B6472]">
@@ -195,14 +195,14 @@ export function BurnPanel({ wallet }: { wallet: TripwireWalletState }) {
           href={`https://basescan.org/tx/${hash}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#7FE7DC] hover:underline"
+          className="mt-3 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#A78BFA] hover:underline"
         >
           Tx {shortTx(hash)}
         </a>
       ) : null}
 
-      {note ? <p className="mt-2 text-[11px] leading-relaxed text-[#7FE7DC]">{note}</p> : null}
-      {error ? <p className="mt-2 text-[11px] leading-relaxed text-[#F87171]">{error}</p> : null}
+      {note ? <p className="mt-2 text-[11px] leading-relaxed text-[#A78BFA]">{note}</p> : null}
+      {error ? <p className="mt-2 text-[11px] leading-relaxed text-[#EF4444]">{error}</p> : null}
 
       <p className="mt-3 font-mono text-[9px] leading-relaxed tracking-[0.1em] text-[#5B6472]">
         10,000 $TRIPWIRE burned earns Supply Reaper. Burns do not break a no-sell pledge.

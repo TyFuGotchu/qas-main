@@ -90,7 +90,7 @@ export function WeeklyDrop({ wallet }: { wallet: TripwireWalletState }) {
       </div>
 
       {!unlocked ? (
-        <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#070A0F] p-4">
+        <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBBF24]">
             Drop locked
           </p>
@@ -110,9 +110,9 @@ export function WeeklyDrop({ wallet }: { wallet: TripwireWalletState }) {
             {notes.map((note) => (
               <div
                 key={note.title}
-                className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4"
+                className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A78BFA]">
                   {note.title}
                 </p>
                 <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">{note.body}</p>

@@ -26,8 +26,8 @@ export function Overview() {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {LAYERS.map((layer) => (
-          <div key={layer.title} className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC]">
+          <div key={layer.title} className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A78BFA]">
               {layer.title}
             </p>
             <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">{layer.body}</p>

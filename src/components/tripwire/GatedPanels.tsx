@@ -10,7 +10,7 @@ import type { TripwireWalletState } from "./types";
 
 function LockedNotice({ tierName }: { tierName: string }) {
   return (
-    <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#070A0F] p-4">
+    <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#0B0B14] p-4">
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBBF24]">Rank locked</p>
       <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
         Hold {SIGNAL_DESK_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 6) to unlock. Current
@@ -23,7 +23,7 @@ function LockedNotice({ tierName }: { tierName: string }) {
 function SignalRowItem({ signal }: { signal: SignalRow }) {
   const isBuy = signal.direction === "BUY";
   return (
-    <li className="rounded-[6px] border border-white/[0.05] bg-[#070A0F] px-3 py-2">
+    <li className="rounded-[6px] border border-white/[0.05] bg-[#0B0B14] px-3 py-2">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E8EEF6]">
           {signal.asset}
@@ -31,8 +31,8 @@ function SignalRowItem({ signal }: { signal: SignalRow }) {
         <span
           className={`rounded-[4px] border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] ${
             isBuy
-              ? "border-[#34D399]/30 text-[#34D399]"
-              : "border-[#F87171]/30 text-[#F87171]"
+              ? "border-[#22C55E]/30 text-[#22C55E]"
+              : "border-[#EF4444]/30 text-[#EF4444]"
           }`}
         >
           {signal.direction}
@@ -135,7 +135,7 @@ export function GatedPanels({
           <LockedNotice tierName={`Tier ${wallet.tier.rank} · ${wallet.tier.name}`} />
         ) : scan ? (
           <div className="mt-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7FE7DC]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#A78BFA]">
               {scan.metrics.symbol ?? "Token"} · {scan.score}/100
             </p>
             <dl className="mt-2 space-y-1">

@@ -41,7 +41,7 @@ function PresetCard({ preset }: { preset: PresetTemplate }) {
   }
 
   return (
-    <div className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
+    <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
       <div className="flex items-baseline justify-between gap-2">
         <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[#F3F5F7]">
           {preset.instrument}
@@ -182,7 +182,7 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
       </p>
 
       {!unlocked ? (
-        <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#070A0F] p-4">
+        <div className="mt-4 rounded-[8px] border border-white/[0.06] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FBBF24]">
             Vault locked
           </p>
@@ -198,7 +198,7 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
           Verifying holder access…
         </p>
       ) : error ? (
-        <p className="mt-4 text-[12px] leading-relaxed text-[#F87171]">{error}</p>
+        <p className="mt-4 text-[12px] leading-relaxed text-[#EF4444]">{error}</p>
       ) : presets.length > 0 ? (
         <>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

@@ -15,22 +15,22 @@ import { CHIP, INPUT, LABEL, LEVEL_COLORS, PANEL, PRIMARY, SECONDARY } from "./u
 import type { TripwireWalletState } from "./types";
 
 const FLAG_COLORS: Record<RiskFlag["severity"], string> = {
-  critical: "#F87171",
+  critical: "#EF4444",
   high: "#FB923C",
   medium: "#FBBF24",
   low: "#93C5FD",
-  good: "#34D399",
+  good: "#22C55E",
 };
 
 function ScoreDial({ score, level }: { score: number; level: ScanResult["level"] }) {
-  const color = LEVEL_COLORS[level] ?? "#7FE7DC";
+  const color = LEVEL_COLORS[level] ?? "#A78BFA";
   const circumference = 2 * Math.PI * 46;
   const dash = (Math.min(100, Math.max(0, score)) / 100) * circumference;
 
   return (
     <div className="relative h-32 w-32 shrink-0">
       <svg viewBox="0 0 120 120" className="h-full w-full" role="img" aria-label={`Risk score ${score}`}>
-        <circle cx="60" cy="60" r="46" fill="none" stroke="#1A2130" strokeWidth="9" />
+        <circle cx="60" cy="60" r="46" fill="none" stroke="#1C1C2A" strokeWidth="9" />
         <circle
           cx="60"
           cy="60"
@@ -65,7 +65,7 @@ function Metric({
   tone?: string;
 }) {
   return (
-    <div className="rounded-[8px] border border-white/[0.06] bg-[#070A0F] px-3 py-2">
+    <div className="rounded-[8px] border border-white/[0.06] bg-[#0B0B14] px-3 py-2">
       <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5B6472]">{label}</p>
       <p className={`mt-1 truncate font-mono text-[11px] ${tone ?? "text-[#E8EEF6]"}`} title={value}>
         {value}
@@ -75,7 +75,7 @@ function Metric({
 }
 
 function ScanReport({ scan }: { scan: ScanResult }) {
-  const levelColor = LEVEL_COLORS[scan.level] ?? "#7FE7DC";
+  const levelColor = LEVEL_COLORS[scan.level] ?? "#A78BFA";
   const metrics = scan.metrics;
 
   const lpIsV4 = metrics.lpVenue === "uniswap-v4";
@@ -157,7 +157,7 @@ function ScanReport({ scan }: { scan: ScanResult }) {
         />
       </div>
 
-      <div className="mt-5 rounded-[8px] border border-white/[0.06] bg-[#070A0F] px-3 py-3">
+      <div className="mt-5 rounded-[8px] border border-white/[0.06] bg-[#0B0B14] px-3 py-3">
         <p className={LABEL}>Tax &amp; fees</p>
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#C9C2D6]">
@@ -181,7 +181,7 @@ function ScanReport({ scan }: { scan: ScanResult }) {
         </p>
       </div>
 
-      <div className="mt-3 rounded-[8px] border border-white/[0.06] bg-[#070A0F] px-3 py-3">
+      <div className="mt-3 rounded-[8px] border border-white/[0.06] bg-[#0B0B14] px-3 py-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <p className={LABEL}>Liquidity &amp; pool</p>
           <span
@@ -206,7 +206,7 @@ function ScanReport({ scan }: { scan: ScanResult }) {
             href={TRIPWIRE_BASESCAN_HOLDERS_URL(scan.address)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC] hover:underline"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A78BFA] hover:underline"
           >
             BaseScan Token &amp; Holders ↗
           </a>
@@ -214,7 +214,7 @@ function ScanReport({ scan }: { scan: ScanResult }) {
             href={TRIPWIRE_DEXSCREENER_POOL_URL(scan.address)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC] hover:underline"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A78BFA] hover:underline"
           >
             DEX Screener Live Pool ↗
           </a>
@@ -227,7 +227,7 @@ function ScanReport({ scan }: { scan: ScanResult }) {
           {scan.flags.map((flag) => (
             <li
               key={flag.key}
-              className="flex items-start gap-2 rounded-[6px] border border-white/[0.05] bg-[#070A0F] px-3 py-2"
+              className="flex items-start gap-2 rounded-[6px] border border-white/[0.05] bg-[#0B0B14] px-3 py-2"
             >
               <span
                 className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full"
@@ -263,7 +263,7 @@ function ScanReport({ scan }: { scan: ScanResult }) {
           href={`${TRIPWIRE_BASESCAN_TOKEN_URL.replace(/\/token\/.*$/, "")}/token/${scan.address}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7FE7DC] hover:underline"
+          className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A78BFA] hover:underline"
         >
           Open contract on BaseScan
         </a>
@@ -346,7 +346,7 @@ export function Scanner({
         gate, not a forecast.
       </p>
 
-      {error ? <p className="mt-3 text-sm text-[#F87171]">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm text-[#EF4444]">{error}</p> : null}
 
       {scan ? <ScanReport scan={scan} /> : null}
     </section>

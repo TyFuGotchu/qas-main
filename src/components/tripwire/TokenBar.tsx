@@ -25,7 +25,7 @@ function Stat({
   tone?: string;
 }) {
   return (
-    <div className="rounded-[8px] border border-white/[0.06] bg-[#070A0F] px-3 py-2.5">
+    <div className="rounded-[8px] border border-white/[0.06] bg-[#0B0B14] px-3 py-2.5">
       <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5B6472]">{label}</p>
       <p className={`mt-1 truncate font-mono text-sm ${tone ?? "text-[#E8EEF6]"}`}>{value}</p>
     </div>
@@ -65,14 +65,14 @@ export function TokenBar() {
 
   const change = market?.priceChange24h ?? null;
   const changeTone =
-    change === null ? "text-[#E8EEF6]" : change >= 0 ? "text-[#34D399]" : "text-[#F87171]";
+    change === null ? "text-[#E8EEF6]" : change >= 0 ? "text-[#22C55E]" : "text-[#EF4444]";
 
   return (
     <section className={`${PANEL} p-5 sm:p-6`}>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[4px] border border-[#7FE7DC]/30 bg-[#7FE7DC]/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7FE7DC]">
+            <span className="rounded-[4px] border border-[#A78BFA]/30 bg-[#A78BFA]/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A78BFA]">
               Tripwire Terminal
             </span>
             <span className={CHIP}>Base · chain {TRIPWIRE_CHAIN_ID}</span>
@@ -81,7 +81,7 @@ export function TokenBar() {
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#F3F5F7]">$TRIPWIRE</h2>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <code className="break-all rounded-[6px] border border-white/[0.08] bg-[#070A0F] px-2 py-1 font-mono text-[11px] text-[#C9C2D6]">
+            <code className="break-all rounded-[6px] border border-white/[0.08] bg-[#0B0B14] px-2 py-1 font-mono text-[11px] text-[#C9C2D6]">
               {TRIPWIRE_TOKEN_ADDRESS}
             </code>
             <CopyContractButton value={TRIPWIRE_TOKEN_ADDRESS} />

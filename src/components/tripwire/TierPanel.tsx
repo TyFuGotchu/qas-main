@@ -9,16 +9,16 @@ import { LABEL, PANEL, PRIMARY, SECONDARY } from "./ui";
 import type { TripwireWalletState } from "./types";
 
 const STATUS_STYLES: Record<string, string> = {
-  ACTIVE: "border-[#7FE7DC]/30 text-[#7FE7DC]",
-  COMPLETED: "border-[#34D399]/30 text-[#34D399]",
-  BROKEN: "border-[#F87171]/30 text-[#F87171]",
+  ACTIVE: "border-[#A78BFA]/30 text-[#A78BFA]",
+  COMPLETED: "border-[#22C55E]/30 text-[#22C55E]",
+  BROKEN: "border-[#EF4444]/30 text-[#EF4444]",
 };
 
 function PledgeRow({ pledge }: { pledge: PledgeView }) {
   const tone = STATUS_STYLES[pledge.status] ?? "border-white/[0.1] text-[#9AA3B2]";
 
   return (
-    <li className="flex items-center justify-between gap-3 rounded-[6px] border border-white/[0.05] bg-[#070A0F] px-3 py-2">
+    <li className="flex items-center justify-between gap-3 rounded-[6px] border border-white/[0.05] bg-[#0B0B14] px-3 py-2">
       <div className="min-w-0">
         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E8EEF6]">
           {pledge.durationDays}-day no-sell
@@ -114,7 +114,7 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
             {tier.rank > 0 ? `Tier ${tier.rank} · ${tier.name}` : "Unranked · Public Recon"}
           </h2>
         </div>
-        <span className="rounded-[4px] border border-[#7FE7DC]/30 bg-[#7FE7DC]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7FE7DC]">
+        <span className="rounded-[4px] border border-[#A78BFA]/30 bg-[#A78BFA]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#A78BFA]">
           {tier.rank > 0 ? `Tier ${tier.rank} / 15` : "Tier 0 / 15"}
         </span>
       </div>
@@ -124,9 +124,9 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
       </p>
 
       <div className="mt-3">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1A2130]">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
           <div
-            className="h-full rounded-full bg-[#7FE7DC] transition-all"
+            className="h-full rounded-full bg-[#A78BFA] transition-all"
             style={{ width: `${ladderProgress}%` }}
           />
         </div>
@@ -153,21 +153,21 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
               <div
                 className={`flex items-center justify-between gap-3 rounded-[6px] border px-3 py-1.5 ${
                   isCurrent
-                    ? "border-[#7FE7DC]/30 bg-[#7FE7DC]/[0.06]"
-                    : "border-white/[0.05] bg-[#070A0F]"
+                    ? "border-[#A78BFA]/30 bg-[#A78BFA]/[0.06]"
+                    : "border-white/[0.05] bg-[#0B0B14]"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <span
                     className={`w-6 shrink-0 font-mono text-[9px] tabular-nums ${
-                      isCurrent ? "text-[#7FE7DC]" : "text-[#5B6472]"
+                      isCurrent ? "text-[#A78BFA]" : "text-[#5B6472]"
                     }`}
                   >
                     {String(entry.rank).padStart(2, "0")}
                   </span>
                   <span
                     className={`truncate font-mono text-[10px] uppercase tracking-[0.12em] ${
-                      isCurrent ? "text-[#7FE7DC]" : unlocked ? "text-[#9AA3B2]" : "text-[#5B6472]"
+                      isCurrent ? "text-[#A78BFA]" : unlocked ? "text-[#9AA3B2]" : "text-[#5B6472]"
                     }`}
                   >
                     {entry.name}
@@ -190,11 +190,11 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
 
         {active ? (
           <div className="mt-3">
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1A2130]">
-              <div className="h-full rounded-full bg-[#7FE7DC]" style={{ width: `${progress}%` }} />
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
+              <div className="h-full rounded-full bg-[#A78BFA]" style={{ width: `${progress}%` }} />
             </div>
             <div className="mt-1.5 flex items-center justify-between">
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#7FE7DC]">
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#A78BFA]">
                 {active.durationDays}-day pledge
               </span>
               <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5B6472]">
@@ -232,8 +232,8 @@ export function TierPanel({ wallet }: { wallet: TripwireWalletState }) {
           </p>
         ) : null}
 
-        {note ? <p className="mt-2 text-[11px] leading-relaxed text-[#7FE7DC]">{note}</p> : null}
-        {error ? <p className="mt-2 text-[11px] leading-relaxed text-[#F87171]">{error}</p> : null}
+        {note ? <p className="mt-2 text-[11px] leading-relaxed text-[#A78BFA]">{note}</p> : null}
+        {error ? <p className="mt-2 text-[11px] leading-relaxed text-[#EF4444]">{error}</p> : null}
         {wallet.snapshotError ? (
           <p className="mt-2 text-[10px] leading-relaxed text-[#FBBF24]">{wallet.snapshotError}</p>
         ) : null}

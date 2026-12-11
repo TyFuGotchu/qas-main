@@ -9,7 +9,7 @@ export function PlatformDisclosure() {
       </h2>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
+        <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBBF24]">
             Desktop only
           </p>
@@ -18,7 +18,7 @@ export function PlatformDisclosure() {
             Web.
           </p>
         </div>
-        <div className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
+        <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBBF24]">
             You supervise
           </p>
@@ -27,7 +27,7 @@ export function PlatformDisclosure() {
             stopping it. Never leave it unattended on an account you cannot monitor.
           </p>
         </div>
-        <div className="rounded-[10px] border border-white/[0.08] bg-[#070A0F] p-4">
+        <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBBF24]">
             Utility token
           </p>

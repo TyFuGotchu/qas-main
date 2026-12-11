@@ -46,9 +46,9 @@ export function RankProgress({ wallet }: { wallet: TripwireWalletState }) {
             </p>
           </div>
 
-          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1A2130]">
+          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
             <div
-              className="h-full rounded-full bg-[#7FE7DC] transition-all"
+              className="h-full rounded-full bg-[#A78BFA] transition-all"
               style={{ width: `${wallet.isConnected ? ladderPct : 0}%` }}
             />
           </div>
@@ -58,14 +58,14 @@ export function RankProgress({ wallet }: { wallet: TripwireWalletState }) {
               : "Top of the ladder — Obsidian Sovereign"}
           </p>
 
-          <div className="mt-3 rounded-[6px] border border-white/[0.05] bg-[#070A0F] px-3 py-2">
+          <div className="mt-3 rounded-[6px] border border-white/[0.05] bg-[#0B0B14] px-3 py-2">
             <div className="flex items-baseline justify-between gap-2">
               <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#7A8494]">
                 Quant Protocol · Tier 13
               </p>
               <p
                 className={`font-mono text-[9px] uppercase tracking-[0.12em] ${
-                  tier.quant.unlocked ? "text-[#34D399]" : "text-[#FBBF24]"
+                  tier.quant.unlocked ? "text-[#22C55E]" : "text-[#FBBF24]"
                 }`}
               >
                 {tier.quant.unlocked
@@ -73,9 +73,9 @@ export function RankProgress({ wallet }: { wallet: TripwireWalletState }) {
                   : `${formatTokenAmount(tier.quant.tokensAway)} to 1,000,000`}
               </p>
             </div>
-            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#1A2130]">
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
               <div
-                className={`h-full rounded-full ${tier.quant.unlocked ? "bg-[#34D399]" : "bg-[#7FE7DC]"}`}
+                className={`h-full rounded-full ${tier.quant.unlocked ? "bg-[#22C55E]" : "bg-[#A78BFA]"}`}
                 style={{ width: `${wallet.isConnected ? quantPct : 0}%` }}
               />
             </div>

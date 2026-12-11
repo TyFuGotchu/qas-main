@@ -34,7 +34,7 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
   }
 
   return (
-    <section className="rounded-[16px] border border-white/[0.1] bg-[#0B0D12] p-5 sm:p-6">
+    <section className="rounded-[16px] border border-white/[0.1] bg-[#14141F] p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className={LABEL}>Verified holder rank card</p>
@@ -47,7 +47,7 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
         </span>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-[12px] border border-[#7FE7DC]/20 bg-[#05070B]">
+      <div className="mt-4 overflow-hidden rounded-[12px] border border-[#A78BFA]/20 bg-[#0B0B14]">
         <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-2">
           <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#7A8494]">
             Tripwire Terminal
@@ -66,7 +66,7 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
               <p className="mt-1 text-3xl font-semibold tracking-tight text-[#F3F5F7]">
                 {tier.rank > 0 ? `TIER ${String(tier.rank).padStart(2, "0")}` : "UNRANKED"}
               </p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#7FE7DC]">
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A78BFA]">
                 {tier.name}
               </p>
             </div>
@@ -97,7 +97,7 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
                 ? earnedNames.map((name) => (
                   <span
                     key={name}
-                    className="rounded-[4px] border border-[#7FE7DC]/25 bg-[#7FE7DC]/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#7FE7DC]"
+                    className="rounded-[4px] border border-[#A78BFA]/25 bg-[#A78BFA]/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#A78BFA]"
                   >
                     {name}
                   </span>

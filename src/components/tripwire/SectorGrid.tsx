@@ -305,7 +305,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                 {" "}/ {formatCompact(GRID_BURN_CAP_TOKENS)}
               </span>
             </p>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1A2130]">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C2A]">
               <div
                 className="h-full rounded-full bg-[#F5C451]"
                 style={{ width: `${supplyPct}%` }}
@@ -332,7 +332,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                 : "Connect a wallet to play"}
             </p>
             {grid?.burnCapReached ? (
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#F87171]">
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#EF4444]">
                 Burns paused — cap reached
               </p>
             ) : null}
@@ -394,8 +394,8 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                             RING_TILE[ring]
                           } ${
                             isSelected
-                              ? "ring-1 ring-[#7FE7DC] ring-offset-1 ring-offset-[#05070B]"
-                              : "hover:border-[#7FE7DC]/40"
+                              ? "ring-1 ring-[#A78BFA] ring-offset-1 ring-offset-[#0B0B14]"
+                              : "hover:border-[#A78BFA]/40"
                           }`}
                         >
                           {ring === "core" ? (
@@ -409,7 +409,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                             {tile?.mined ? (
                               <span
                                 title="Mine armed"
-                                className="font-mono text-[8px] leading-none text-[#F87171]"
+                                className="font-mono text-[8px] leading-none text-[#EF4444]"
                               >
                                 ▲
                               </span>
@@ -425,7 +425,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                           </span>
 
                           {isMine ? (
-                            <span className="absolute bottom-0.5 right-1 h-1 w-1 rounded-full bg-[#7FE7DC]" />
+                            <span className="absolute bottom-0.5 right-1 h-1 w-1 rounded-full bg-[#A78BFA]" />
                           ) : null}
                         </button>
                       );
@@ -499,7 +499,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                   </div>
                   <div>
                     <dt className="text-[#5B6472]">Mine</dt>
-                    <dd className={selectedTile.mined ? "text-[#F87171]" : "text-[#E8EEF6]"}>
+                    <dd className={selectedTile.mined ? "text-[#EF4444]" : "text-[#E8EEF6]"}>
                       {selectedTile.mined ? "Armed · +1,500 to flip" : "None"}
                     </dd>
                   </div>
@@ -513,8 +513,8 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                   <p
                     className={`mt-3 rounded-[6px] border px-3 py-2 font-mono text-[9px] leading-relaxed tracking-[0.06em] ${
                       grid?.wallet?.ownsInnerRing
-                        ? "border-[#34D399]/25 bg-[#34D399]/[0.05] text-[#34D399]"
-                        : "border-[#F87171]/25 bg-[#F87171]/[0.05] text-[#F87171]"
+                        ? "border-[#22C55E]/25 bg-[#22C55E]/[0.05] text-[#22C55E]"
+                        : "border-[#EF4444]/25 bg-[#EF4444]/[0.05] text-[#EF4444]"
                     }`}
                   >
                     {grid?.wallet?.ownsInnerRing
@@ -534,8 +534,8 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                         disabled={!enabled}
                         className={`inline-flex h-8 items-center rounded-[4px] border px-2.5 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
                           action === kind
-                            ? "border-[#7FE7DC]/50 bg-[#101820] text-[#7FE7DC]"
-                            : "border-white/[0.12] text-[#9AA3B2] hover:border-[#7FE7DC]/40"
+                            ? "border-[#A78BFA]/50 bg-[#101820] text-[#A78BFA]"
+                            : "border-white/[0.12] text-[#9AA3B2] hover:border-[#A78BFA]/40"
                         } disabled:cursor-not-allowed disabled:opacity-35`}
                       >
                         {ACTION_LABEL[kind]}
@@ -544,7 +544,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                   })}
                 </div>
 
-                <div className="mt-3 rounded-[6px] border border-white/[0.08] bg-[#070A0F] px-3 py-2">
+                <div className="mt-3 rounded-[6px] border border-white/[0.08] bg-[#0B0B14] px-3 py-2">
                   <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5B6472]">
                     Required burn
                   </p>
@@ -584,16 +584,16 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
                     href={`https://basescan.org/tx/${hash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 block font-mono text-[9px] uppercase tracking-[0.12em] text-[#7FE7DC] hover:underline"
+                    className="mt-2 block font-mono text-[9px] uppercase tracking-[0.12em] text-[#A78BFA] hover:underline"
                   >
                     View burn on Basescan
                   </a>
                 ) : null}
 
                 {note ? (
-                  <p className="mt-2 text-[11px] leading-relaxed text-[#7FE7DC]">{note}</p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#A78BFA]">{note}</p>
                 ) : null}
-                {error ? <p className="mt-2 text-[11px] leading-relaxed text-[#F87171]">{error}</p> : null}
+                {error ? <p className="mt-2 text-[11px] leading-relaxed text-[#EF4444]">{error}</p> : null}
               </div>
             )}
           </div>
@@ -613,7 +613,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
               grid.actions.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-2 py-1.5">
                   <span className="truncate font-mono text-[10px] text-[#C9C2D6]">
-                    <span className="text-[#7FE7DC]">{shortAddress(entry.wallet, 3)}</span>{" "}
+                    <span className="text-[#A78BFA]">{shortAddress(entry.wallet, 3)}</span>{" "}
                     {entry.action} {entry.tileId}
                   </span>
                   <span className="shrink-0 font-mono text-[10px] text-[#7A8494]">
@@ -660,8 +660,8 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
         </div>
       </div>
 
-      <div className="rounded-[12px] border border-[#7FE7DC]/20 bg-[#7FE7DC]/[0.03] px-4 py-3">
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7FE7DC]">
+      <div className="rounded-[12px] border border-[#A78BFA]/20 bg-[#A78BFA]/[0.03] px-4 py-3">
+        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#A78BFA]">
           Reward · software utility only
         </p>
         <p className="mt-1 text-[11px] leading-relaxed text-[#C9C2D6]">{GRID_REWARD_COPY}</p>
@@ -675,7 +675,7 @@ export function SectorGrid({ wallet }: { wallet: TripwireWalletState }) {
       </div>
 
       {gridError ? (
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F87171]">
+        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#EF4444]">
           {gridError}
         </p>
       ) : null}

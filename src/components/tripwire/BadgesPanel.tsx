@@ -37,21 +37,21 @@ export function BadgesPanel({ wallet }: { wallet: TripwireWalletState }) {
               key={key}
               className={`rounded-[10px] border px-4 py-3 ${
                 isEarned
-                  ? "border-[#7FE7DC]/30 bg-[#7FE7DC]/[0.05]"
-                  : "border-white/[0.06] bg-[#070A0F]"
+                  ? "border-[#A78BFA]/30 bg-[#A78BFA]/[0.05]"
+                  : "border-white/[0.06] bg-[#0B0B14]"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <p
                   className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-                    isEarned ? "text-[#7FE7DC]" : "text-[#5B6472]"
+                    isEarned ? "text-[#A78BFA]" : "text-[#5B6472]"
                   }`}
                 >
                   {definition.name}
                 </p>
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    isEarned ? "bg-[#34D399]" : "bg-[#3A4150]"
+                    isEarned ? "bg-[#22C55E]" : "bg-[#3A4150]"
                   }`}
                   aria-hidden
                 />
