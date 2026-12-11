@@ -32,7 +32,8 @@ function ipOf(request: Request): string {
 
 async function allow(key: string, perMinute: number): Promise<boolean> {
   const db = await database();
-  const now = Date.now();
+  // Postgres INTEGER is 32-bit. Unix seconds match the other Valid8 clocks.
+  const now = Math.floor(Date.now() / 1000);
   const row = await db.execute({
     sql: "SELECT tokens, updated_at FROM rate_buckets WHERE bucket_key = ?",
     args: [key],
@@ -40,7 +41,7 @@ async function allow(key: string, perMinute: number): Promise<boolean> {
   const prev = row.rows[0];
   let tokens = perMinute;
   if (prev) {
-    const elapsed = (now - Number(prev.updated_at)) / 60_000;
+    const elapsed = (now - Number(prev.updated_at)) / 60;
     tokens = Math.min(perMinute, Number(prev.tokens) + elapsed * perMinute);
   }
   if (tokens < 1) return false;
