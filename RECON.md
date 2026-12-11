@@ -149,3 +149,72 @@ The rebuild replaces this with one sidebar from `src/config/nav.ts` on every pag
 ## Workspace choice (for DECISIONS.md)
 
 The site is already Next.js. Rule 0A.1.4 says build inside it and do not move existing files. `apps/web` will not be a second copy of the site. The existing app stays at the repo root. `packages/core`, `apps/worker`, and `contracts` are added beside it. A pnpm workspace will include the root package plus those folders. URLs do not change except where section 13 explicitly removes or hides a page.
+
+## Fix pass, Dec 11, 2026
+
+Read-only audit before the fix pass. Branch `valid8-fixes` is cut from deployed `main` at `a2ca7b8`. Nothing in this pass is pushed.
+
+### (a) What changed since the Dec 10 build
+
+`git fetch` on Dec 11: `origin/main` is still `a2ca7b8` ("Record the Valid8 seed report and fix the protocol share."). Local `main` matches it. `git status` is clean. `git stash list` is empty. `git log origin/main..HEAD` is empty. No commit exists after the Thursday night deploy.
+
+Commits that are the deployed build (all authored `jaspe`, Thursday Dec 10, 2026, evening CT):
+
+| Commit | What |
+|---|---|
+| a2ca7b8 | Seed report and protocol-share denominator |
+| a827bf4 | Valid8 pages, shared sidebar, redirects |
+| 8bb89e3 | Worker, seed, site config |
+| e45744d | Validation registry contract |
+| 60113cf | Core library, rubric, tests |
+| 371a3ad | This file's original audit |
+
+No later hand edit is in git. The local `.env` (gitignored, values not recorded) defines only `DATABASE_URL`, `NEXT_PUBLIC_DROPX_CONTRACT`, and `NEXT_PUBLIC_DROPX_ESCROW_ADDRESS`. It does not define `TOKEN_ADDRESS` or `LAUNCH_AT`. Ignored local artifacts from the build (`data/`, `.next/`, `contracts/lib`) are not source edits.
+
+Unmerged local branches, still not brought in: `herofx-affiliate` at `bd7ec44` (local only), `feat/quicksilver-dropx` at `d4fde22` (DropX nav commit, not the DropX app, which is already on main via `7a6a286`).
+
+### (b) Route map at the start of this pass
+
+Human pages: `/`, `/pricing`, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/terms`, `/privacy`, `/refund`, `/support`, `/legal`, `/tripwire`, `/tripwire/how-to-spot-a-rug`, `/valid8` plus `/agents`, `/agents/[id]`, `/leaderboard`, `/founding`, `/methodology`, `/docs`, `/mcp`, `/token`, `/alerts`, `/holder/[wallet]`. SEO catch-all still serves `/tradelocker-trading-bot` and its three children, `/academy`, `/briefs` (noindex), `/glossary`, `/mentorship`, `/custom-bots`, `/faq`, `/about`.
+
+Machine routes: `/api/v1/*`, `/badge/:id.svg`, `/badge/:id.json`, `/evidence/:hash`, `/mcp`, `/.well-known/mcp.json`, `/feed.atom`, `/feed/agents/:id.atom`, `/api/v1/openapi.json`.
+
+Redirects in middleware: `/prop-firm-trading`, `/strategies`, `/markets` and subpaths 301 to `/`. `/affiliates` and `/dropx` (and subpaths) 302 to `/` unless the matching `FEATURE_*` env is the literal string `true`. Existing 410s stay. `/bot` and `/quant-protocol` still 301 to `/tradelocker-trading-bot`.
+
+`/valid8/waitlist` is not a page (the POST lives at `/api/v1/waitlist`). `/community` has no page. `/register` and `/forgot-password` exist.
+
+### (c) Sidebar and footer at the start of this pass
+
+One sidebar from `src/config/nav.ts` via `AppFrame` on public, dashboard, admin, and onboarding layouts. No desktop top nav. Mobile drawer from a slim bar.
+
+Order: logo to `/`. Projects: Home, Tripwire (`$TRIPWIRE`, live), Valid8 (`$VLD8`, `soon` until `TOKEN_ADDRESS` is non-empty, then `live`). Valid8 children always expanded on `/valid8` and also expanded elsewhere unless `localStorage` key `qs-nav-groups` sets `valid8` to false. Children: Overview, Agents, Leaderboard, Founding, Methodology, API docs, MCP, Token. Then one TradeLocker Bot group: Bot, Pricing, Whop member access. Academy. Community only if `COMMUNITY_URL` is set. Affiliates only if `FEATURE_AFFILIATES` is true. Bottom: Support, Legal links, account, X text links.
+
+Footer (`SiteFooter`): column "Quicksilver Algo" renders `FOOTER_NAV` (Home, Tripwire, Valid8, Academy, Support, Login) and then `FOOTER_MORE` (Pricing, Mentorship, Custom Bots, Briefs, Glossary, FAQ, About, Support). Support is listed twice. Legal column: Terms, Privacy, Refunds, Legal, plus `LEGAL_FOOTER` verbatim. Affiliates and Community footer links render only when their flags are set.
+
+### (d) Env var names (no values)
+
+Existing site, from `.env.example` and code: `DATABASE_URL`, `NEXTAUTH_SECRET`, `JWT_SECRET`, `WHOP_API_KEY`, `WHOP_WEBHOOK_SECRET`, `WHOP_QUANT_PRODUCT_IDS`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `ADMIN_EMAIL`, `RESEND_API_KEY`, `RESEND_KEY`, `RESEND_FROM_EMAIL`, `RESEND_SUPPORT_FROM`, `SUPPORT_EMAIL`, `RESEND_REPLY_TO`, `RESEND_WEBHOOK_SECRET`, `ONBOARDING_INTERNAL_SECRET`, `NEXT_PUBLIC_TRIPWIRE_CA`, `NEXT_PUBLIC_BURN_ADDRESS`, `NEXT_PUBLIC_BASE_CHAIN_ID`, `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`, `BASE_RPC_URL`, `BASESCAN_API_KEY`, `TWELVE_DATA_API_KEY`, `FINNHUB_API_KEY`, `NEXT_PUBLIC_DROPX_CONTRACT`, `NEXT_PUBLIC_DROPX_ESCROW_ADDRESS`, `NEXT_PUBLIC_BASE_RPC_URL`, `HEROFX_PARTNER_LINK`, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY`, `TRADELOCKER_API_BASE`, `TRADELOCKER_DEVELOPER_API_KEY`, `GOOGLE_SITE_VERIFICATION`, `TRADINGVIEW_WEBHOOK_SECRET`, `SIGNAL_SCAN_INTERVAL_MS`, `SIGNAL_QUOTE_INTERVAL_MS`, `SIGNAL_TTL_MS`, `ENABLE_LIVE_SIGNALS`.
+
+Valid8: `DB_URL`, `DB_AUTH_TOKEN`, `WORKER_MODE`, `WORKER_TICK_SECONDS`, `RPC_URLS`, `RPC_RPS`, `TOKEN_ADDRESS`, `NEXT_PUBLIC_TOKEN_ADDRESS`, `LAUNCH_AT`, `VALIDATOR_ADDRESS`, `WRITER_PRIVATE_KEY`, `OWNER_ADDRESS`, `COMPANION_ADDRESS`, `MIN_ETH`, `MAX_GAS_GWEI`, `BURN_PER_VALIDATION`, `BURN_PER_BULK_ITEM`, `BURN_SINK_ADDRESS`, `RANK_REQUIRES_HOLDING`, `OFFICIAL_MODE`, `X402_ENABLED`, `API_KEY_PEPPER`, `CONTACT_EMAIL`, `COMMUNITY_URL`, `FARCASTER_URL`, `FEATURE_AFFILIATES`, `FEATURE_DROPX`, `MINT_RESERVE_TOKEN`.
+
+### (e) LAUNCH_AT and TOKEN_ADDRESS defaults
+
+Code (`src/config/site.ts`): `TOKEN_ADDRESS` is `NEXT_PUBLIC_TOKEN_ADDRESS` or `TOKEN_ADDRESS`, default `""`. `LAUNCH_AT` is `process.env.LAUNCH_AT ?? ""`, so an unset env hides the founding window. `tokenLaunched()` is true whenever the address is non-empty. There is no minted-but-not-public state.
+
+`.env.example`: `TOKEN_ADDRESS=""` and `NEXT_PUBLIC_TOKEN_ADDRESS=""`. `LAUNCH_AT="2026-12-13T17:00:00Z"`. That example value matches the planned public launch. The code default does not. Production, per the live health check on the morning of Dec 11, has both unset (`token: "pre-token"`, founding copy says the window is hidden).
+
+The minted token address supplied for this pass is public: `0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2`. It is not in the repo yet. The companion contract is not deployed. This pass does not deploy it.
+
+### (f) Risks
+
+- Dead internal links in kept articles (`bot.ts`, `site.ts`) and in `ArticleView`, `pricing/page.tsx`, and `WhopCommunitySection` still point at `/strategies`, `/markets`, `/prop-firm-trading`, and `/affiliates`. Middleware sends those clicks home. Unrouted source (`strategies.ts`, `markets.ts`, `prop.ts`, `affiliates.ts`) still contains the same paths and is not served.
+- Tripwire still links `https://t.me/TripwireScannerBot` from `src/lib/tripwire.ts`, the tripwire page, the rug page, and `llms.txt`. The scanner itself must not be rewritten.
+- `LegalDraft` shows a visible "DRAFT FOR OWNER REVIEW" banner. Terms and privacy add a second "DRAFT - needs review" heading.
+- `tokenLaunched()` treats any set address as full token mode, including burn gating. A minted token before `LAUNCH_AT` would turn on burns and "live" badges. This pass has to split minted from public launch without sending a transaction.
+- Sidebar Valid8 children persist open via `localStorage`, so the submenu is expanded on every page after the first `/valid8` visit.
+- Footer lists Support in both `FOOTER_NAV` and `FOOTER_MORE`.
+- CSP `font-src 'self' data:` blocks `https://fonts.reown.com` used by the Tripwire wallet UI. Do not weaken other directives.
+- Login, register, and forgot-password metadata may still use the old share title. Confirm in the fix, do not invent a new product name.
+- Local `data/validation.db` may still hold the Dec 11 seed. Production stats are zero. Do not seed production and do not point the production database at the laptop file from this session.
+- Railway inlines some `process.env` reads at build time. Production `TOKEN_ADDRESS` and `LAUNCH_AT` have to be present for the deploy the owner runs. This session does not set them on Railway.
+- Prop-firm and affiliate sentences on kept pages stay. This pass lists them. It does not rewrite them, except where a sentence is only a hyperlink to a removed URL.
