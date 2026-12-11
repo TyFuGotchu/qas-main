@@ -17,4 +17,4 @@ What the site is now: Quicksilver Algo Systems. Valid8 ($VLD8) is a live health-
 - [x] 9. Server-render the indexable content (agent table, stats, token info) so crawlers see real text, not an empty loading shell.
 - [x] 10. Internal links: home to /valid8 and token pages, agent pages back to the index, footer links to all main sections.
 - [x] 11. Fast basics: image width and height set, lazy-load below-the-fold images, preload the Inter font.
-- [ ] 12. Commit, push to main, wait for the Railway deploy, then confirm /sitemap.xml and /robots.txt return 200 on the live site.
+- [x] 12. Commit, push to main, wait for the Railway deploy, then confirm /sitemap.xml and /robots.txt return 200 on the live site.
