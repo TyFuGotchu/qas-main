@@ -1,12 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #07080c;
-  --foreground: #f3f5f7;
+  --background: #07090c;
+  --foreground: #e6edf3;
+  --qs-bg: #07090c;
+  --qs-panel: #0d1117;
+  --qs-panel-2: #11161d;
+  --qs-border: #1b222c;
+  --qs-text: #e6edf3;
+  --qs-muted: #7d8590;
+  --qs-up: #22c55e;
+  --qs-down: #ef4444;
+  --qs-accent: #4c8dff;
   --desk: #07080c;
   --surface: #10141c;
   --elevated: #141a24;

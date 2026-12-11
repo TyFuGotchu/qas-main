@@ -6,7 +6,13 @@ import { useRouter } from "next/navigation";
 import { FOOTER_MORE, FOOTER_NAV, LEGAL_FOOTER, LEGAL_NAV } from "@/lib/site-ia";
 import { useSession } from "@/providers/SessionProvider";
 
-export function SiteFooter() {
+export function SiteFooter({
+  showAffiliates = false,
+  communityUrl = "",
+}: {
+  showAffiliates?: boolean;
+  communityUrl?: string;
+}) {
   const year = new Date().getFullYear();
   const { user, setUser } = useSession();
   const router = useRouter();
@@ -24,11 +30,20 @@ export function SiteFooter() {
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#9AA3B2]">
             Quicksilver Algo
           </p>
-          <p className="mt-3 text-[13px]">
-            <Link href="/affiliates" className="text-[#7FE7DC] hover:underline">
-              Earn 30% recurring as an affiliate
-            </Link>
-          </p>
+          {showAffiliates ? (
+            <p className="mt-3 text-[13px]">
+              <Link href="/affiliates" className="text-[#4c8dff] hover:underline">
+                Affiliates
+              </Link>
+            </p>
+          ) : null}
+          {communityUrl ? (
+            <p className="mt-3 text-[13px]">
+              <a href={communityUrl} className="text-[#4c8dff] hover:underline" rel="noopener noreferrer">
+                Community
+              </a>
+            </p>
+          ) : null}
           <div className="mt-3 space-y-1">
             {FOOTER_NAV.map((link) =>
               user && link.href === "/login" ? (
@@ -70,7 +85,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/[0.08] px-6 py-3.5 sm:px-8">
-        <p className="text-center font-mono text-[10px] tracking-wide text-[#9AA3B2]/70">
+        <p className="text-center font-mono text-[10px] tracking-wide text-[#9AA3B2]">
           © {year} Quicksilver Algo Systems · quicksilveralgo.com
         </p>
       </div>

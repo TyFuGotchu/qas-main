@@ -161,6 +161,40 @@ export async function middleware(request: NextRequest) {
 
   const session = await getSessionFromRequest(request);
 
+  const removedHub =
+    pathname === "/prop-firm-trading" ||
+    pathname.startsWith("/prop-firm-trading/") ||
+    pathname === "/prop-firms" ||
+    pathname.startsWith("/prop-firms/") ||
+    pathname === "/strategies" ||
+    pathname.startsWith("/strategies/") ||
+    pathname === "/markets" ||
+    pathname.startsWith("/markets/");
+  if (removedHub) {
+    return NextResponse.redirect(new URL("/", request.url), 301);
+  }
+
+  if (process.env.FEATURE_DROPX !== "true" && (pathname === "/dropx" || pathname.startsWith("/dropx/"))) {
+    return NextResponse.redirect(new URL("/", request.url), 302);
+  }
+
+  if (process.env.FEATURE_AFFILIATES !== "true" && (pathname === "/affiliates" || pathname.startsWith("/affiliates/"))) {
+    return NextResponse.redirect(new URL("/", request.url), 302);
+  }
+
+  if (
+    pathname.startsWith("/api/v1") ||
+    pathname === "/api/health" ||
+    pathname === "/mcp" ||
+    pathname.startsWith("/evidence") ||
+    pathname.startsWith("/.well-known") ||
+    pathname === "/feed.atom" ||
+    pathname.startsWith("/feed/") ||
+    pathname.startsWith("/badge")
+  ) {
+    return NextResponse.next();
+  }
+
   if (isRetiredPublicPath(pathname)) {
     return new NextResponse(RETIRED_HTML, {
       status: 410,

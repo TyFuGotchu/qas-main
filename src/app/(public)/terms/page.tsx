@@ -79,6 +79,15 @@ export default function TermsPage() {
         </Link>
         .
       </p>
+      <h2>DRAFT - needs review. Valid8</h2>
+      <p>
+        DRAFT - needs review. Valid8 scores are automated technical checks of
+        agent endpoints. They are not an audit, an endorsement, or a statement
+        about an agent owner. Quicksilver does not custody tokens. VLD8, when it
+        exists, is access, burn, and status only. A validation credit stored by
+        the site is an off-chain counter. It is not transferable and it is not
+        redeemable for cash.
+      </p>
     </LegalDraft>
   );
 }

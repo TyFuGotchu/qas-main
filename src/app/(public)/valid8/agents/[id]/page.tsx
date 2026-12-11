@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { DISCLAIMER } from "@/config/brand";
+import { TOKEN_ADDRESS, tokenLaunched } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { sparkline, ago, num } from "@/lib/valid8/format";
+import { getAgent, scoreHistory } from "@/lib/valid8/queries";
+import { RequestValidation } from "@/components/valid8/RequestValidation";
+
+export const dynamic = "force-dynamic";
+
+type Params = { id: string };
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const id = Number(params.id);
+  const agent = Number.isInteger(id) ? await getAgent(id) : null;
+  const title = agent ? `${agent.name || `Agent ${id}`} | Valid8` : "Agent | Valid8";
+  return pageMetadata({
+    title,
+    description: agent?.description || "Valid8 technical health check for an ERC-8004 agent on Base.",
+    path: `/valid8/agents/${params.id}`,
+  });
+}
+
+export default async function AgentProfile({ params }: { params: Params }) {
+  const id = Number(params.id);
+  if (!Number.isInteger(id) || id < 0) notFound();
+  const agent = await getAgent(id);
+  if (!agent) {
+    return (
+      <div>
+        <h1 className="text-[20px] font-semibold">Agent {id}</h1>
+        <p className="mt-2 text-[13px] text-[#7d8590]">This id is not in the local index yet.</p>
+      </div>
+    );
+  }
+  const history = await scoreHistory(id, 30);
+  const points = sparkline(history.map((point) => point.score), 280, 48);
+  const badge = `/badge/${id}.svg`;
+  const pageUrl = `/valid8/agents/${id}`;
+  return (
+    <article className="space-y-4">
+      <header>
+        <p className="font-mono text-[12px] tabular-nums text-[#7d8590]">#{agent.agent_id} {agent.uri_host ? `· ${agent.uri_host}` : ""}</p>
+        <h1 className="text-[20px] font-semibold">{agent.name || `Agent ${agent.agent_id}`}</h1>
+        {agent.description && <p className="mt-1 max-w-3xl text-[13px] text-[#7d8590]">{agent.description}</p>}
+      </header>
+      <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <Cell label="Score" value={num(agent.score)} />
+        <Cell label="Status" value={agent.status_label || "—"} />
+        <Cell label="Latency" value={agent.latency_ms == null ? "—" : `${agent.latency_ms} ms`} />
+        <Cell label="Uptime 7d" value={agent.uptime_7d == null ? "—" : `${num(agent.uptime_7d)}%`} />
+      </section>
+      <p className="text-[12px] text-[#7d8590]">Last checked {ago(agent.last_probed_at)}. This is not a live monitor. {agent.founding ? "Founding Validator." : ""}</p>
+      {points && (
+        <svg viewBox="0 0 280 48" className="h-12 w-full max-w-md" role="img" aria-label="Score history">
+          <polyline fill="none" stroke="#4c8dff" strokeWidth="1.5" points={points} />
+        </svg>
+      )}
+      <section className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+        <h2 className="font-medium">Registration</h2>
+        <p className="mt-1 break-all text-[#7d8590]">{agent.agent_uri || "—"}</p>
+        <p className="mt-1">Owner {agent.owner || "—"}</p>
+        <p className="mt-1">Protocols {agent.protocols || "—"} {agent.x402 ? "· x402 support declared" : ""}</p>
+        <p className="mt-1">Status file {agent.reg_status}</p>
+      </section>
+      <section className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+        <h2 className="font-medium">Embed</h2>
+        <img src={badge} alt="" width={140} height={20} className="mt-2" />
+        <pre className="mt-2 overflow-x-auto text-[12px] text-[#7d8590]">{`<a href="${pageUrl}"><img src="${badge}" alt="Valid8 score" /></a>`}</pre>
+        <pre className="mt-2 overflow-x-auto text-[12px] text-[#7d8590]">{`[![Valid8](${badge})](${pageUrl})`}</pre>
+        <p className="mt-2"><Link className="text-[#4c8dff]" href={`/badge/${id}/embed`}>Badge page</Link></p>
+        {agent.onchain_tx && (
+          <p className="mt-1"><a className="text-[#4c8dff]" href={`https://basescan.org/tx/${agent.onchain_tx}`}>On-chain record</a></p>
+        )}
+      </section>
+      <RequestValidation
+        agentId={id}
+        tokenLive={tokenLaunched()}
+        tokenAddress={TOKEN_ADDRESS}
+        sink={(process.env.BURN_SINK_ADDRESS || TOKEN_ADDRESS).trim()}
+        burnTokens={Number(process.env.BURN_PER_VALIDATION || 100)}
+      />
+      <p className="text-[12px] text-[#7d8590]">{DISCLAIMER}</p>
+    </article>
+  );
+}
+
+function Cell({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded border border-[#1b222c] bg-[#0d1117] px-3 py-2">
+      <p className="text-[11px] uppercase text-[#7d8590]">{label}</p>
+      <p className="font-mono text-[16px] tabular-nums">{value}</p>
+    </div>
+  );
+}

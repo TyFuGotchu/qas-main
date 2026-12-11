@@ -1,5 +1,4 @@
 export { ACCESS_CHECKOUT_URL, PREMIUM_PRICE as ACCESS_PRICE } from "@/lib/pricing-constants";
-import { WHOP_LINKS } from "@/lib/whop";
 
 export const SITE_POSITIONING =
   "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Quant Protocol is $199 per month on Whop.";
@@ -10,14 +9,11 @@ export const LEGAL_FOOTER =
   "Education and software only. Not financial advice. Trading carries substantial risk. Results are not guaranteed. Quicksilver is not a broker or prop firm.";
 
 export const PUBLIC_NAV = [
-  { href: "/tradelocker-trading-bot", label: "Trading Bot", external: false },
+  { href: "/", label: "Home", external: false },
   { href: "/tripwire", label: "Tripwire", external: false },
-  { href: "/prop-firm-trading", label: "Prop Firms", external: false },
-  { href: "/strategies", label: "Strategies", external: false },
-  { href: "/markets", label: "Markets", external: false },
+  { href: "/valid8", label: "Valid8", external: false },
   { href: "/academy", label: "Academy", external: false },
-  { href: "/affiliates", label: "Affiliates", external: false },
-  { href: WHOP_LINKS.store, label: "Community", external: true },
+  { href: "/support", label: "Support", external: false },
   { href: "/login", label: "Login", external: false },
 ] as const;
 

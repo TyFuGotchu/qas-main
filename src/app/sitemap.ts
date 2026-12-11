@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { seoPages } from "@/lib/seo/articles";
+import { routedSeoPages } from "@/lib/seo/articles";
 import { lastEdited } from "@/lib/seo/last-modified";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
@@ -68,12 +68,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.priority,
   }));
 
-  const articles: MetadataRoute.Sitemap = seoPages.filter((page) => !page.noindex).map((page) => ({
+  const valid8: MetadataRoute.Sitemap = [
+    "/valid8",
+    "/valid8/agents",
+    "/valid8/leaderboard",
+    "/valid8/founding",
+    "/valid8/methodology",
+    "/valid8/docs",
+    "/valid8/mcp",
+    "/valid8/token",
+  ].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date("2026-12-11"),
+    changeFrequency: "daily" as const,
+    priority: path === "/valid8" ? 0.9 : 0.7,
+  }));
+
+  const articles: MetadataRoute.Sitemap = routedSeoPages.filter((page) => !page.noindex).map((page) => ({
     url: `${SITE_URL}${page.path}`,
     lastModified: edited(page.sourceFile, page.updated),
     changeFrequency: page.minWords >= 1500 ? "weekly" : "monthly",
     priority: page.minWords >= 1500 ? 0.9 : 0.7,
   }));
 
-  return [...staticEntries, ...articles];
+  return [...staticEntries, ...valid8, ...articles];
 }

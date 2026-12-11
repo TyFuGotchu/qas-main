@@ -11,6 +11,21 @@ const securityHeaders = [
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
+  {
+    key: "Content-Security-Policy",
+    value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https: wss:",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "object-src 'none'",
+    ].join("; "),
+  },
 ];
 
 const nextConfig = {
@@ -19,7 +34,7 @@ const nextConfig = {
   },
   async redirects() {
     const bot = "/tradelocker-trading-bot";
-    const prop = "/prop-firm-trading";
+    const prop = "/";
     const moved = (source, destination) => ({
       source,
       destination,
@@ -47,6 +62,10 @@ const nextConfig = {
         source: "/webhooks/tradingview",
         destination: "/api/webhooks/tradingview",
       },
+      { source: "/badge/:id.svg", destination: "/api/badge/:id" },
+      { source: "/badge/:id.json", destination: "/api/badge/:id/json" },
+      { source: "/evidence/:hash.json", destination: "/evidence/:hash" },
+      { source: "/feed/agents/:id.atom", destination: "/feed/agents/:id" },
     ];
   },
   async headers() {

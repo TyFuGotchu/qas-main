@@ -1,4 +1,4 @@
-import { seoPages } from "@/lib/seo/articles";
+import { routedSeoPages } from "@/lib/seo/articles";
 import { WHOP_LINKS } from "@/lib/whop";
 
 const SITE = "https://quicksilveralgo.com";
@@ -14,7 +14,7 @@ export function GET() {
     `- ${SITE}/terms — Terms of service (draft)`,
     `- ${SITE}/privacy — Privacy policy`,
     `- ${SITE}/refund — Refund policy`,
-    ...seoPages
+    ...routedSeoPages
       .filter((page) => !page.noindex)
       .map((page) => `- ${SITE}${page.path} — ${page.keyword}. ${page.description}`),
   ].join("\n");
@@ -52,8 +52,9 @@ Program page: ${SITE}/affiliates
 ${pages}
 
 ## Removed on purpose
-These paths return 410 and are not products: /desk, /tournaments, /arsenal, /firms, /copy, /e8, /e8-execution-center, /guides (except the three prop URLs that 301 to /prop-firm-trading), /lessons, /learn, /solutions, /offers, /tools, /guarantee.
-These paths 301 once: /bot and /quant-protocol to /tradelocker-trading-bot; /prop-firm, /launch, and /challenge-kit to /prop-firm-trading.
+These paths return 410 and are not products: /desk, /tournaments, /arsenal, /firms, /copy, /e8, /e8-execution-center, /guides, /lessons, /learn, /solutions, /offers, /tools, /guarantee.
+These paths 301 to / : /prop-firm-trading, /strategies, /markets, and their subpaths. /bot and /quant-protocol 301 to /tradelocker-trading-bot.
+/dropx and /affiliates redirect to / while their feature flags are off. The source is still in the repo.
 /faq is a real page. It does not redirect to /legal.
 The daily market briefs index is omitted here until a brief is published.
 

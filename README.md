@@ -19,6 +19,38 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 - Published BaseScan Verified Signature #96325 confirming creator/reward wallet control.
 
+## Valid8
+
+Valid8 is the public validator for ERC-8004 agents on Base. Human pages are under `/valid8`. Badges, the API, MCP, and evidence stay at the root (`/badge`, `/api/v1`, `/mcp`, `/evidence`).
+
+The Next.js app stays at the repo root because Railway runs `npm run build`. `packages/core` and `apps/worker` sit beside it. Do not run `pnpm install` at the repo root. Use npm so `package-lock.json` stays the lockfile Railway already uses.
+
+```bash
+npm install
+npm test
+npm run typecheck
+npm run build
+npm start
+```
+
+Valid8 data is libSQL, separate from the Prisma Postgres database. Local default is `DB_URL=file:./data/validation.db`. Production can be a Turso `libsql://` URL with `DB_AUTH_TOKEN`. Copy `.env.example` and leave secrets out of git. `WRITER_PRIVATE_KEY` is read from the environment only.
+
+```bash
+npm run worker:tick
+npm run worker:daemon
+npm run seed:valid8
+npm run curve
+npm run check:burn
+```
+
+`WORKER_MODE=tick` is the default. A tick stops after `WORKER_TICK_SECONDS` (270) and the next tick resumes from the database. The GitHub Actions file is `.github/workflows/validator-tick.yml`. It is not enabled by this branch. Turn it on only after review.
+
+Leave `TOKEN_ADDRESS` empty until the token exists. The site then runs in pre-token mode: reads and badges are free, and on-demand checks are rate-limited. Set `TOKEN_ADDRESS` and `LAUNCH_AT` and restart to turn token gating on. No code change.
+
+Back up the Valid8 database by copying `data/validation.db` (local) or with `turso db dump` (production). Do not commit the database file.
+
+Contract deploy steps are in `contracts/DEPLOY.md`. Site deploy steps are in `DEPLOY.md`.
+
 ## Getting Started
 
 First, run the development server:

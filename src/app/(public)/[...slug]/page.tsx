@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CustomBotInquiryForm } from "@/components/marketing/CustomBotInquiryForm";
 import { ArticleView } from "@/components/seo/ArticleView";
-import { seoPageByPath, seoPages } from "@/lib/seo/articles";
+import { routedSeoPages, seoPageByPath } from "@/lib/seo/articles";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Params = { slug: string[] };
 
 export function generateStaticParams() {
-  return seoPages.map((page) => ({
+  return routedSeoPages.map((page) => ({
     slug: page.path.split("/").filter(Boolean),
   }));
 }

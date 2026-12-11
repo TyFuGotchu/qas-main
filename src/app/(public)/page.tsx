@@ -1,111 +1,157 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AccessCta } from "@/components/marketing/AccessCta";
-import { WhopCommunitySection } from "@/components/marketing/WhopCommunitySection";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
-import { TrackedExternalLink } from "@/components/seo/TrackedExternalLink";
+import { CopyButton } from "@/components/valid8/CopyButton";
 import { catalogJsonLd } from "@/lib/seo/catalog-json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { ACCESS_PRICE, HOME_H1, LEGAL_FOOTER } from "@/lib/site-ia";
-import { WHOP_LINKS } from "@/lib/whop";
+import { getProjects } from "@/config/projects";
+import { marketForToken, type MarketQuote } from "@/lib/valid8/market";
+import { stats } from "@/lib/valid8/queries";
+import { sparkline } from "@/lib/valid8/format";
+import { tokenLaunched } from "@/config/site";
 
-const TITLE = "Quicksilver | TradeLocker Trading Bot";
+const TITLE = "Quicksilver | Software on Base";
 const DESCRIPTION =
-  "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. 30-day and 12-month plans are on Whop.";
+  "Software on Base, tied to the tokens Quicksilver builds. Tripwire is live. Valid8 scores ERC-8004 agents.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/",
-  keywords: [
-    "TradeLocker trading bot",
-    "Quicksilver Algo",
-    "Quant Protocol",
-    "TradeLocker bot",
-  ],
 });
 
-const HUB = [
-  {
-    href: "/tradelocker-trading-bot",
-    label: "TradeLocker algo trading bot: setup, instruments, and price",
-  },
-  {
-    href: "/tradelocker-trading-bot/install",
-    label: "How to install a bot in TradeLocker Studio",
-  },
-  { href: "/pricing", label: "Pricing for the bot, two mentorship sessions, and setup guidance" },
-  { href: "/prop-firm-trading", label: "Automated trading on prop firm accounts" },
-  { href: "/strategies", label: "SuperTrend, sessions, and level-based setups" },
-  { href: "/markets", label: "NAS100, US30, gold, silver, USDCAD, and US Oil" },
-  { href: "/academy", label: "Quicksilver Academy on Whop" },
-  { href: "/affiliates", label: "Affiliate program: 30% recurring on Whop" },
-] as const;
+export const revalidate = 60;
 
-export default function LandingPage() {
+export default async function HomePage() {
+  const projects = getProjects();
+  const quotes = await Promise.all(
+    projects.map(async (project) => {
+      if (!project.tokenAddress) return null;
+      return Promise.race([
+        marketForToken(project.tokenAddress),
+        new Promise<MarketQuote | null>((resolve) => setTimeout(() => resolve(null), 800)),
+      ]);
+    })
+  );
+  const live = await stats();
+  const liveProjects = projects.filter((project) => project.status === "live").length;
   return (
-    <>
-      <JsonLdScript
-        data={[
-          websiteJsonLd({ description: DESCRIPTION }),
-          organizationJsonLd(),
-          catalogJsonLd(),
-        ]}
-      />
-      <section className="px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-3xl">
-          <Link
-            href="/tripwire"
-            className="inline-flex max-w-full items-center rounded-full border border-[#7FE7DC]/30 bg-[#141A24] px-3 py-1.5 text-sm leading-snug text-[#C9C2D6] transition-colors hover:text-[#7FE7DC]"
-          >
-            New: Tripwire, our free Base token safety scanner. Check before you buy.
-          </Link>
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA3B2]">
-            Quicksilver Algo Systems
-          </p>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#F3F5F7] sm:text-5xl">
-            {HOME_H1}
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[#C9C2D6]">
-            Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot.
-            It runs in TradeLocker Desktop. Access is {ACCESS_PRICE} every 30 days.
-            Twelve months is $1,499 as one payment, with no auto-renewal. Two private
-            mentorship sessions are $179, paid once. Quant Protocol plus a one-hour
-            setup and guidance session is $297 at checkout ($98 setup session plus your first $199 month), then {ACCESS_PRICE} every 30 days.
-            Buy on Whop.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <AccessCta>Get Access — {ACCESS_PRICE}/month</AccessCta>
-            <TrackedExternalLink
-              href={WHOP_LINKS.propFirmProtocol}
-              eventName="prop_firm_protocol_click"
-              className="inline-flex h-11 items-center justify-center rounded-[6px] border border-white/[0.12] px-5 text-sm text-[#C9C2D6] hover:text-[#7FE7DC]"
-            >
-              Get the free Prop Firm Protocol on Whop
-            </TrackedExternalLink>
-          </div>
-
-          <section className="mt-16">
-            <h2 className="text-xl font-semibold text-[#F3F5F7]">Start here</h2>
-            <ul className="mt-4 space-y-2 text-base">
-              {HUB.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-[#7FE7DC] hover:underline">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <WhopCommunitySection />
-
-          <p className="mt-10 font-mono text-[11px] leading-relaxed text-[#9AA3B2]">
-            {LEGAL_FOOTER}
-          </p>
-        </div>
+    <div className="space-y-4">
+      <JsonLdScript data={[websiteJsonLd({ description: DESCRIPTION }), organizationJsonLd(), catalogJsonLd()]} />
+      <header>
+        <h1 className="text-[20px] font-semibold tracking-tight">Software on Base, tied to the tokens we build.</h1>
+      </header>
+      <section className="grid grid-cols-2 gap-2 md:grid-cols-3">
+        <Stat label="Projects live" value={String(liveProjects)} />
+        {live.scored > 0 ? <Stat label="Valid8 agents scored" value={live.scored.toLocaleString("en-US")} /> : null}
+        {tokenLaunched() && live.burned ? <Stat label="VLD8 burned" value={live.burned} /> : null}
       </section>
-    </>
+      <div className="overflow-x-auto rounded border border-[#1b222c]">
+        <table className="w-full min-w-[880px] text-left text-[13px]">
+          <thead className="bg-[#11161d] text-[12px] text-[#7d8590]">
+            <tr>
+              <th scope="col" className="px-2 py-2 font-medium">Project</th>
+              <th scope="col" className="px-2 py-2 font-medium">Status</th>
+              <th scope="col" className="px-2 py-2 font-medium">Price</th>
+              <th scope="col" className="px-2 py-2 font-medium">24h</th>
+              <th scope="col" className="px-2 py-2 font-medium">Chart</th>
+              <th scope="col" className="px-2 py-2 font-medium">Holders</th>
+              <th scope="col" className="px-2 py-2 font-medium">Volume</th>
+              <th scope="col" className="px-2 py-2 font-medium">Contract</th>
+              <th scope="col" className="px-2 py-2 font-medium">Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map((project, index) => (
+              <ProjectRow key={project.slug} project={project} quote={quotes[index]} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <section className="grid gap-2 md:grid-cols-2">
+        <div className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+          <h2 className="font-medium">{"What we're building"}</h2>
+          <p className="mt-1 text-[#7d8590]">Tokens on Base.</p>
+          <p className="text-[#7d8590]">Software tied to those tokens.</p>
+          <p className="text-[#7d8590]">All of it on Base.</p>
+        </div>
+        <Link href="/tradelocker-trading-bot" className="rounded border border-[#1b222c] bg-[#0d1117] p-3 hover:border-[#4c8dff]">
+          <h2 className="text-[14px] font-medium">TradeLocker Bot</h2>
+          <p className="mt-1 text-[13px] text-[#7d8590]">Quant Protocol is still for sale. Pricing and Whop checkout are unchanged.</p>
+        </Link>
+      </section>
+    </div>
+  );
+}
+
+function formatVolume(value: string | null): string {
+  if (!value) return "—";
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "—";
+  return `$${amount.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded border border-[#1b222c] bg-[#0d1117] px-3 py-2">
+      <p className="text-[11px] uppercase tracking-wide text-[#7d8590]">{label}</p>
+      <p className="font-mono text-[18px] tabular-nums">{value}</p>
+    </div>
+  );
+}
+
+function ProjectRow({
+  project,
+  quote,
+}: {
+  project: ReturnType<typeof getProjects>[number];
+  quote: MarketQuote | null;
+}) {
+  const change = quote?.change24h;
+  const up = change != null && change >= 0;
+  const points = sparkline(quote?.spark ?? []);
+  return (
+    <tr className="border-t border-[#1b222c] hover:bg-[#11161d]">
+      <td className="px-2 py-2">
+        <div className="flex items-center gap-2">
+          <svg width="22" height="22" aria-hidden><rect width="22" height="22" rx="4" fill="#11161d" stroke="#1b222c" /><text x="11" y="15" textAnchor="middle" fontSize="11" fill="#e6edf3">{project.name.slice(0, 1)}</text></svg>
+          <div>
+            <div className="font-medium">{project.name}</div>
+            <div className="font-mono text-[11px] text-[#7d8590]">${project.ticker}</div>
+          </div>
+        </div>
+      </td>
+      <td className="px-2 py-2">
+        <span className={project.status === "live" ? "text-[#22c55e]" : "text-[#7d8590]"}>
+          {project.status === "live" ? "Live" : "Coming soon"}
+        </span>
+      </td>
+      <td className="px-2 py-2 font-mono tabular-nums">{quote?.price ? `$${quote.price}` : "—"}</td>
+      <td className={`px-2 py-2 font-mono tabular-nums ${change == null ? "text-[#7d8590]" : up ? "text-[#22c55e]" : "text-[#ef4444]"}`}>
+        {change == null ? "—" : `${up ? "▲" : "▼"} ${Math.abs(change).toFixed(2)}%`}
+      </td>
+      <td className="px-2 py-2">
+        {points ? (
+          <svg width="96" height="28" aria-hidden>
+            <polyline fill="none" stroke={up ? "#22c55e" : "#ef4444"} strokeWidth="1.4" points={points} />
+          </svg>
+        ) : "—"}
+      </td>
+      <td className="px-2 py-2 font-mono tabular-nums">{quote?.holders ?? "—"}</td>
+      <td className="px-2 py-2 font-mono tabular-nums">{formatVolume(quote?.volume24h ?? null)}</td>
+      <td className="px-2 py-2">
+        {project.tokenAddress ? (
+          <span className="inline-flex items-center gap-2 font-mono text-[12px]">
+            {project.tokenAddress.slice(0, 6)}…{project.tokenAddress.slice(-4)}
+            <CopyButton value={project.tokenAddress} />
+            <a className="text-[#4c8dff]" href={`https://basescan.org/token/${project.tokenAddress}`}>Basescan</a>
+          </span>
+        ) : "—"}
+      </td>
+      <td className="px-2 py-2">
+        <Link href={project.href} className="rounded border border-[#1b222c] px-2 py-1 text-[#4c8dff]">{project.status === "live" ? "Open" : "Explore Valid8"}</Link>
+      </td>
+    </tr>
   );
 }

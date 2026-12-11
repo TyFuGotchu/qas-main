@@ -36,6 +36,26 @@ The spec sets requests per minute for Public, Tier 1, and Tier 2. It does not se
 - Docker is not installed. `docker compose build` was not run.
 - USDC and transfer-to-self results are printed by `npm run check:burn`. The transfer itself is not sent.
 
+## Pre-token on-demand checks
+
+While `TOKEN_ADDRESS` is empty, `POST /api/v1/validations` runs without a burn. It is still rate-limited and a probe of the same agent is reused for 10 minutes. The button says the token is not launched yet. Setting `TOKEN_ADDRESS` switches the same route to free-daily-then-burn-credit gating and shows the plain ERC-20 transfer button. No code edit.
+
+## Curve numbers from this session
+
+`npm run curve` at a start price of 0.0005 USDC prices the first step wide enough that 10,000 / 50,000 / 250,000 / 1,000,000 tokens cost 5 / 25 / 125 / 500 USDC of reserve before the 1% mint royalty (5.05 / 25.25 / 126.25 / 505 with royalty). The same ratios hold at 0.0001, 0.0002, and 0.001. The last step price is 100x the start. The royalty is a mint fee, not holder income.
+
+## Burn check
+
+`npm run check:burn` read Base USDC (`name` USD Coin, `symbol` USDC, `decimals` 6) and printed PASS for the reserve token. The VLD8 transfer-to-self check printed NOT-RUN because `TOKEN_ADDRESS` is unset. No mainnet transaction was sent. After the PASS line, Windows aborted the process with a libuv assertion while closing the socket, so the npm exit code was 1. Treat the printed USDC PASS as the result.
+
+## Atom feed path
+
+Per-agent feeds are `/feed/agents/{id}.atom`, rewritten to `/feed/agents/{id}`. They are not under `/valid8`, so the human agent page and the feed cannot collide.
+
+## MCP handler
+
+`POST /mcp` is a small JSON-RPC handler for protocol `2025-06-18` (initialize, tools/list, tools/call). `@modelcontextprotocol/sdk` was not added. The tools and the disclaimer match the spec. Swap the handler if a client rejects it.
+
 ## Not verified in this session
 
 - Whether the official Validation Registry ABI matches the EIP text. Mode stays off.
