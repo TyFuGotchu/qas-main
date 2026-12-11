@@ -1,49 +1,8 @@
+@import "../styles/theme.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --background: #07090c;
-  --foreground: #e6edf3;
-  --qs-bg: #07090c;
-  --qs-panel: #0d1117;
-  --qs-panel-2: #11161d;
-  --qs-border: #1b222c;
-  --qs-text: #e6edf3;
-  --qs-muted: #7d8590;
-  --qs-up: #22c55e;
-  --qs-down: #ef4444;
-  --qs-accent: #4c8dff;
-  --desk: #07080c;
-  --surface: #10141c;
-  --elevated: #141a24;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --text-primary: #f3f5f7;
-  --text-secondary: #9aa3b2;
-  --mint: #7fe7dc;
-  --lavender: #b7b0d4;
-  --cyan-terminal: #7fe7dc;
-  --cyan-accent: #7fe7dc;
-  --silver-mist: #9aa3b2;
-  --silver-bright: #f3f5f7;
-  --silver-muted: #9aa3b2;
-  --gold-soft: #c9a962;
-  --gold-muted: #a89060;
-  --gold-bright: #e8d5a3;
-  --emerald-terminal: #45a29e;
-  --obsidian-800: #141a24;
-  --obsidian-950: #07080c;
-  --qs-glass: rgba(8, 12, 18, 0.62);
-  --qs-glass-border: rgba(102, 252, 241, 0.22);
-  --qs-mercury: linear-gradient(
-    135deg,
-    rgba(232, 244, 252, 0.95) 0%,
-    rgba(102, 252, 241, 0.75) 28%,
-    rgba(0, 229, 255, 0.55) 52%,
-    rgba(184, 200, 216, 0.65) 78%,
-    rgba(232, 244, 252, 0.9) 100%
-  );
-}
 
 * {
   box-sizing: border-box;
@@ -53,7 +12,7 @@ html {
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
-  background: #07080c;
+  background: var(--qs-bg);
 }
 
 body {
@@ -78,7 +37,7 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.35));
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.35));
   }
 
   .qs-nav-energy-line {
@@ -86,7 +45,7 @@ body {
       90deg,
       transparent 0%,
       rgba(255, 255, 255, 0.04) 20%,
-      rgba(127, 231, 220, 0.35) 50%,
+      rgba(167, 139, 250, 0.45) 50%,
       rgba(255, 255, 255, 0.04) 80%,
       transparent 100%
     );
@@ -95,11 +54,11 @@ body {
   }
 
   .border-glow {
-    box-shadow: 0 0 20px rgba(102, 252, 241, 0.15);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.18);
   }
 
   .border-glow-cyan {
-    box-shadow: 0 0 28px rgba(0, 229, 255, 0.25);
+    box-shadow: 0 0 28px rgba(139, 92, 246, 0.28);
   }
 
   .text-cyan-accent {
@@ -109,12 +68,13 @@ body {
   .qs-environment {
     position: relative;
     min-height: 100vh;
-    background: #07080c;
+    background: var(--qs-bg);
   }
 
   .qs-glass-panel {
-    background: #10141c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--qs-panel);
+    border: 1px solid var(--qs-border);
+    border-radius: var(--qs-radius);
     box-shadow: none;
   }
 
@@ -127,16 +87,16 @@ body {
   }
 
   .qs-nav-glass {
-    background: rgba(7, 8, 12, 0.92);
+    background: rgba(11, 11, 20, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--qs-border);
     box-shadow: none;
   }
 
   .qs-footer-glass {
-    background: #07080c;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--qs-bg);
+    border-top: 1px solid var(--qs-border);
   }
 
   .qs-terminal-frame {
@@ -152,8 +112,8 @@ body {
 /* Institutional backdrop — must stay outside @layer so Tailwind doesn't override */
 .qs-backdrop-base {
   background:
-    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(127, 231, 220, 0.04) 0%, transparent 50%),
-    linear-gradient(180deg, #07080c 0%, #0b0e14 100%);
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, var(--qs-bg) 0%, #101018 100%);
 }
 
 .qs-backdrop-grid {
@@ -573,7 +533,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #06070a;
+  background: var(--qs-bg);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -582,7 +542,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #45a29e 0%, #66fcf1 100%);
+  background: linear-gradient(180deg, #8b5cf6 0%, #a78bfa 100%);
 }
 
 /* E8 partner desk — HUD tokens, isolated to E8 Center */

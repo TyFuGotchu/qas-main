@@ -10,11 +10,11 @@ const config: Config = {
     extend: {
       colors: {
         obsidian: {
-          950: "#07080C",
-          900: "#10141C",
-          850: "#0B0E14",
-          800: "#141A24",
-          700: "#1A2130",
+          950: "#0B0B14",
+          900: "#14141F",
+          850: "#101018",
+          800: "#1C1C2A",
+          700: "#242433",
         },
         silver: {
           mist: "#B8C8D8",
@@ -27,8 +27,8 @@ const config: Config = {
           bright: "#E8D5A3",
         },
         cyan: {
-          terminal: "#66FCF1",
-          accent: "#00E5FF",
+          terminal: "#A78BFA",
+          accent: "#8B5CF6",
         },
         emerald: {
           terminal: "#45A29E",

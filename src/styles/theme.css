@@ -1,0 +1,115 @@
+/* Shared theme for every page. globals.css imports this file. */
+
+:root {
+  --qs-bg: #0b0b14;
+  --qs-panel: #14141f;
+  --qs-panel-2: #1c1c2a;
+  --qs-border: rgba(255, 255, 255, 0.08);
+  --qs-text: #f4f4f5;
+  --qs-muted: #8b8b9a;
+  --qs-up: #22c55e;
+  --qs-down: #ef4444;
+  --qs-warn: #f59e0b;
+  --qs-accent: #8b5cf6;
+  --qs-accent-2: #a78bfa;
+  --qs-radius: 12px;
+  --background: #0b0b14;
+  --foreground: #f4f4f5;
+  --desk: #0b0b14;
+  --surface: #14141f;
+  --elevated: #1c1c2a;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1b5;
+  --mint: #a78bfa;
+  --lavender: #c4b5fd;
+  --cyan-terminal: #a78bfa;
+  --cyan-accent: #8b5cf6;
+  --silver-mist: #a1a1b5;
+  --silver-bright: #f4f4f5;
+  --silver-muted: #8b8b9a;
+  --gold-soft: #f59e0b;
+  --gold-muted: #d97706;
+  --gold-bright: #fbbf24;
+  --emerald-terminal: #22c55e;
+  --obsidian-800: #14141f;
+  --obsidian-950: #0b0b14;
+  --qs-glass: rgba(20, 20, 31, 0.92);
+  --qs-glass-border: rgba(167, 139, 250, 0.28);
+  --qs-mercury: linear-gradient(135deg, #f4f4f5 0%, #a78bfa 42%, #8b5cf6 100%);
+}
+
+.qs-panel {
+  background: var(--qs-panel);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-radius);
+}
+
+.qs-label {
+  color: var(--qs-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.qs-num {
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.qs-link {
+  color: var(--qs-accent-2);
+}
+
+.qs-link:hover {
+  color: #fff;
+}
+
+.qs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 10px;
+  border: 1px solid var(--qs-accent);
+  background: var(--qs-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.45rem 0.75rem;
+}
+
+.qs-btn:hover {
+  background: var(--qs-accent-2);
+  border-color: var(--qs-accent-2);
+}
+
+.qs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--qs-border);
+  background: transparent;
+  color: var(--qs-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.28rem 0.55rem;
+}
+
+.qs-pos {
+  color: var(--qs-up);
+}
+
+.qs-neg {
+  color: var(--qs-down);
+}
+
+.qs-warn {
+  color: var(--qs-warn);
+}
