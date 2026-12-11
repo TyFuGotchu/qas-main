@@ -21,7 +21,11 @@ const VARIANTS = new Set<OgImageVariant>([
 export async function GET(request: NextRequest) {
   const title = request.nextUrl.searchParams.get("title")?.replace(/\s+/g, " ").trim();
   if (title) {
-    return createOgImageResponse({ title: title.slice(0, 80) });
+    const kindParam = request.nextUrl.searchParams.get("kind");
+    const kind = kindParam === "valid8" || kindParam === "agent" || kindParam === "token" ? kindParam : "default";
+    const score = request.nextUrl.searchParams.get("score")?.slice(0, 12) ?? undefined;
+    const symbol = request.nextUrl.searchParams.get("symbol")?.slice(0, 16) ?? undefined;
+    return createOgImageResponse({ title: title.slice(0, 80), kind, score, symbol });
   }
   const v = request.nextUrl.searchParams.get("v") ?? "default";
   const variant = VARIANTS.has(v as OgImageVariant)

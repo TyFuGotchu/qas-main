@@ -153,6 +153,12 @@ function isDashboardRoute(pathname: string): boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname.length > 1 && pathname.endsWith("/") && !pathname.startsWith("/api")) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.replace(/\/+$/, "");
+    return NextResponse.redirect(url, 308);
+  }
+
   const envCheck = validateCoreProductionEnv();
   if (!envCheck.valid && envCheck.message) {
     console.error("[middleware] Production env validation failed:", envCheck.message);

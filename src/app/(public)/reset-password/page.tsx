@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Reset password",
+export const metadata: Metadata = privatePageMetadata({
+  title: "Reset password | Quicksilver Algo",
   description: "Choose a new Quicksilver password.",
-  robots: { index: false, follow: false },
-};
+  path: "/reset-password",
+});
 
 export default function ResetPasswordPage() {
   return (

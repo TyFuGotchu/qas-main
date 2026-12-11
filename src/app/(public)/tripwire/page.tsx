@@ -8,11 +8,10 @@ import { TripwireTerminal } from "@/components/tripwire/TripwireTerminal";
 import { TokenProject } from "@/components/tokens/TokenProject";
 import { getProjects } from "@/config/projects";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { tokenPageMetadata } from "@/lib/seo/metadata";
 import { LEGAL_FOOTER } from "@/lib/site-ia";
 import {
   TRIPWIRE_NOTE,
-  TRIPWIRE_TITLE,
   TRIPWIRE_X_URL,
 } from "@/lib/tripwire";
 
@@ -38,12 +37,17 @@ const STEPS = [
   "Connect a wallet to pledge or burn.",
 ];
 
-export const metadata: Metadata = pageMetadata({
-  title: TRIPWIRE_TITLE,
-  description: DESCRIPTION,
-  path: "/tripwire",
-  keywords: ["Tripwire Scanner", "Base token scanner", "honeypot check"],
-});
+const tripwireToken = getProjects().find((project) => project.slug === "tripwire");
+
+export const metadata: Metadata = tokenPageMetadata(
+  tripwireToken ?? {
+    name: "Tripwire",
+    ticker: "TRIPWIRE",
+    chain: "Base",
+    description: DESCRIPTION,
+  },
+  "/tripwire"
+);
 
 export default function TripwirePage() {
   const token = getProjects().find((project) => project.slug === "tripwire");

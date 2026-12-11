@@ -370,10 +370,10 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="flex items-center gap-2 font-mono text-2xl font-bold text-slate-200">
+        <h1 className="flex items-center gap-2 font-mono text-2xl font-bold text-slate-200">
           <Shield className="h-6 w-6 text-cyan-400" />
           Admin
-        </h2>
+        </h1>
         <p className="mt-1 font-mono text-sm text-slate-500">
           Grant Premium → confirmation email goes out automatically. Search by
           email when someone pays.
@@ -420,9 +420,9 @@ export function AdminDashboard() {
           <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <Users className="h-5 w-5 text-cyan-400" />
-              <h3 className="font-mono text-sm font-semibold text-slate-200">
+              <h2 className="font-mono text-sm font-semibold text-slate-200">
                 Users
-              </h3>
+              </h2>
               <span className="font-mono text-xs text-slate-500">
                 {premiumCount} Premium · {freeCount} Free
               </span>
@@ -612,9 +612,9 @@ export function AdminDashboard() {
           <Card>
             <CardHeader className="flex flex-row items-center gap-2">
               <Megaphone className="h-5 w-5 text-amber-400" />
-              <h3 className="font-mono text-sm font-semibold text-slate-200">
+              <h2 className="font-mono text-sm font-semibold text-slate-200">
                 {editingId ? "Edit Announcement" : "Post Announcement"}
-              </h3>
+              </h2>
             </CardHeader>
             <CardContent>
               <form onSubmit={postAnnouncement} className="space-y-4">

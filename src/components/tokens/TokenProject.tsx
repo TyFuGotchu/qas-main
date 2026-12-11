@@ -12,7 +12,7 @@ export function TokenProject({ token, children }: { token: ProjectConfig; childr
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="qs-label">{token.chain}</p>
-            <h1 className="mt-1 text-[28px] font-bold tracking-tight text-white">{token.name}</h1>
+            <h1 className="mt-1 text-[28px] font-bold tracking-tight text-white">{token.name} (${token.ticker})</h1>
             <p className="text-[13px] font-semibold text-[var(--qs-muted)]">${token.ticker}</p>
           </div>
           <span className={live ? "qs-pill qs-pos" : "qs-pill"}>{live ? "Live" : "Coming soon"}</span>

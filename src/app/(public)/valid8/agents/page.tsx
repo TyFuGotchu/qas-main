@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FirstRun } from "@/components/valid8/FirstRun";
 import { DISCLAIMER } from "@/config/brand";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { agentsDatasetJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ago, num } from "@/lib/valid8/format";
 import { listAgents, stats, type AgentQuery } from "@/lib/valid8/queries";
@@ -9,9 +11,10 @@ import { listAgents, stats, type AgentQuery } from "@/lib/valid8/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Validated agents | Valid8",
-  description: "Search ERC-8004 agents on Base scored by Valid8. Bulk registrations and junk stay hidden unless you include them.",
+  title: "ERC-8004 Agent Index on Base | Valid8",
+  description: "Searchable index of ERC-8004 agents on Base, with Valid8 health scores, status, and uptime.",
   path: "/valid8/agents",
+  kind: "valid8",
 });
 
 function queryFrom(params: Record<string, string | string[] | undefined>): AgentQuery {
@@ -45,14 +48,16 @@ export default async function AgentsPage({
   if (live.indexed === 0) {
     return (
       <div className="space-y-3">
-        <h1 className="text-[20px] font-semibold">Validated agents</h1>
+        <JsonLdScript data={agentsDatasetJsonLd()} />
+        <h1 className="text-[28px] font-bold text-white">ERC-8004 agents on Base</h1>
         <FirstRun />
       </div>
     );
   }
   return (
     <div>
-      <h1 className="text-[20px] font-semibold">Validated agents</h1>
+      <JsonLdScript data={agentsDatasetJsonLd()} />
+      <h1 className="text-[28px] font-bold text-white">ERC-8004 agents on Base</h1>
       <p className="mt-1 text-[13px] text-[#7d8590]">{total.toLocaleString("en-US")} matching. Bulk and junk are hidden unless included.</p>
       <form className="mt-3 flex flex-wrap gap-2 text-[13px]" action="/valid8/agents">
         <input name="q" aria-label="Search agents" defaultValue={query.q} placeholder="Name, id, owner, host" className="rounded border border-[#1b222c] bg-[#0d1117] px-2 py-1" />

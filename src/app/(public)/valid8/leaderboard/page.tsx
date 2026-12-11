@@ -9,8 +9,8 @@ import { leaderboard, stats } from "@/lib/valid8/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Leaderboard | Valid8",
-  description: "Top ERC-8004 agents on Base by Valid8 technical health score. Ties break on 7-day uptime, then latency.",
+  title: "Valid8 Leaderboard | ERC-8004 Scores",
+  description: "Highest Valid8 health scores for ERC-8004 agents on Base, ranked by score, uptime, and latency.",
   path: "/valid8/leaderboard",
 });
 
@@ -32,14 +32,14 @@ export default async function LeaderboardPage({
   if (live.indexed === 0) {
     return (
       <div className="space-y-3">
-        <h1 className="text-[20px] font-semibold">Leaderboard</h1>
+        <h1 className="text-[28px] font-bold text-white">Valid8 leaderboard</h1>
         <FirstRun />
       </div>
     );
   }
   return (
     <div>
-      <h1 className="text-[20px] font-semibold">Leaderboard</h1>
+      <h1 className="text-[28px] font-bold text-white">Valid8 leaderboard</h1>
       <p className="mt-1 text-[13px] text-[#7d8590]">Bulk registrations and junk are excluded. Rank change needs a prior score, so new rows show no arrow.</p>
       <div className="mt-3 flex gap-2 text-[13px]">
         {TABS.map((item) => (

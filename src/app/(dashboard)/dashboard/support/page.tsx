@@ -1,12 +1,20 @@
-import { getFreshSession } from "@/lib/access-control";
-import { SupportContactPanel } from "@/components/support/SupportContactPanel";
-import { FaqSection } from "@/components/support/FaqSection";
-import { Card, CardContent } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { HelpCircle, Mail } from "lucide-react";
+import { getFreshSession } from "@/lib/access-control";
+import { FaqSection } from "@/components/support/FaqSection";
+import { SupportContactPanel } from "@/components/support/SupportContactPanel";
+import { Badge } from "@/components/ui/Badge";
+import { Card, CardContent } from "@/components/ui/Card";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_RESPONSE_SLA } from "@/lib/support";
 import { canAccessToolsBySubscription } from "@/lib/tiers";
-import { HelpCircle, Mail } from "lucide-react";
+
+export const metadata: Metadata = privatePageMetadata({
+  title: "Support Center | Quicksilver",
+  description: "Contact Quicksilver support by email.",
+  path: "/dashboard/support",
+});
 
 export default async function DashboardSupportPage() {
   const user = await getFreshSession();
@@ -17,9 +25,9 @@ export default async function DashboardSupportPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-mono text-2xl font-bold text-slate-200">
+        <h1 className="font-mono text-2xl font-bold text-slate-200">
           Support Center
-        </h2>
+        </h1>
         <p className="mt-1 font-mono text-sm text-slate-500">
           Official channel → {SUPPORT_EMAIL} · never Discord or DMs
         </p>
@@ -58,9 +66,9 @@ export default async function DashboardSupportPage() {
 
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-slate-500">
+          <h2 className="font-mono text-sm font-bold uppercase tracking-widest text-slate-500">
             Quick answers
-          </h3>
+          </h2>
           <Link
             href="/legal"
             target="_blank"

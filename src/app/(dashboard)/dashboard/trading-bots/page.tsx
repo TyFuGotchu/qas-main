@@ -1,15 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Bot, ExternalLink, Cpu, ArrowRight } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/Card";
+import { ArrowRight, Bot, Cpu, ExternalLink } from "lucide-react";
+import { QuantProtocolDesktopNotice } from "@/components/trading-bots/QuantProtocolDesktopNotice";
 import { Badge } from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import { QuantProtocolDesktopNotice } from "@/components/trading-bots/QuantProtocolDesktopNotice";
+import { Card, CardContent } from "@/components/ui/Card";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import {
   QUANT_PROTOCOL,
   TRADING_BOT_EXTERNAL_LINKS,
   TRADING_BOTS_NAV,
 } from "@/lib/trading-bots";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = privatePageMetadata({
+  title: "Trading Bots | Quicksilver",
+  description: "Quicksilver trading bots, including Quant Protocol on TradeLocker.",
+  path: "/dashboard/trading-bots",
+});
 
 export default function TradingBotsHubPage() {
   return (
@@ -18,10 +26,10 @@ export default function TradingBotsHubPage() {
         <Badge variant="success" className="mb-3">
           Trading Bots
         </Badge>
-        <h2 className="flex items-center gap-2 font-mono text-2xl font-bold text-slate-200">
+        <h1 className="flex items-center gap-2 font-mono text-2xl font-bold text-slate-200">
           <Bot className="h-7 w-7 text-cyan-400" />
           Trading Bots
-        </h2>
+        </h1>
         <p className="mt-2 max-w-2xl font-mono text-sm text-slate-500">
           Quicksilver Quant Protocol runs on TradeLocker. More bots will be added here for
           the same subscribers.
@@ -39,9 +47,9 @@ export default function TradingBotsHubPage() {
             <Badge variant="success" className="mb-2">
               Flagship
             </Badge>
-            <h3 className="font-mono text-lg font-semibold text-slate-100">
+            <h2 className="font-mono text-lg font-semibold text-slate-100">
               {QUANT_PROTOCOL.name}
-            </h3>
+            </h2>
             <p className="mt-1 font-mono text-xs uppercase tracking-widest text-cyan-400/80">
               {QUANT_PROTOCOL.tagline}
             </p>
@@ -77,9 +85,9 @@ export default function TradingBotsHubPage() {
       </Card>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm font-semibold uppercase tracking-widest text-slate-500">
+        <h2 className="mb-4 font-mono text-sm font-semibold uppercase tracking-widest text-slate-500">
           Links & destinations
-        </h3>
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TRADING_BOT_EXTERNAL_LINKS.map((link) => {
             const isExternal = link.external !== false;

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DISCLAIMER } from "@/config/brand";
 import { tokenAddress, tokenLaunched } from "@/config/site";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { sparkline, ago, num } from "@/lib/valid8/format";
 import { getAgent, scoreHistory } from "@/lib/valid8/queries";
@@ -15,11 +17,14 @@ type Params = { id: string };
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const id = Number(params.id);
   const agent = Number.isInteger(id) ? await getAgent(id) : null;
-  const title = agent ? `${agent.name || `Agent ${id}`} | Valid8` : "Agent | Valid8";
+  const name = agent?.name || `Agent ${id}`;
+  const score = agent?.score == null ? "unscored" : String(Math.round(agent.score));
   return pageMetadata({
-    title,
-    description: agent?.description || "Valid8 technical health check for an ERC-8004 agent on Base.",
-    path: `/valid8/agents/${params.id}`,
+    title: `${name} score ${score} | Valid8`,
+    description: `${name} has a Valid8 health score of ${score}. ERC-8004 agent on Base.`,
+    path: `/valid8/agents/${id}`,
+    kind: "agent",
+    score: agent?.score,
   });
 }
 
@@ -32,6 +37,7 @@ export default async function AgentProfile({ params }: { params: Params }) {
       <div>
         <h1 className="text-[20px] font-semibold">Agent {id}</h1>
         <p className="mt-2 text-[13px] text-[#7d8590]">This id is not in the local index yet.</p>
+        <p className="mt-2 text-[13px]"><Link href="/valid8/agents">Back to the agent index</Link></p>
       </div>
     );
   }
@@ -39,11 +45,27 @@ export default async function AgentProfile({ params }: { params: Params }) {
   const points = sparkline(history.map((point) => point.score), 280, 48);
   const badge = `/badge/${id}.svg`;
   const pageUrl = `/valid8/agents/${id}`;
+  const name = agent.name || `Agent ${agent.agent_id}`;
   return (
     <article className="space-y-4">
+      <JsonLdScript
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Valid8", path: "/valid8" },
+          { name: "Agents", path: "/valid8/agents" },
+          { name, path: pageUrl },
+        ])}
+      />
+      <p className="text-[13px] text-[var(--qs-muted)]">
+        <Link href="/valid8">Valid8</Link>
+        {" / "}
+        <Link href="/valid8/agents">Agents</Link>
+        {" / "}
+        <span>{name}</span>
+      </p>
       <header>
         <p className="font-mono text-[12px] tabular-nums text-[#7d8590]">#{agent.agent_id} {agent.uri_host ? `· ${agent.uri_host}` : ""}</p>
-        <h1 className="text-[20px] font-semibold">{agent.name || `Agent ${agent.agent_id}`}</h1>
+        <h1 className="text-[28px] font-bold text-white">{name} health score</h1>
         {agent.description && <p className="mt-1 max-w-3xl text-[13px] text-[#7d8590]">{agent.description}</p>}
       </header>
       <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
@@ -67,7 +89,7 @@ export default async function AgentProfile({ params }: { params: Params }) {
       </section>
       <section className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
         <h2 className="font-medium">Embed</h2>
-        <img src={badge} alt="" width={140} height={20} className="mt-2" />
+        <img src={badge} alt={`${name} Valid8 health score badge`} width={140} height={20} loading="lazy" className="mt-2" />
         <pre className="mt-2 overflow-x-auto text-[12px] text-[#7d8590]">{`<a href="${pageUrl}"><img src="${badge}" alt="Valid8 score" /></a>`}</pre>
         <pre className="mt-2 overflow-x-auto text-[12px] text-[#7d8590]">{`[![Valid8](${badge})](${pageUrl})`}</pre>
         <p className="mt-2"><Link className="text-[#4c8dff]" href={`/badge/${id}/embed`}>Badge page</Link></p>

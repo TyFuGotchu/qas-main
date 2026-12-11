@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_ORIGIN } from "@/lib/seo/metadata";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
+const SITE_URL = SITE_ORIGIN;
 
 /**
  * Keep crawl rules simple. Explicit Allow lists without a root allow can confuse
@@ -10,21 +11,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.co
  * Block private app areas only. Do not disallow URLs that should be seen as
  * 301 or 410. Google has to crawl those to drop them or follow the redirect.
  */
-const DISALLOW = [
-  "/api/",
-  "/admin",
-  "/admin/",
-  "/dashboard",
-  "/dashboard/",
-  "/account",
-  "/account/",
-  "/onboarding",
-  "/onboarding/",
-  "/login",
-  "/register",
-  "/forgot-password",
-  "/reset-password",
-];
+const DISALLOW = ["/api/", "/admin", "/admin/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

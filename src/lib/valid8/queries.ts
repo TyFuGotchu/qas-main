@@ -212,6 +212,18 @@ export async function topAgents(limit = 10): Promise<AgentRow[]> {
   return rows.slice(0, limit);
 }
 
+/** Scored public agents for the sitemap. Same visibility filter as the leaderboard. */
+export async function sitemapAgents(): Promise<Array<{ agent_id: number; last_probed_at: number | null }>> {
+  const db = await database();
+  const result = await db.execute(
+    `SELECT agent_id, last_probed_at FROM agents WHERE score IS NOT NULL AND bulk_group IS NULL AND reg_status != 'junk' ORDER BY agent_id ASC`
+  );
+  return result.rows.map((row) => ({
+    agent_id: Number(row.agent_id),
+    last_probed_at: row.last_probed_at == null ? null : Number(row.last_probed_at),
+  }));
+}
+
 export async function evidenceByHash(hash: string): Promise<string | null> {
   if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) return null;
   const db = await database();

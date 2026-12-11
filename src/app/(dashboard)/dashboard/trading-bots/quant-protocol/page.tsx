@@ -1,15 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Cpu, ExternalLink, ArrowLeft } from "lucide-react";
-import { Card, CardContent, CardHeader } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
+import { ArrowLeft, Cpu, ExternalLink } from "lucide-react";
 import { QuantProtocolDesktopNotice } from "@/components/trading-bots/QuantProtocolDesktopNotice";
 import { QuantProtocolSettings } from "@/components/trading-bots/QuantProtocolSettings";
+import { Badge } from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import { Card, CardContent, CardHeader } from "@/components/ui/Card";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import {
   QUANT_PROTOCOL,
   QUANT_PROTOCOL_ASSET_SETTINGS,
   TRADING_BOTS_NAV,
 } from "@/lib/trading-bots";
+
+export const metadata: Metadata = privatePageMetadata({
+  title: "Quant Protocol | Quicksilver",
+  description: "Quant Protocol settings for the TradeLocker trading bot.",
+  path: "/dashboard/trading-bots/quant-protocol",
+});
 
 export default function QuantProtocolPage() {
   return (
@@ -25,10 +33,10 @@ export default function QuantProtocolPage() {
         <Badge variant="success" className="mb-3">
           TradeLocker marketplace
         </Badge>
-        <h2 className="flex items-center gap-2 font-mono text-2xl font-bold text-slate-200">
+        <h1 className="flex items-center gap-2 font-mono text-2xl font-bold text-slate-200">
           <Cpu className="h-7 w-7 text-cyan-400" />
           {QUANT_PROTOCOL.name}
-        </h2>
+        </h1>
         <p className="mt-1 font-mono text-xs uppercase tracking-widest text-cyan-400/80">
           {QUANT_PROTOCOL.tagline}
         </p>
@@ -42,9 +50,9 @@ export default function QuantProtocolPage() {
       <Card className="border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-slate-950">
         <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-mono text-sm font-semibold text-slate-200">
+            <h2 className="font-mono text-sm font-semibold text-slate-200">
               Direct marketplace link
-            </h3>
+            </h2>
             <p className="mt-1 text-xs text-slate-500">
               Open this hub from the TradeLocker desktop app, then subscribe and enable the bot
               on your account. Desktop only — not TradeLocker Web.
@@ -66,7 +74,7 @@ export default function QuantProtocolPage() {
 
       <Card>
         <CardHeader>
-          <h3 className="font-mono text-sm font-semibold text-slate-200">Setup checklist</h3>
+          <h2 className="font-mono text-sm font-semibold text-slate-200">Setup checklist</h2>
         </CardHeader>
         <CardContent>
           <ol className="space-y-3 font-mono text-sm text-slate-400">
@@ -102,9 +110,9 @@ export default function QuantProtocolPage() {
       </Card>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm font-semibold uppercase tracking-widest text-slate-500">
+        <h2 className="mb-4 font-mono text-sm font-semibold uppercase tracking-widest text-slate-500">
           Exact settings by asset
-        </h3>
+        </h2>
         <QuantProtocolSettings assets={QUANT_PROTOCOL_ASSET_SETTINGS} />
       </section>
     </div>

@@ -4,15 +4,15 @@ import { DISCLAIMER } from "@/config/brand";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Methodology | Valid8",
-  description: "How Valid8 scores ERC-8004 agents. Rubric v1 is an automated technical health check, not an audit.",
+  title: "Valid8 Score Methodology | ERC-8004",
+  description: "How Valid8 scores ERC-8004 agents on Base. Rubric v1 is a technical health check, not an audit.",
   path: "/valid8/methodology",
 });
 
 export default function MethodologyPage() {
   return (
     <article className="max-w-3xl space-y-3 text-[14px] leading-6">
-      <h1 className="text-[20px] font-semibold">Methodology</h1>
+      <h1 className="text-[28px] font-bold text-white">Valid8 score methodology</h1>
       <p>Rubric id <span className="font-mono">rubric-v1</span>. The score is 0 to 100. It measures reachability and protocol conformance at the time of the probe.</p>
       <p>{DISCLAIMER}</p>
       <h2 className="text-[16px] font-medium">Points</h2>

@@ -9,9 +9,14 @@ const SITE_URL =
 export const SEO_CONTENT_REFRESHED = "2026-08-03";
 
 export function absoluteUrl(path: string): string {
-  if (path.startsWith("http")) return path;
-  const normalized = path.startsWith("/") ? path : `/${path}`;
-  return `${SITE_URL.replace(/\/$/, "")}${normalized}`;
+  const origin = SITE_URL.replace(/\/$/, "");
+  if (path.startsWith("http")) {
+    const url = new URL(path);
+    const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
+    return pathname === "/" ? url.origin : `${url.origin}${pathname}`;
+  }
+  const normalized = (path.startsWith("/") ? path : `/${path}`).replace(/\/+$/, "") || "/";
+  return normalized === "/" ? origin : `${origin}${normalized}`;
 }
 
 /**
@@ -32,8 +37,8 @@ export function rankingPageMetadata(params: {
   noIndex?: boolean;
 }): Metadata {
   const url = absoluteUrl(params.path);
-  const title = params.title.slice(0, 70);
-  const description = params.description.slice(0, 160);
+  const title = params.title.replace(/\s+/g, " ").trim().slice(0, 60);
+  const description = params.description.replace(/\s+/g, " ").trim().slice(0, 155);
   const modified = params.modifiedAt ?? params.publishedAt ?? SEO_CONTENT_REFRESHED;
 
   /** 1200×630 share card — path maps to /og?v=… (see src/app/og/route.tsx) */

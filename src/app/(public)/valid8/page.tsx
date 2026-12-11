@@ -3,8 +3,10 @@ import Link from "next/link";
 import { FollowOnX } from "@/components/brand/FollowOnX";
 import { FirstRun } from "@/components/valid8/FirstRun";
 import { TokenChip } from "@/components/valid8/TokenChip";
-import { BRAND, BRAND_SUBTITLE, DISCLAIMER, TICKER_DISPLAY } from "@/config/brand";
+import { BRAND_SUBTITLE, DISCLAIMER, TICKER_DISPLAY } from "@/config/brand";
 import { launchAt, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { valid8AppJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { OverviewBoard, type BoardAgent } from "@/components/valid8/OverviewBoard";
 import { formatLaunchEt, formatLaunchUtc } from "@/lib/valid8/format";
@@ -13,10 +15,11 @@ import { leaderboard, listAgents, stats, type AgentRow } from "@/lib/valid8/quer
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Valid8 | the Validation Layer",
+  title: "Valid8: AI Agent Health Scores on Base | ERC-8004",
   description:
-    "Valid8 scores ERC-8004 agents on Base with public technical health checks, badges, an API, and MCP.",
+    "Valid8 scores ERC-8004 AI agents on Base. Public health scores, badges, an API, and MCP.",
   path: "/valid8",
+  kind: "valid8",
 });
 
 function toBoard(agent: AgentRow): BoardAgent {
@@ -44,8 +47,9 @@ export default async function Valid8Page() {
   const empty = live.indexed === 0;
   return (
     <div className="space-y-3">
+      <JsonLdScript data={valid8AppJsonLd()} />
       <header>
-        <h1 className="text-[28px] font-bold tracking-tight text-white">{BRAND}</h1>
+        <h1 className="text-[28px] font-bold tracking-tight text-white">Valid8: AI agent health scores on Base</h1>
         <p className="mt-1 max-w-2xl text-[13px] text-[var(--qs-muted)]">
           {BRAND_SUBTITLE}. A public technical-health checker for ERC-8004 agents on Base. Scores, badges, a token-gated API, and an MCP server.
         </p>

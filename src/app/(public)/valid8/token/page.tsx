@@ -8,17 +8,20 @@ import { TIERS } from "@/config/tiers";
 import { companionAddress, launchAt, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
 import { TokenProject } from "@/components/tokens/TokenProject";
 import { getProjects } from "@/config/projects";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { tokenPageMetadata } from "@/lib/seo/metadata";
 import { formatLaunchEt, formatLaunchUtc } from "@/lib/valid8/format";
 import { stats } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = pageMetadata({
-  title: `${TICKER_DISPLAY} | Valid8`,
-  description: "VLD8 is access, burn, and status for the Valid8 API. It is not a claim on revenue.",
-  path: "/valid8/token",
-});
+const valid8Token = getProjects().find((project) => project.slug === "valid8");
+
+export const metadata: Metadata = tokenPageMetadata(
+  valid8Token ?? { name: "Valid8", ticker: "VLD8", chain: "Base", description: "Public validator for ERC-8004 agents on Base." },
+  "/valid8/token"
+);
 
 export default async function TokenPage() {
   const live = await stats();
@@ -31,6 +34,13 @@ export default async function TokenPage() {
   if (!token) return null;
   return (
     <TokenProject token={token}>
+    <JsonLdScript
+      data={breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Valid8", path: "/valid8" },
+        { name: `${token.name} ($${token.ticker})`, path: "/valid8/token" },
+      ])}
+    />
     <div className="max-w-3xl space-y-3 text-[14px]">
       {phase === "unset" || !address ? (
         <p className="qs-panel px-3 py-2">Token not launched yet. Reads and badges stay free.</p>

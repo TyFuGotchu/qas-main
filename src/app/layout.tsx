@@ -3,11 +3,13 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { getSession } from "@/lib/auth";
+import { SITE_ORIGIN } from "@/lib/seo/metadata";
 import { SessionProvider } from "@/providers/SessionProvider";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  preload: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -15,30 +17,28 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  process.env.NEXT_PUBLIC_APP_URL ??
-  "https://quicksilveralgo.com";
+const HOME_TITLE = "Quicksilver Algo Systems";
+const HOME_DESCRIPTION = "Onchain AI tools and trading algos on Base.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Quicksilver | TradeLocker Trading Bot",
+    default: HOME_TITLE,
     template: "%s | Quicksilver Algo",
   },
-  description:
-    "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. Monthly and 12-month plans are on Whop.",
+  description: HOME_DESCRIPTION,
   applicationName: "Quicksilver Algo Systems",
-  authors: [{ name: "Quicksilver Algo Systems", url: siteUrl }],
+  authors: [{ name: "Quicksilver Algo Systems", url: SITE_ORIGIN }],
   creator: "Quicksilver Algo Systems",
   publisher: "Quicksilver Algo Systems",
   category: "Finance",
   keywords: [
+    "Quicksilver Algo Systems",
+    "Valid8",
+    "ERC-8004",
+    "Base",
     "TradeLocker bot",
-    "TradeLocker automated trading",
-    "TradeLocker algo",
     "Quicksilver Quant Protocol",
-    "automated bot TradeLocker",
   ],
   icons: {
     icon: [
@@ -51,27 +51,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
+    url: SITE_ORIGIN,
     siteName: "Quicksilver Algo Systems",
-    title: "Quicksilver | TradeLocker Trading Bot",
-    description:
-      "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. 30-day and 12-month plans are on Whop.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [
       {
-        url: "/og?title=Quicksilver%20%7C%20TradeLocker%20Trading%20Bot",
+        url: "/og?title=Quicksilver%20Algo%20Systems",
         width: 1200,
         height: 630,
-        alt: "Quicksilver | TradeLocker Trading Bot",
+        alt: HOME_TITLE,
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Quicksilver | TradeLocker Trading Bot",
-    description:
-      "Quicksilver Algo Systems builds Quant Protocol, a TradeLocker trading bot. 30-day and 12-month plans are on Whop.",
-    images: ["/og?title=Quicksilver%20%7C%20TradeLocker%20Trading%20Bot"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/og?title=Quicksilver%20Algo%20Systems"],
   },
   robots: {
     index: true,

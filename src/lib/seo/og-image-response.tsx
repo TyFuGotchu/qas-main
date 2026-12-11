@@ -11,9 +11,9 @@ const COPY: Record<
 > = {
   default: {
     eyebrow: "QUICKSILVER ALGO",
-    title: "TradeLocker bot",
-    subtitle: "Quicksilver Quant Protocol · automated trading · $199/month",
-    pills: ["TradeLocker bot", "Quant Protocol", "quicksilveralgo.com"],
+    title: "Quicksilver Algo Systems",
+    subtitle: "Onchain AI tools and trading algos on Base",
+    pills: ["Valid8", "Tripwire", "Base"],
   },
   "quant-protocol": {
     eyebrow: "QUICKSILVER QUANT PROTOCOL",
@@ -42,6 +42,9 @@ export type OgTitleCard = {
   title: string;
   eyebrow?: string;
   subtitle?: string;
+  score?: string;
+  symbol?: string;
+  kind?: "default" | "valid8" | "agent" | "token";
 };
 
 export function createOgImageResponse(
@@ -55,8 +58,21 @@ export function createOgImageResponse(
           title: variant.title,
           subtitle:
             variant.subtitle ??
-            "Education and software. Not financial advice.",
-          pills: ["TradeLocker", "Whop", "quicksilveralgo.com"],
+            (variant.kind === "valid8"
+              ? "AI agent health scores on Base"
+              : variant.kind === "agent"
+                ? "ERC-8004 health score on Base"
+                : variant.kind === "token"
+                  ? `${variant.symbol ? `$${variant.symbol} · ` : ""}Token on Base`
+                  : "Onchain AI tools and trading algos on Base"),
+          pills:
+            variant.kind === "valid8"
+              ? ["ERC-8004", "Base", "Health scores"]
+              : variant.kind === "agent"
+                ? [variant.score ? `Score ${variant.score}` : "Valid8", "ERC-8004", "Base"]
+                : variant.kind === "token"
+                  ? [variant.symbol ? `$${variant.symbol}` : "Token", "Base", "Quicksilver"]
+                  : ["Valid8", "Tripwire", "quicksilveralgo.com"],
         };
   const titleSize = copy.title.length > 42 ? 40 : 56;
 
@@ -70,7 +86,7 @@ export function createOgImageResponse(
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "linear-gradient(135deg, #05060a 0%, #0a1220 45%, #061018 100%)",
+            "linear-gradient(160deg, #0B0B14 0%, #14141F 55%, #0B0B14 100%)",
           padding: "56px 64px",
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
@@ -88,7 +104,7 @@ export function createOgImageResponse(
             height: 420,
             borderRadius: 999,
             background:
-              "radial-gradient(circle, rgba(0,229,255,0.22) 0%, rgba(0,229,255,0) 70%)",
+              "radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(139,92,246,0) 70%)",
             display: "flex",
           }}
         />
@@ -101,7 +117,7 @@ export function createOgImageResponse(
             height: 480,
             borderRadius: 999,
             background:
-              "radial-gradient(circle, rgba(245,165,36,0.12) 0%, rgba(245,165,36,0) 70%)",
+              "radial-gradient(circle, rgba(34,197,94,0.18) 0%, rgba(34,197,94,0) 70%)",
             display: "flex",
           }}
         />
@@ -114,7 +130,7 @@ export function createOgImageResponse(
             right: 64,
             height: 1,
             background:
-              "linear-gradient(90deg, transparent, rgba(0,229,255,0.45), transparent)",
+              "linear-gradient(90deg, transparent, rgba(139,92,246,0.7), transparent)",
             display: "flex",
           }}
         />
@@ -139,13 +155,13 @@ export function createOgImageResponse(
                 width: 48,
                 height: 48,
                 borderRadius: 12,
-                border: "1px solid rgba(0,229,255,0.45)",
+                border: "1px solid rgba(139,92,246,0.8)",
                 background:
-                  "linear-gradient(145deg, rgba(0,229,255,0.2), rgba(15,23,42,0.9))",
+                  "linear-gradient(145deg, rgba(139,92,246,0.45), rgba(11,11,20,0.95))",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#67e8f9",
+                color: "#22C55E",
                 fontSize: 18,
                 fontWeight: 800,
                 letterSpacing: 1,
@@ -170,7 +186,7 @@ export function createOgImageResponse(
                 }}
               >
                 <span>QUICKSILVER</span>
-                <span style={{ color: "#22d3ee" }}>.ALGO</span>
+                <span style={{ color: "#A78BFA" }}>.ALGO</span>
               </div>
               <div
                 style={{
@@ -226,9 +242,9 @@ export function createOgImageResponse(
                 alignItems: "center",
                 padding: "10px 18px",
                 borderRadius: 999,
-                border: "1px solid rgba(0,229,255,0.28)",
-                background: "rgba(15,23,42,0.75)",
-                color: "#e2e8f0",
+                border: "1px solid rgba(139,92,246,0.45)",
+                background: pill.startsWith("Score") ? "rgba(34,197,94,0.16)" : "rgba(20,20,31,0.9)",
+                color: pill.startsWith("Score") ? "#22C55E" : "#f4f4f5",
                 fontSize: 20,
                 fontWeight: 600,
               }}

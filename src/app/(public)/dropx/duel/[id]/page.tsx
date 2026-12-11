@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { DuelView } from "@/components/dropx/DuelView";
 import { DropXWalletProvider } from "@/components/dropx/WalletProvider";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "DropX challenge duel",
-  description: "Accept and match a DropX price challenge on Base.",
-  robots: { index: false, follow: false },
-};
+export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+  return privatePageMetadata({
+    title: `DropX duel ${params.id}`,
+    description: `DropX price challenge ${params.id} on Base.`,
+    path: `/dropx/duel/${params.id}`,
+  });
+}
 
 export default function DropXDuelPage({ params }: { params: { id: string } }) {
   return (

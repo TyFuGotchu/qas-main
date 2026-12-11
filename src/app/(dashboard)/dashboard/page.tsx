@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import { getFreshSession } from "@/lib/access-control";
 import Link from "next/link";
-import { QUANT_PROTOCOL } from "@/lib/trading-bots";
+import { InviteEarnPanel } from "@/components/referrals/InviteEarnPanel";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import { ACCESS_PRICE } from "@/lib/site-ia";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import { QUANT_PROTOCOL } from "@/lib/trading-bots";
 import { WHOP_LINKS } from "@/lib/whop";
-import { InviteEarnPanel } from "@/components/referrals/InviteEarnPanel";
+
+export const metadata: Metadata = privatePageMetadata({
+  title: "Your TradeLocker bot | Quicksilver",
+  description: "Your Quicksilver Quant Protocol bot on TradeLocker.",
+  path: "/dashboard",
+});
 
 export default async function DashboardPage() {
   const user = await getFreshSession();

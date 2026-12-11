@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { CopyBlock } from "@/components/social/CopyBlock";
@@ -21,11 +22,11 @@ import {
 } from "@/lib/social-kit";
 import { FOUNDER } from "@/lib/founder-social";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = privatePageMetadata({
   title: "Social Kit | Admin",
-  description: "Internal bios, posts, Reels scripts, and carousels for Quicksilver social.",
-  robots: { index: false, follow: false },
-};
+  description: "Internal bios, posts, and scripts for Quicksilver social.",
+  path: "/admin/social-kit",
+});
 
 function Section({
   id,

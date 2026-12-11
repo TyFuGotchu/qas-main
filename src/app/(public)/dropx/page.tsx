@@ -1,28 +1,15 @@
 import type { Metadata } from "next";
 import { DropXShell } from "@/components/dropx/Shell";
 import { DROPX_HOLDER_THRESHOLD, DROPX_PROTOCOL_FEE_BPS } from "@/lib/dropx/config";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-const DESCRIPTION =
-  "DropX is a self-destructing crypto drop link generator and peer-to-peer price duel protocol on Base. Lock USDC or ETH, share a link, and let the escrow settle it.";
-
-export const metadata: Metadata = {
-  title: "DropX | Self-Destructing Crypto Drops & Price Duels on Base",
-  description: DESCRIPTION,
-  keywords: [
-    "crypto drop link",
-    "Base USDC drop",
-    "price challenge",
-    "escrow duel",
-    "$DROPX",
-  ],
-  alternates: { canonical: "/dropx" },
-  openGraph: {
-    title: "Quicksilver DropX",
-    description: DESCRIPTION,
-    url: "/dropx",
-    type: "website",
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "DropX | Crypto Drops and Duels on Base",
+  description:
+    "DropX is a self-destructing crypto drop and price duel protocol on Base.",
+  path: "/dropx",
+  keywords: ["crypto drop link", "Base USDC drop", "price challenge", "escrow duel", "$DROPX"],
+});
 
 const FACTS = [
   `${DROPX_PROTOCOL_FEE_BPS / 100}% protocol fee, 0% for ${DROPX_HOLDER_THRESHOLD.toLocaleString("en-US")}+ $DROPX holders`,

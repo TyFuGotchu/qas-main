@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import { AccessCta } from "@/components/marketing/AccessCta";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import { ACCESS_PRICE } from "@/lib/site-ia";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { WHOP_LINKS } from "@/lib/whop";
+
+export const metadata: Metadata = privatePageMetadata({
+  title: "Full access | Quicksilver",
+  description: "Full access to the Quicksilver Quant Protocol bot.",
+  path: "/dashboard/upgrade",
+});
 
 export default function UpgradePage() {
   return (

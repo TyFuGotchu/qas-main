@@ -317,7 +317,7 @@ export function breadcrumbJsonLd(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path}`,
+      item: item.path === "/" ? SITE_URL.replace(/\/$/, "") : `${SITE_URL.replace(/\/$/, "")}${item.path.replace(/\/+$/, "")}`,
     })),
   };
 }
@@ -408,10 +408,43 @@ export function websiteJsonLd(params?: {
     name: params?.name ?? "Quicksilver Algo Systems",
     description:
       params?.description ??
-      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Quant Protocol is $199/month or $1,499 for 12 months. Buy on Whop.",
+      "Onchain AI tools and trading algos on Base, including Valid8 health scores for ERC-8004 agents.",
     url: SITE_URL,
     inLanguage: "en-US",
     publisher: PUBLISHER,
+  };
+}
+
+export function valid8AppJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Valid8",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: `${SITE_URL}/valid8`,
+    description:
+      "Valid8 scores ERC-8004 AI agents on Base with public health scores, badges, an API, and MCP.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      description: "Public reads and badges are free.",
+    },
+    provider: PUBLISHER,
+  };
+}
+
+export function agentsDatasetJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Valid8 ERC-8004 agent index",
+    description: "Searchable index of ERC-8004 agents on Base with Valid8 health scores, status, and uptime.",
+    url: `${SITE_URL}/valid8/agents`,
+    keywords: ["ERC-8004", "Base", "AI agents", "Valid8"],
+    creator: PUBLISHER,
+    license: `${SITE_URL}/legal`,
   };
 }
 
@@ -429,7 +462,7 @@ export function organizationJsonLd() {
       height: 512,
     },
     description:
-      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. Educational software. High risk. No guarantees of profit. Quicksilver is not a broker or prop firm.",
+      "Quicksilver Algo Systems builds onchain AI tools and trading algos on Base, including Valid8 and trading bots. Educational software. High risk. No guarantees of profit. Quicksilver is not a broker or prop firm.",
     email: "supportteam@quicksilveralgo.com",
     foundingDate: "2024",
     areaServed: "Worldwide",

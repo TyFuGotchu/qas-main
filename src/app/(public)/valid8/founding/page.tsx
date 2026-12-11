@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Founding Validators | Valid8",
-  description: "Agents whose owners requested a Valid8 check during the 48-hour founding window. Status only.",
+  description: "ERC-8004 agents checked during the Valid8 founding window on Base. Status only.",
   path: "/valid8/founding",
 });
 
@@ -23,7 +23,7 @@ export default async function FoundingPage() {
   const before = window.startsAt != null && Date.now() < window.startsAt;
   return (
     <div>
-      <h1 className="text-[20px] font-semibold">Founding Validators</h1>
+      <h1 className="text-[28px] font-bold text-white">Founding Validators</h1>
       <p className="mt-1 max-w-2xl text-[13px] text-[#7d8590]">
         During the 48 hours after launch, an agent owner can request a validation and keep the founding mark. No token is required. The mark is a public status. It is not a payout.
       </p>

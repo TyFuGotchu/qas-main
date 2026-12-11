@@ -13,9 +13,8 @@ import { stats } from "@/lib/valid8/queries";
 import { formatLaunchEt, formatLaunchUtc, sparkline } from "@/lib/valid8/format";
 import { TRIPWIRE_CONTRACT } from "@/lib/tripwire";
 
-const TITLE = "Quicksilver | Software on Base";
-const DESCRIPTION =
-  "Tools tied to the tokens we build. Scan any Base token with Tripwire. Check any onchain AI agent with Valid8.";
+const TITLE = "Quicksilver Algo Systems";
+const DESCRIPTION = "Onchain AI tools and trading algos on Base.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -45,7 +44,7 @@ export default async function HomePage() {
     <div className="space-y-4">
       <JsonLdScript data={[websiteJsonLd({ description: DESCRIPTION }), organizationJsonLd(), catalogJsonLd()]} />
       <header>
-        <h1 className="text-[28px] font-bold tracking-tight text-white">Quicksilver. Software on Base.</h1>
+        <h1 className="text-[28px] font-bold tracking-tight text-white">Quicksilver Algo Systems</h1>
         <p className="mt-1 max-w-2xl text-[13px] text-[var(--qs-muted)]">{DESCRIPTION}</p>
       </header>
       <section className="grid grid-cols-2 gap-2 md:grid-cols-3">

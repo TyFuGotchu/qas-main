@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { privatePageMetadata } from "@/lib/seo/metadata";
 import { Badge } from "@/components/ui/Badge";
 import { CopyBlock } from "@/components/social/CopyBlock";
 import { getSession } from "@/lib/auth";
@@ -17,10 +18,11 @@ import {
   PREMIUM_PRICE,
 } from "@/lib/pricing-constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = privatePageMetadata({
   title: "21-day sprint | Admin",
-  robots: { index: false, follow: false },
-};
+  description: "Internal 21-day sprint notes for Quicksilver admin.",
+  path: "/admin/sprint",
+});
 
 export default async function AdminSprintPage() {
   const session = await getSession();

@@ -19,6 +19,9 @@ export const PUBLIC_NAV = [
 
 /** Pages that stay linked in the footer so they are not orphaned from the nav. */
 export const FOOTER_MORE = [
+  { href: "/valid8/agents", label: "Agents" },
+  { href: "/valid8/leaderboard", label: "Leaderboard" },
+  { href: "/valid8/token", label: "Valid8 Token" },
   { href: "/pricing", label: "Pricing" },
   { href: "/mentorship", label: "Mentorship" },
   { href: "/custom-bots", label: "Custom Bots" },
