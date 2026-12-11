@@ -332,7 +332,7 @@ export const affiliatePages: SeoPage[] = [
         heading: "Whop, payouts, and this website",
         paragraphs: [
           "Whop tracks the referral and pays you. This website's old PayPal route is disabled. Support cannot duplicate a payout that Whop already handles, and support cannot pay a sale Whop did not see.",
-          "Refunds and cancellations follow Whop. If a payment is reversed, do not expect the commission to survive. The [refund policy](/refund) on this site says purchases are billed on Whop. It is still marked draft for the owner, so quote Whop's own receipt when you talk to a buyer.",
+          "Refunds and cancellations follow Whop. If a payment is reversed, do not expect the commission to survive. The [refund policy](/refund) on this site says purchases are billed on Whop. Quote Whop's own receipt when you talk to a buyer.",
         ],
       },
       {

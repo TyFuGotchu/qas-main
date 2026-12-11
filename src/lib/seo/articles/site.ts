@@ -656,7 +656,7 @@ export const sitePages: SeoPage[] = [
         heading: "The line we repeat",
         paragraphs: [
           "Education and software only. Not financial advice. Trading carries substantial risk. Results are not guaranteed. That sentence is in the footer because it applies to the bot, the course, the briefs, and the calls. A friendly page does not cancel it.",
-          "Read the [FAQ](/faq) if you want the short version of billing and platform limits. Read the [legal notice](/legal) for the same facts in policy language. The terms page is still a draft waiting on the owner. Privacy and refund are published as the site text.",
+          "Read the [FAQ](/faq) if you want the short version of billing and platform limits. Read the [legal notice](/legal) for the same facts in policy language. The terms, privacy, and refund pages are published as the site text.",
         ],
       },
       {
