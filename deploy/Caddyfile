@@ -1,0 +1,4 @@
+# Example only. Point the domain at the web container from docker-compose.yml.
+quicksilveralgo.com {
+	reverse_proxy web:3000
+}

@@ -1,0 +1,21 @@
+# Optional VPS layout. Railway does not use this file.
+# Copy .env.example to .env and fill the placeholders before `docker compose up`.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    env_file: .env
+    environment:
+      WORKER_MODE: tick
+    ports:
+      - "3000:3000"
+  worker:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    env_file: .env
+    environment:
+      WORKER_MODE: daemon
+    command: ["npm", "run", "worker:daemon"]
+    restart: unless-stopped

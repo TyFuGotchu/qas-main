@@ -1,0 +1,5 @@
+# The Next.js app stays at the repo root so Railway can keep running `npm run build`.
+# These packages are the Valid8 worker and shared library. Install the root with npm.
+packages:
+  - "packages/*"
+  - "apps/*"

@@ -1,0 +1,33 @@
+# Written for review. This file does not run until it is on the default branch.
+# The repo is public, so the schedule is every 30 minutes.
+# Do not put secret values here. GitHub injects the named secrets at runtime.
+name: validator-tick
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run worker:tick
+        env:
+          WORKER_MODE: tick
+          WORKER_TICK_SECONDS: "270"
+          DB_URL: ${{ secrets.DB_URL }}
+          DB_AUTH_TOKEN: ${{ secrets.DB_AUTH_TOKEN }}
+          RPC_URLS: ${{ secrets.RPC_URLS }}
+          WRITER_PRIVATE_KEY: ${{ secrets.WRITER_PRIVATE_KEY }}
+          VALIDATOR_ADDRESS: ${{ secrets.VALIDATOR_ADDRESS }}
+          COMPANION_ADDRESS: ${{ secrets.COMPANION_ADDRESS }}
+          TOKEN_ADDRESS: ${{ secrets.TOKEN_ADDRESS }}
+          SITE_URL: https://quicksilveralgo.com

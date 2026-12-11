@@ -1,0 +1,10 @@
+{
+  "name": "@valid8/worker",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tick": "tsx src/cli.ts tick",
+    "daemon": "tsx src/cli.ts daemon"
+  }
+}

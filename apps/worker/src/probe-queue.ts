@@ -1,0 +1,197 @@
+import type { Client } from "@libsql/client";
+import { USER_AGENT } from "../../../packages/core/src/constants";
+import { metaGet } from "../../../packages/core/src/db";
+import { logEvent } from "../../../packages/core/src/log";
+import { probeAgent, type ProbeFetcher } from "../../../packages/core/src/probe";
+import { safeFetch } from "../../../packages/core/src/ssrf";
+
+export function liveFetcher(): ProbeFetcher {
+  return async (url, init) => {
+    const started = Date.now();
+    try {
+      const response = await safeFetch(
+        url,
+        {
+          method: init?.method ?? "GET",
+          headers: init?.headers,
+          body: init?.body,
+          timeoutMs: 8000,
+        },
+        USER_AGENT
+      );
+      return {
+        status: response.status,
+        body: response.body,
+        headers: response.headers,
+        latencyMs: Date.now() - started,
+        tlsOk: response.tlsOk,
+        finalUrl: response.finalUrl,
+      };
+    } catch (error) {
+      return {
+        status: 0,
+        body: "",
+        headers: {},
+        latencyMs: Date.now() - started,
+        tlsOk: false,
+        error: error instanceof Error ? error.message : "fetch_failed",
+      };
+    }
+  };
+}
+
+async function historyFor(db: Client, agentId: number): Promise<boolean[]> {
+  const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600;
+  const rows = await db.execute({
+    sql: "SELECT ok FROM probes WHERE agent_id = ? AND probed_at >= ? ORDER BY probed_at ASC",
+    args: [agentId, since],
+  });
+  return rows.rows.map((row) => Number(row.ok) === 1);
+}
+
+export async function persistProbe(
+  db: Client,
+  agentId: number,
+  probed: Awaited<ReturnType<typeof probeAgent>>
+): Promise<void> {
+  const now = probed.evidence.probedAt;
+  const live = probed.score.breakdown.liveness === 25 ? 1 : 0;
+  await db.batch(
+    [
+      {
+        sql: `INSERT INTO probes (agent_id, probed_at, ok, latency_ms, protocol, measurements_json)
+          VALUES (?, ?, ?, ?, ?, ?)`,
+        args: [
+          agentId,
+          now,
+          live,
+          probed.score.breakdown.latency,
+          probed.protocols[0] ?? "none",
+          JSON.stringify(probed.evidence.measurements),
+        ],
+      },
+      {
+        sql: `INSERT INTO scores (agent_id, probed_at, score, status_label, breakdown_json, response_hash, rubric)
+          VALUES (?, ?, ?, ?, ?, ?, 'rubric-v1')`,
+        args: [
+          agentId,
+          now,
+          probed.score.score,
+          probed.score.status,
+          JSON.stringify(probed.score.breakdown),
+          probed.responseHash,
+        ],
+      },
+      {
+        sql: `INSERT INTO evidence (response_hash, body_json, created_at) VALUES (?, ?, ?)
+          ON CONFLICT(response_hash) DO NOTHING`,
+        args: [probed.responseHash, JSON.stringify(probed.evidence), now],
+      },
+      {
+        sql: `UPDATE agents SET
+          name = ?, description = ?, reg_status = ?, services_json = ?, x402 = ?,
+          protocols = ?, score = ?, status_label = ?, last_probed_at = ?,
+          latency_ms = ?, opt_out = ?, uptime_7d = (
+            SELECT AVG(ok) * 100 FROM probes
+            WHERE agent_id = ? AND probed_at >= ?
+          )
+          WHERE agent_id = ?`,
+        args: [
+          probed.name,
+          probed.description,
+          probed.regStatus,
+          JSON.stringify(probed.evidence.measurements),
+          probed.x402 ? 1 : 0,
+          probed.protocols.join(","),
+          probed.score.score,
+          probed.score.status,
+          now,
+          probed.latencyMs,
+          probed.optOut ? 1 : 0,
+          agentId,
+          now - 7 * 24 * 3600,
+          agentId,
+        ],
+      },
+    ],
+    "write"
+  );
+}
+
+/**
+ * Probe due jobs, then agents that have never been probed.
+ * On-demand rows in `jobs` are first. Stops at `deadline`.
+ */
+export async function probeQueued(
+  db: Client,
+  deadline: number,
+  now: () => number = Date.now,
+  limit = 40
+): Promise<number> {
+  if (now() >= deadline) return 0;
+  const fetcher = liveFetcher();
+  let probed = 0;
+  const jobs = await db.execute({
+    sql: `SELECT id, agent_id FROM jobs
+      WHERE status = 'queued' AND kind = 'ondemand' AND run_after <= ?
+      ORDER BY priority DESC, id ASC LIMIT 20`,
+    args: [Math.floor(now() / 1000)],
+  });
+  const agents = await db.execute({
+    sql: `SELECT agent_id, agent_uri FROM agents
+      WHERE last_probed_at IS NULL AND opt_out = 0 AND reg_status != 'junk'
+        AND (bulk_group IS NULL)
+      ORDER BY agent_id DESC
+      LIMIT ?`,
+    args: [limit],
+  });
+  const todo: Array<{ agentId: number; uri: string; jobId: number | null }> = [];
+  for (const job of jobs.rows) {
+    const agentId = Number(job.agent_id);
+    const row = await db.execute({
+      sql: "SELECT agent_uri FROM agents WHERE agent_id = ?",
+      args: [agentId],
+    });
+    const uri = String(row.rows[0]?.agent_uri ?? "");
+    if (uri) todo.push({ agentId, uri, jobId: Number(job.id) });
+  }
+  for (const row of agents.rows) {
+    todo.push({ agentId: Number(row.agent_id), uri: String(row.agent_uri ?? ""), jobId: null });
+  }
+  for (const item of todo) {
+    if (now() >= deadline) break;
+    if (!item.uri) continue;
+    const recent = await metaGet(db, `probed:${item.agentId}`);
+    const stamp = Math.floor(now() / 1000);
+    if (recent && stamp - Number(recent) < 600) continue;
+    try {
+      const result = await probeAgent({
+        agentId: item.agentId,
+        agentURI: item.uri,
+        probedAt: stamp,
+        historyLiveness: await historyFor(db, item.agentId),
+        fetcher,
+      });
+      await persistProbe(db, item.agentId, result);
+      if (item.jobId != null) {
+        await db.execute({
+          sql: "UPDATE jobs SET status = 'done', updated_at = ? WHERE id = ?",
+          args: [stamp, item.jobId],
+        });
+      }
+      probed += 1;
+    } catch (error) {
+      logEvent("probe_failed", {
+        agentId: item.agentId,
+        message: error instanceof Error ? error.message : "error",
+      });
+      if (item.jobId != null) {
+        await db.execute({
+          sql: "UPDATE jobs SET status = 'error', last_error = ?, updated_at = ? WHERE id = ?",
+          args: [error instanceof Error ? error.message : "error", stamp, item.jobId],
+        });
+      }
+    }
+  }
+  return probed;
+}
