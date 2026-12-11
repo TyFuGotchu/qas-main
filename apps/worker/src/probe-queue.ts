@@ -106,7 +106,7 @@ export async function persistProbe(
           probed.score.score,
           probed.score.status,
           now,
-          probed.latencyMs,
+          probed.latencyMs == null || !Number.isFinite(probed.latencyMs) ? null : Math.round(probed.latencyMs),
           probed.optOut ? 1 : 0,
           agentId,
           now - 7 * 24 * 3600,
