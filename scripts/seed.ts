@@ -171,6 +171,7 @@ async function main() {
   ];
   writeFileSync("SEED_REPORT.md", lines.join("\n"));
   logEvent("seed_done", { discovered, withUris, junk, scored: scoredCount });
+  await db.close();
 }
 
 main().catch((error: unknown) => {
