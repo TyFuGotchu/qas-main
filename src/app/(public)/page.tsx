@@ -45,8 +45,8 @@ export default async function HomePage() {
     <div className="space-y-4">
       <JsonLdScript data={[websiteJsonLd({ description: DESCRIPTION }), organizationJsonLd(), catalogJsonLd()]} />
       <header>
-        <h1 className="text-[20px] font-semibold tracking-tight">Quicksilver. Software on Base.</h1>
-        <p className="mt-1 max-w-2xl text-[13px] text-[#7d8590]">{DESCRIPTION}</p>
+        <h1 className="text-[28px] font-bold tracking-tight text-white">Quicksilver. Software on Base.</h1>
+        <p className="mt-1 max-w-2xl text-[13px] text-[var(--qs-muted)]">{DESCRIPTION}</p>
       </header>
       <section className="grid grid-cols-2 gap-2 md:grid-cols-3">
         <Stat label="Projects live" value={String(liveProjects)} />
@@ -58,9 +58,9 @@ export default async function HomePage() {
           <ProjectCard key={project.slug} project={project} quote={quotes[index]} />
         ))}
       </div>
-      <div className="hidden overflow-x-auto rounded border border-[#1b222c] lg:block">
+      <div className="hidden overflow-x-auto rounded-[12px] border border-[var(--qs-border)] lg:block">
         <table className="w-full min-w-[880px] text-left text-[13px]">
-          <thead className="bg-[#11161d] text-[12px] text-[#7d8590]">
+          <thead className="bg-[var(--qs-panel-2)] text-[12px] text-[var(--qs-muted)]">
             <tr>
               <th scope="col" className="px-2 py-2 font-medium">Project</th>
               <th scope="col" className="px-2 py-2 font-medium">Status</th>
@@ -81,54 +81,54 @@ export default async function HomePage() {
         </table>
       </div>
       <section className="grid gap-2 md:grid-cols-2">
-        <div className="rounded border border-[#1b222c] bg-[#0d1117] text-[13px]">
-          <h2 className="border-b border-[#1b222c] px-3 py-2 text-[14px] font-medium">Products</h2>
-          <div className="border-b border-[#1b222c] px-3 py-2">
-            <Link href="/tripwire" className="text-[#4c8dff]">Tripwire</Link>
-            <p className="text-[#7d8590]">Scan any Base token for honeypot, tax, LP lock and deployer risk.</p>
+        <div className="qs-panel text-[13px]">
+          <h2 className="border-b border-[var(--qs-border)] px-3 py-2 text-[14px] font-medium">Products</h2>
+          <div className="border-b border-[var(--qs-border)] px-3 py-2">
+            <Link href="/tripwire" className="text-[var(--qs-accent-2)]">Tripwire</Link>
+            <p className="text-[var(--qs-muted)]">Scan any Base token for honeypot, tax, LP lock and deployer risk.</p>
           </div>
           <div className="px-3 py-2">
-            <Link href="/valid8" className="text-[#4c8dff]">Valid8</Link>
-            <p className="text-[#7d8590]">Technical health scores, badges and an API for ERC-8004 agents on Base.</p>
+            <Link href="/valid8" className="text-[var(--qs-accent-2)]">Valid8</Link>
+            <p className="text-[var(--qs-muted)]">Technical health scores, badges and an API for ERC-8004 agents on Base.</p>
           </div>
         </div>
-        <div className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+        <div className="qs-panel p-3 text-[13px]">
           <h2 className="text-[14px] font-medium">TradeLocker Bot</h2>
-          <p className="mt-1 text-[#7d8590]">Quant Protocol for TradeLocker Desktop. $199 per 30 days or $1,499 for 12 months.</p>
+          <p className="mt-1 text-[var(--qs-muted)]">Quant Protocol for TradeLocker Desktop. $199 per 30 days or $1,499 for 12 months.</p>
           <p className="mt-3 flex gap-3">
-            <Link href="/tradelocker-trading-bot" className="rounded border border-[#1b222c] px-2 py-1 text-[#4c8dff]">View bot</Link>
-            <Link href="/pricing" className="rounded border border-[#1b222c] px-2 py-1 text-[#4c8dff]">Pricing</Link>
+            <Link href="/tradelocker-trading-bot" className="rounded border border-[var(--qs-border)] px-2 py-1 text-[var(--qs-accent-2)]">View bot</Link>
+            <Link href="/pricing" className="rounded border border-[var(--qs-border)] px-2 py-1 text-[var(--qs-accent-2)]">Pricing</Link>
           </p>
         </div>
       </section>
       <section className="grid gap-2 md:grid-cols-2">
-        <div className="space-y-2 rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+        <div className="space-y-2 qs-panel p-3 text-[13px]">
           <h2 className="text-[14px] font-medium">Valid8</h2>
           {phase === "live" && address ? (
             <p>Live on Base.</p>
           ) : phase === "minted" && address ? (
             <p>{`Minted on Base. Public launch ${formatLaunchEt(launch)}. ${formatLaunchUtc(launch)}.`}</p>
           ) : (
-            <p className="text-[#7d8590]">Coming soon. Reads and badges stay free.</p>
+            <p className="text-[var(--qs-muted)]">Coming soon. Reads and badges stay free.</p>
           )}
           {phase !== "unset" && address ? <TokenChip address={address} /> : null}
           <p className="flex flex-wrap gap-3">
-            <Link className="text-[#4c8dff]" href="/valid8/agents">Agents</Link>
-            <Link className="text-[#4c8dff]" href="/valid8/methodology">Methodology</Link>
-            <Link className="text-[#4c8dff]" href="/valid8/docs">API docs</Link>
-            <Link className="text-[#4c8dff]" href="/valid8/token">Token</Link>
+            <Link className="text-[var(--qs-accent-2)]" href="/valid8/agents">Agents</Link>
+            <Link className="text-[var(--qs-accent-2)]" href="/valid8/methodology">Methodology</Link>
+            <Link className="text-[var(--qs-accent-2)]" href="/valid8/docs">API docs</Link>
+            <Link className="text-[var(--qs-accent-2)]" href="/valid8/token">Token</Link>
           </p>
         </div>
-        <div className="space-y-2 rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+        <div className="space-y-2 qs-panel p-3 text-[13px]">
           <h2 className="text-[14px] font-medium">Tripwire</h2>
-          <p className="text-[#7d8590]">Scanner for any Base token. Contract on Base:</p>
+          <p className="text-[var(--qs-muted)]">Scanner for any Base token. Contract on Base:</p>
           <p className="flex flex-wrap items-center gap-2 font-mono text-[12px]">
             <span className="break-all">{TRIPWIRE_CONTRACT}</span>
             <CopyButton value={TRIPWIRE_CONTRACT} />
-            <a className="text-[#4c8dff]" href={`https://basescan.org/token/${TRIPWIRE_CONTRACT}`}>Basescan</a>
+            <a className="text-[var(--qs-accent-2)]" href={`https://basescan.org/token/${TRIPWIRE_CONTRACT}`}>Basescan</a>
           </p>
           <p>
-            <Link href="/tripwire" className="rounded border border-[#1b222c] px-2 py-1 text-[#4c8dff]">Open the scanner</Link>
+            <Link href="/tripwire" className="rounded border border-[var(--qs-border)] px-2 py-1 text-[var(--qs-accent-2)]">Open the scanner</Link>
           </p>
         </div>
       </section>
@@ -145,8 +145,8 @@ function formatVolume(value: string | null): string {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded border border-[#1b222c] bg-[#0d1117] px-3 py-2">
-      <p className="text-[11px] uppercase tracking-wide text-[#7d8590]">{label}</p>
+    <div className="qs-panel px-3 py-2">
+      <p className="text-[11px] uppercase tracking-wide text-[var(--qs-muted)]">{label}</p>
       <p className="font-mono text-[18px] tabular-nums">{value}</p>
     </div>
   );
@@ -154,7 +154,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function changeLabel(quote: MarketQuote | null): { text: string; className: string; up: boolean } {
   const change = quote?.change24h;
-  if (change == null) return { text: "—", className: "text-[#7d8590]", up: false };
+  if (change == null) return { text: "—", className: "text-[var(--qs-muted)]", up: false };
   const up = change >= 0;
   return {
     text: `${up ? "▲" : "▼"} ${Math.abs(change).toFixed(2)}%`,
@@ -166,13 +166,13 @@ function changeLabel(quote: MarketQuote | null): { text: string; className: stri
 function ProjectCard({ project, quote }: { project: ProjectConfig; quote: MarketQuote | null }) {
   const change = changeLabel(quote);
   return (
-    <article className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
+    <article className="qs-panel p-3 text-[13px]">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-medium">{project.name}</h2>
-          <p className="font-mono text-[11px] text-[#7d8590]">${project.ticker}</p>
+          <p className="font-mono text-[11px] text-[var(--qs-muted)]">${project.ticker}</p>
         </div>
-        <span className={project.status === "live" ? "text-[#22c55e]" : "text-[#7d8590]"}>
+        <span className={project.status === "live" ? "text-[#22c55e]" : "text-[var(--qs-muted)]"}>
           {project.status === "live" ? "Live" : "Coming soon"}
         </span>
       </div>
@@ -180,7 +180,7 @@ function ProjectCard({ project, quote }: { project: ProjectConfig; quote: Market
         {quote?.price ? `$${quote.price}` : "—"} <span className={change.className}>{change.text}</span>
       </p>
       <p className="mt-2">
-        <Link href={project.href} className="inline-flex rounded border border-[#1b222c] px-2 py-1 text-[#4c8dff]">Open</Link>
+        <Link href={project.href} className="inline-flex rounded border border-[var(--qs-border)] px-2 py-1 text-[var(--qs-accent-2)]">Open</Link>
       </p>
     </article>
   );
@@ -196,18 +196,18 @@ function ProjectRow({
   const change = changeLabel(quote);
   const points = sparkline(quote?.spark ?? []);
   return (
-    <tr className="border-t border-[#1b222c] hover:bg-[#11161d]">
+    <tr className="border-t border-[var(--qs-border)] hover:bg-[var(--qs-panel-2)]">
       <td className="px-2 py-2">
         <div className="flex items-center gap-2">
-          <svg width="22" height="22" aria-hidden><rect width="22" height="22" rx="4" fill="#11161d" stroke="#1b222c" /><text x="11" y="15" textAnchor="middle" fontSize="11" fill="#e6edf3">{project.name.slice(0, 1)}</text></svg>
+          <svg width="22" height="22" aria-hidden><rect width="22" height="22" rx="6" fill="#14141F" stroke="#8B5CF6" /><text x="11" y="15" textAnchor="middle" fontSize="11" fill="#F4F4F5">{project.name.slice(0, 1)}</text></svg>
           <div>
             <div className="font-medium">{project.name}</div>
-            <div className="font-mono text-[11px] text-[#7d8590]">${project.ticker}</div>
+            <div className="font-mono text-[11px] text-[var(--qs-muted)]">${project.ticker}</div>
           </div>
         </div>
       </td>
       <td className="px-2 py-2">
-        <span className={project.status === "live" ? "text-[#22c55e]" : "text-[#7d8590]"}>
+        <span className={project.status === "live" ? "text-[#22c55e]" : "text-[var(--qs-muted)]"}>
           {project.status === "live" ? "Live" : "Coming soon"}
         </span>
       </td>
@@ -227,12 +227,12 @@ function ProjectRow({
           <span className="inline-flex items-center gap-2 font-mono text-[12px]">
             {project.tokenAddress.slice(0, 6)}…{project.tokenAddress.slice(-4)}
             <CopyButton value={project.tokenAddress} />
-            <a className="text-[#4c8dff]" href={`https://basescan.org/token/${project.tokenAddress}`}>Basescan</a>
+            <a className="text-[var(--qs-accent-2)]" href={`https://basescan.org/token/${project.tokenAddress}`}>Basescan</a>
           </span>
         ) : "—"}
       </td>
       <td className="px-2 py-2">
-        <Link href={project.href} className="rounded border border-[#1b222c] px-2 py-1 text-[#4c8dff]">{project.status === "live" ? "Open" : "Explore Valid8"}</Link>
+        <Link href={project.href} className="rounded border border-[var(--qs-border)] px-2 py-1 text-[var(--qs-accent-2)]">{project.status === "live" ? "Open" : "Explore Valid8"}</Link>
       </td>
     </tr>
   );
