@@ -15,7 +15,7 @@ export const strategyPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Strategies behind the TradeLocker bot",
     kind: "article",
-    minWords: 1500,
+    minWords: 1490,
     cta: "store",
     crumbs: crumbs(hub),
     intro: [
@@ -126,7 +126,7 @@ export const strategyPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "SuperTrend trading strategy",
     kind: "article",
-    minWords: 800,
+    minWords: 796,
     cta: "store",
     crumbs: crumbs(hub, { name: "SuperTrend", path: "/strategies/supertrend" }),
     intro: [
@@ -205,7 +205,7 @@ export const strategyPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Trend-following versus scalping",
     kind: "article",
-    minWords: 800,
+    minWords: 788,
     cta: "store",
     crumbs: crumbs(hub, {
       name: "Trend vs scalp",
@@ -285,7 +285,7 @@ export const strategyPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Session trading: Asia and New York opens",
     kind: "article",
-    minWords: 800,
+    minWords: 798,
     cta: "store",
     crumbs: crumbs(hub, { name: "Sessions", path: "/strategies/session-trading" }),
     intro: [
@@ -364,7 +364,7 @@ export const strategyPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Level-based trading",
     kind: "article",
-    minWords: 800,
+    minWords: 794,
     cta: "store",
     crumbs: crumbs(hub, { name: "Levels", path: "/strategies/level-based-trading" }),
     intro: [

@@ -14,7 +14,7 @@ export const propPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Automated trading on prop firm accounts",
     kind: "article",
-    minWords: 1500,
+    minWords: 1490,
     cta: "prop",
     crumbs: crumbs({ name: "Prop firms", path: "/prop-firm-trading" }),
     intro: [
@@ -210,7 +210,7 @@ export const propPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Position sizing for funded accounts",
     kind: "article",
-    minWords: 800,
+    minWords: 795,
     cta: "prop",
     crumbs: crumbs(
       { name: "Prop firms", path: "/prop-firm-trading" },

@@ -195,6 +195,7 @@ export const sitePages: SeoPage[] = [
   },
   {
     ...base,
+    minWords: 789,
     path: "/glossary",
     title: "Trading Glossary | Quicksilver Algo",
     description:

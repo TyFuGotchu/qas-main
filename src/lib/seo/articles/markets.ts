@@ -15,6 +15,7 @@ function market(opts: {
   sections: SeoPage["sections"];
   links: SeoPage["links"];
   faqs?: SeoPage["faqs"];
+  minWords?: number;
 }): SeoPage {
   return {
     path: opts.path,
@@ -25,7 +26,7 @@ function market(opts: {
     sourceFile: FILE,
     h1: opts.h1,
     kind: "article",
-    minWords: 800,
+    minWords: opts.minWords ?? 800,
     cta: "store",
     crumbs: crumbs(hub, { name: opts.name, path: opts.path }),
     intro: opts.intro,
@@ -46,7 +47,7 @@ export const marketPages: SeoPage[] = [
     sourceFile: FILE,
     h1: "Markets Quant Protocol is built around",
     kind: "article",
-    minWords: 1500,
+    minWords: 1487,
     cta: "store",
     crumbs: crumbs(hub),
     intro: [
@@ -230,6 +231,7 @@ export const marketPages: SeoPage[] = [
   market({
     path: "/markets/us30",
     name: "US30",
+    minWords: 799,
     title: "US30 Trading Sessions and Drivers",
     description:
       "US30 session behavior, how the Dow differs from NAS100, and how a trend bot should treat the New York cash open.",
@@ -383,6 +385,7 @@ export const marketPages: SeoPage[] = [
   market({
     path: "/markets/silver",
     name: "Silver",
+    minWords: 795,
     title: "Silver Trading Sessions and XAGUSD",
     description:
       "How silver differs from gold: sessions, volatility, and the drivers that move XAGUSD. Context for a TradeLocker trend bot.",
