@@ -93,11 +93,15 @@ export type AgentGate =
 export async function resolveAgent(id: number): Promise<AgentGate> {
   const db = await database();
   const result = await db.execute({
-    sql: `${visibilityCte()}
-      SELECT ${COLUMNS}, profane, uri_key,
-        MIN(agent_id) OVER (PARTITION BY uri_key) AS uri_keep,
-        MIN(agent_id) OVER (PARTITION BY endpoint_key) AS ep_keep
-      FROM canon WHERE agent_id = ?`,
+    sql: `${visibilityCte()},
+      ranked AS (
+        SELECT ${COLUMNS}, profane, uri_key,
+          MIN(agent_id) OVER (PARTITION BY uri_key) AS uri_keep,
+          MIN(agent_id) OVER (PARTITION BY endpoint_key) AS ep_keep
+        FROM canon
+      )
+      SELECT ${COLUMNS}, profane, uri_key, uri_keep, ep_keep
+      FROM ranked WHERE agent_id = ?`,
     args: [id],
   });
   const row = result.rows[0] as Record<string, unknown> | undefined;
