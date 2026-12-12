@@ -75,7 +75,7 @@ export function rankingPageMetadata(params: {
       url,
       title,
       description,
-      siteName: "Quicksilver Algo Systems",
+      siteName: "Quicksilver",
       locale: "en_US",
       images: [
         {

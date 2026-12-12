@@ -10,28 +10,28 @@ const COPY: Record<
   { eyebrow: string; title: string; subtitle: string; pills: string[] }
 > = {
   default: {
-    eyebrow: "QUICKSILVER ALGO",
-    title: "Quicksilver Algo Systems",
-    subtitle: "Onchain AI tools and trading algos on Base",
+    eyebrow: "QUICKSILVER",
+    title: "Onchain tools built on Base",
+    subtitle: "Valid8 agent health scores, Tripwire token scanning, and the $VLD8 token.",
     pills: ["Valid8", "Tripwire", "Base"],
   },
   "quant-protocol": {
-    eyebrow: "QUICKSILVER QUANT PROTOCOL",
-    title: "Automated trading bot for TradeLocker",
-    subtitle: "One bot now. More bots included as they are released.",
-    pills: ["TradeLocker algo", "$199/month", "quicksilveralgo.com"],
+    eyebrow: "QUICKSILVER",
+    title: "Onchain tools built on Base",
+    subtitle: "Valid8 agent health scores, Tripwire token scanning, and the $VLD8 token.",
+    pills: ["Valid8", "Tripwire", "Base"],
   },
   launch: {
-    eyebrow: "QUICKSILVER QUANT PROTOCOL",
-    title: "TradeLocker automated trading",
-    subtitle: "The Quicksilver Quant Protocol bot. $199 per month.",
-    pills: ["TradeLocker bot", "$199/month", "quicksilveralgo.com"],
+    eyebrow: "QUICKSILVER",
+    title: "Onchain tools built on Base",
+    subtitle: "Valid8 agent health scores, Tripwire token scanning, and the $VLD8 token.",
+    pills: ["Valid8", "Tripwire", "Base"],
   },
   stack: {
-    eyebrow: "ONE SUBSCRIPTION",
-    title: "Quicksilver Quant Protocol",
-    subtitle: "Automated trading bot for TradeLocker. $199 per month.",
-    pills: ["TradeLocker bot", "More bots coming", "$199/month"],
+    eyebrow: "QUICKSILVER",
+    title: "Onchain tools built on Base",
+    subtitle: "Valid8 agent health scores, Tripwire token scanning, and the $VLD8 token.",
+    pills: ["Valid8", "Tripwire", "Base"],
   },
 };
 
@@ -54,7 +54,7 @@ export function createOgImageResponse(
     typeof variant === "string"
       ? (COPY[variant] ?? COPY.default)
       : {
-          eyebrow: variant.eyebrow ?? "QUICKSILVER ALGO",
+          eyebrow: variant.eyebrow ?? "QUICKSILVER",
           title: variant.title,
           subtitle:
             variant.subtitle ??
@@ -64,7 +64,7 @@ export function createOgImageResponse(
                 ? "ERC-8004 health score on Base"
                 : variant.kind === "token"
                   ? `${variant.symbol ? `$${variant.symbol} · ` : ""}Token on Base`
-                  : "Onchain AI tools and trading algos on Base"),
+                  : "Onchain tools built on Base"),
           pills:
             variant.kind === "valid8"
               ? ["ERC-8004", "Base", "Health scores"]

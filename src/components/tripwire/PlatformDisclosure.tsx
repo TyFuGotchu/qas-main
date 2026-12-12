@@ -5,26 +5,26 @@ export function PlatformDisclosure() {
     <section className={`${PANEL} p-5 sm:p-6`}>
       <p className={LABEL}>Platform &amp; risk disclosure</p>
       <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#F3F5F7]">
-        Read this before you request access
+        Read this before you scan
       </h2>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBBF24]">
-            Desktop only
+            Base contracts
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
-            Quicksilver Quant Protocol requires TradeLocker Desktop. It does not run on TradeLocker
-            Web.
+            Tripwire reads token contracts on Base. A scan is a data tool. It does not place trades
+            and it does not hold funds.
           </p>
         </div>
         <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBBF24]">
-            You supervise
+            You decide
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
-            The software places orders, but you stay responsible for risk, session supervision, and
-            stopping it. Never leave it unattended on an account you cannot monitor.
+            You stay responsible for any transaction you send. A score is not a recommendation and
+            not a promise that a token is safe.
           </p>
         </div>
         <div className="rounded-[10px] border border-white/[0.08] bg-[#0B0B14] p-4">
@@ -39,10 +39,9 @@ export function PlatformDisclosure() {
       </div>
 
       <p className="mt-4 text-[12px] leading-relaxed text-[#9AA3B2]">
-        No guaranteed profits, no challenge-pass promises, and no performance claims. Trading
-        carries the risk of losing capital, and past results never guarantee future outcomes. The
-        Tripwire Risk Score and status feed are filters built on third-party data; a clean score is
-        not a safety guarantee and never a buy signal.
+        No profit claims. Crypto assets are volatile and can lose value. The Tripwire score and
+        status feed are filters built on third-party and onchain data. A clean score is not a safety
+        guarantee.
       </p>
     </section>
   );

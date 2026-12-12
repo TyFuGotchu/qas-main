@@ -3,14 +3,12 @@ import Link from "next/link";
 import { LegalDraft } from "@/components/legal/LegalDraft";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/support";
-import { WHOP_LINKS } from "@/lib/whop";
 
-const TITLE = "Privacy Policy | Quicksilver Algo";
 const DESCRIPTION =
-  "How Quicksilver Algo handles account data on this site. Card payments and billing are handled by Whop.";
+  "How Quicksilver handles site data, wallet sessions, and public Valid8 probe evidence. The site does not store card numbers.";
 
 export const metadata: Metadata = pageMetadata({
-  title: TITLE,
+  title: "Privacy Policy | Quicksilver",
   description: DESCRIPTION,
   path: "/privacy",
 });
@@ -19,70 +17,34 @@ export default function PrivacyPage() {
   return (
     <LegalDraft
       title="Privacy Policy"
-
       crumbs={[
         { name: "Home", path: "/" },
         { name: "Privacy", path: "/privacy" },
       ]}
     >
-      <p>Last updated December 4, 2026.</p>
+      <p>Last updated December 11, 2026.</p>
       <p>
-        Quicksilver Algo Systems operates quicksilveralgo.com. This policy
-        describes the site. Purchases and billing are handled through Whop at{" "}
-        <a
-          href={WHOP_LINKS.store}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#7FE7DC] hover:underline"
-        >
-          {WHOP_LINKS.store}
-        </a>
-        . Whop processes payment details under Whop&apos;s own privacy policy.
-        This site does not store card numbers.
+        Quicksilver operates quicksilveralgo.com. This policy describes the site. The site does not run a checkout and does not store card numbers.
       </p>
-      <p>If you create an account here, we store:</p>
+      <p>If you email support, we store the message so we can reply. If you use Valid8 with a wallet, we store:</p>
       <ul className="list-disc space-y-2 pl-5">
-        <li>Your email address and optional name</li>
-        <li>A hash of your password, not the password itself</li>
-        <li>Account status needed to sign you in</li>
-        <li>Messages you send to support or the custom-bot inquiry form</li>
+        <li>The wallet address and a session cookie</li>
+        <li>An API key only as a hash, when you create one</li>
+        <li>Probe evidence, which is public because the score is public</li>
       </ul>
       <p>
-        The site uses Google Analytics 4 (measurement ID G-QGV9HDNZ2E) to
-        understand page visits. Transactional email is sent with Resend. The
-        site is hosted on Railway with a PostgreSQL database.
+        The site uses Google Analytics 4 (measurement ID G-QGV9HDNZ2E) to understand page visits. Transactional email is sent with Resend. The site is hosted on Railway with a PostgreSQL database.
       </p>
       <p>
-        We use this information to run the site, keep accounts signed in, reply
-        to support, and understand which pages are used. We do not sell personal
-        information.
+        We use this information to run the tools, keep a wallet session signed in, reply to support, and understand which pages are used. We do not sell personal information. The site does not ask for a token approval to read a public score.
       </p>
       <p>
-        You can ask us to correct account details or close a site account by
-        emailing{" "}
-        <a href={SUPPORT_MAILTO} className="text-[#7FE7DC] hover:underline">
-          {SUPPORT_EMAIL}
-        </a>
-        . Whop membership data is controlled in your Whop account.
+        You can ask us to correct details or close a site record by emailing{" "}
+        <a href={SUPPORT_MAILTO} className="text-[#7FE7DC] hover:underline">{SUPPORT_EMAIL}</a>.
+        Public agent scores stay public.
       </p>
       <p>
-        See also{" "}
-        <Link href="/terms" className="text-[#7FE7DC] hover:underline">
-          Terms
-        </Link>{" "}
-        and{" "}
-        <Link href="/refund" className="text-[#7FE7DC] hover:underline">
-          Refunds
-        </Link>
-        .
-      </p>
-      <h2>Valid8</h2>
-      <p>
-        A Valid8 sign-in stores a wallet address and a
-        session cookie. An API key is stored only as a hash. Probe evidence is
-        public because the score is public. The site does not ask for a token
-        approval. Wallet addresses on the optional founding list are the address
-        and a timestamp only.
+        See also <Link href="/terms" className="text-[#7FE7DC] hover:underline">Terms</Link>.
       </p>
     </LegalDraft>
   );

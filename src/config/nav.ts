@@ -1,5 +1,3 @@
-import { WHOP_LINKS } from "@/lib/whop";
-import { BOT_PATH } from "@/lib/seo/public-paths";
 import { FEATURE_AFFILIATES, FEATURE_DROPX, COMMUNITY_URL, tokenPhase } from "@/config/site";
 
 export interface NavLink {
@@ -30,7 +28,7 @@ export const VALID8_LINKS: NavLink[] = [
 ];
 
 /** Same list on every page. Flags remove items. They are not swapped per route. */
-export function getNav(): { projects: NavItem[]; bot: NavItem; academy: NavItem; extras: NavItem[] } {
+export function getNav(): { projects: NavItem[]; academy: NavItem; extras: NavItem[] } {
   const projects: NavItem[] = [
     { id: "home", label: "Home", href: "/" },
     { id: "tripwire", label: "Tripwire", href: "/tripwire", ticker: "$TRIPWIRE", status: "live" },
@@ -48,15 +46,6 @@ export function getNav(): { projects: NavItem[]; bot: NavItem; academy: NavItem;
   }
   return {
     projects,
-    bot: {
-      id: "tradelocker",
-      label: "TradeLocker Bot",
-      children: [
-        { href: BOT_PATH, label: "Bot" },
-        { href: "/pricing", label: "Pricing" },
-        { href: WHOP_LINKS.store, label: "Whop member access", external: true },
-      ],
-    },
     academy: { id: "academy", label: "Academy", href: "/academy" },
     extras: [
       ...(COMMUNITY_URL ? [{ id: "community", label: "Community", href: COMMUNITY_URL, external: true }] : []),

@@ -8,9 +8,9 @@ export const FOUNDER = {
   firstName: "Ty",
   legalName: "Ty Fugate",
   displayName: "TyFuGotchu",
-  role: "Founder of Quicksilver Algo Systems",
-  company: "Quicksilver Algo Systems",
-  shortBio: "Founder · Quicksilver Algo Systems",
+  role: "Founder of Quicksilver",
+  company: "Quicksilver",
+  shortBio: "Founder · Quicksilver",
 } as const;
 
 export type FounderSocialPlatform =

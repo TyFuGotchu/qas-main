@@ -1,7 +1,6 @@
 import { getNav } from "@/config/nav";
 import { getProjects } from "@/config/projects";
-import { COMMUNITY_URL, FARCASTER_URL, FEATURE_AFFILIATES, tokenLaunched } from "@/config/site";
-import { getSession } from "@/lib/auth";
+import { COMMUNITY_URL, FARCASTER_URL, tokenLaunched } from "@/config/site";
 import { stats } from "@/lib/valid8/queries";
 import { SiteShell, type ShellChip, type ShellTicker } from "@/components/shell/SiteShell";
 
@@ -13,16 +12,12 @@ export async function AppFrame({
   children: React.ReactNode;
   mainClassName?: string;
 }) {
-  const session = await getSession();
   const [chips, ticker] = await Promise.all([Promise.resolve(projectChips()), loadTicker()]);
   return (
     <SiteShell
       nav={getNav()}
       chips={chips}
       ticker={ticker}
-      accountHref={session ? "/dashboard" : "/login"}
-      accountLabel={session ? "Dashboard" : "Login"}
-      showAffiliates={FEATURE_AFFILIATES}
       communityUrl={COMMUNITY_URL}
       farcasterUrl={FARCASTER_URL}
       mainClassName={mainClassName}

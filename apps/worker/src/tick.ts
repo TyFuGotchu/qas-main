@@ -42,14 +42,14 @@ export async function runTick(options?: {
     if (!process.env.COMPANION_ADDRESS) {
       logEvent("chain_writer_skipped", { reason: "COMPANION_ADDRESS unset" });
     }
+    probed = await probeTopRanked(db, deadline, clock);
     let owners = 0;
     try {
-      owners = await backfillOwners(db, Math.min(deadline, clock() + 20_000), clock);
+      owners = await backfillOwners(db, deadline, clock);
     } catch (error) {
       logEvent("owners_backfill_failed", { message: error instanceof Error ? error.message : "error" });
     }
     logEvent("owners_backfill", { updated: owners });
-    probed = await probeTopRanked(db, deadline, clock);
     indexed = await indexSlice(db, deadline, clock);
     probed += await probeQueued(db, deadline, clock);
   } finally {

@@ -1,31 +1,15 @@
+import { X_TRIPWIRE_URL } from "@/config/site";
 import { FOUNDER, FOUNDER_SAME_AS } from "@/lib/founder-social";
-import { WHOP_STORE_URL } from "@/lib/whop";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quicksilveralgo.com";
 
-/** Static product image in /public. Pages that already set og:image keep that image. */
-export const PRODUCT_IMAGE_URL = `${SITE_URL}/quant-protocol.png`;
+/** Studio mark used where a schema image is required. */
+export const PRODUCT_IMAGE_URL = `${SITE_URL}/icon.png`;
 
-/**
- * /refund does not state a day count, an unlimited window, or a ban on refunds.
- * It says this site cannot refund a card, and Whop checkout terms govern requests.
- */
-export const MERCHANT_RETURN_POLICY = {
-  "@type": "MerchantReturnPolicy" as const,
-  applicableCountry: "US",
-  returnPolicyCategory: "https://schema.org/MerchantReturnUnspecified",
-  merchantReturnLink: `${SITE_URL}/refund`,
-};
-
-/**
- * Organization sameAs.
- * TODO(owner): add the TradeLocker marketplace listing URL when you send it.
- * Do not guess a listing URL.
- */
-export const ORGANIZATION_SAME_AS = [...FOUNDER_SAME_AS, WHOP_STORE_URL];
+export const ORGANIZATION_SAME_AS = [...FOUNDER_SAME_AS, X_TRIPWIRE_URL];
 const PUBLISHER = {
   "@type": "Organization" as const,
-  name: "Quicksilver Algo Systems",
+  name: "Quicksilver",
   url: SITE_URL,
 };
 
@@ -66,40 +50,9 @@ export function articleJsonLd(params: {
   };
 }
 
+/** Retired product schema. Callers should use valid8AppJsonLd or tripwireAppJsonLd. */
 export function quantProtocolSoftwareJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Quicksilver Quant Protocol",
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "TradeLocker",
-    description:
-      "Quant Protocol is an automated trading bot for TradeLocker. $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal.",
-    url: `${SITE_URL}/tradelocker-trading-bot`,
-    image: PRODUCT_IMAGE_URL,
-    offers: [
-      {
-        "@type": "Offer",
-        name: "Quant Protocol monthly",
-        price: "199.00",
-        priceCurrency: "USD",
-        url: WHOP_STORE_URL,
-        availability: "https://schema.org/InStock",
-        description: "$199 every 30 days on Whop",
-        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
-      },
-      {
-        "@type": "Offer",
-        name: "Quant Protocol 12 months",
-        price: "1499.00",
-        priceCurrency: "USD",
-        url: WHOP_STORE_URL,
-        availability: "https://schema.org/InStock",
-        description: "$1,499 for 12 months, one payment, no auto-renewal",
-        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
-      },
-    ],
-  };
+  return valid8AppJsonLd();
 }
 
 export function webPageJsonLd(params: {
@@ -118,7 +71,7 @@ export function webPageJsonLd(params: {
     dateModified: params.dateModified,
     isPartOf: {
       "@type": "WebSite",
-      name: "Quicksilver Algo Systems",
+      name: "Quicksilver",
       url: SITE_URL,
     },
   };
@@ -127,17 +80,12 @@ export function webPageJsonLd(params: {
 export function academyCourseJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Course",
+    "@type": "WebPage",
     name: "Quicksilver Academy",
     description:
-      "Quicksilver Academy is the course inside the Whop community, covering TradeLocker bot setup, session trading, and risk rules. Education only. Not financial advice.",
+      "Notes on building on Base: ERC-8004 agents, x402, Valid8 health scores and Tripwire scans.",
     url: `${SITE_URL}/academy`,
-    provider: {
-      "@type": "Organization",
-      name: "Quicksilver Algo Systems",
-      url: SITE_URL,
-      sameAs: WHOP_STORE_URL,
-    },
+    provider: PUBLISHER,
   };
 }
 
@@ -405,10 +353,10 @@ export function websiteJsonLd(params?: {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: params?.name ?? "Quicksilver Algo Systems",
+    name: params?.name ?? "Quicksilver",
     description:
       params?.description ??
-      "Onchain AI tools and trading algos on Base, including Valid8 health scores for ERC-8004 agents.",
+      "Quicksilver builds open onchain infrastructure on Base: Valid8 agent health scores, Tripwire token scanning and the $VLD8 token.",
     url: SITE_URL,
     inLanguage: "en-US",
     publisher: PUBLISHER,
@@ -418,9 +366,9 @@ export function websiteJsonLd(params?: {
 export function valid8AppJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     name: "Valid8",
-    applicationCategory: "BusinessApplication",
+    applicationCategory: "DeveloperApplication",
     operatingSystem: "Web",
     url: `${SITE_URL}/valid8`,
     description:
@@ -431,6 +379,19 @@ export function valid8AppJsonLd() {
       priceCurrency: "USD",
       description: "Public reads and badges are free.",
     },
+    provider: PUBLISHER,
+  };
+}
+
+export function tripwireAppJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Tripwire",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web",
+    url: `${SITE_URL}/tripwire`,
+    description: "Tripwire is an onchain token scanner on Base.",
     provider: PUBLISHER,
   };
 }
@@ -452,7 +413,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Quicksilver Algo Systems",
+    name: "Quicksilver",
     alternateName: ["Quicksilver Algo", "QuicksilverAlgo"],
     url: SITE_URL,
     logo: {
@@ -462,17 +423,11 @@ export function organizationJsonLd() {
       height: 512,
     },
     description:
-      "Quicksilver Algo Systems builds onchain AI tools and trading algos on Base, including Valid8 and trading bots. Educational software. High risk. No guarantees of profit. Quicksilver is not a broker or prop firm.",
+      "Quicksilver is an independent software studio building open onchain tools on Base, including Valid8 agent health scores and Tripwire token scanning.",
     email: "supportteam@quicksilveralgo.com",
     foundingDate: "2024",
     areaServed: "Worldwide",
-    knowsAbout: [
-      "TradeLocker bot",
-      "TradeLocker automated trading",
-      "TradeLocker algo",
-      "Quicksilver Quant Protocol",
-      "automated bot TradeLocker",
-    ],
+    knowsAbout: ["Base", "ERC-8004", "x402", "Valid8", "Tripwire", "onchain agents"],
     sameAs: ORGANIZATION_SAME_AS,
     founder: {
       "@type": "Person",
@@ -499,7 +454,7 @@ export function moneyPageItemListJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Quicksilver Algo core resources",
+    name: "Quicksilver resources",
     itemListElement: pages.map((page, index) => {
       const path = page.path === "/" ? "" : page.path.startsWith("/") ? page.path : `/${page.path}`;
       return {

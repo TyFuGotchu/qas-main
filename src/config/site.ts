@@ -21,8 +21,8 @@ export const FEATURE_DROPX = process.env.FEATURE_DROPX === "true";
 export const X_TYFU_URL = "https://x.com/tyfugotchu";
 export const X_TRIPWIRE_URL = "https://x.com/tripwirescanner";
 
-/** Used when LAUNCH_AT is unset. Sunday Dec 13, 2026, 12:00 PM ET. */
-export const DEFAULT_LAUNCH_AT = "2026-12-13T17:00:00Z";
+/** Used when LAUNCH_AT is unset. Saturday Dec 12, 2026, 4:00 PM ET. */
+export const DEFAULT_LAUNCH_AT = "2026-12-12T21:00:00Z";
 
 function readEnv(name: string): string {
   const value = process.env[name];

@@ -61,7 +61,7 @@ export function RankProgress({ wallet }: { wallet: TripwireWalletState }) {
           <div className="mt-3 rounded-[6px] border border-white/[0.05] bg-[#0B0B14] px-3 py-2">
             <div className="flex items-baseline justify-between gap-2">
               <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#7A8494]">
-                Quant Protocol · Tier 13
+                Holder vault · Tier 13
               </p>
               <p
                 className={`font-mono text-[9px] uppercase tracking-[0.12em] ${
@@ -93,8 +93,8 @@ export function RankProgress({ wallet }: { wallet: TripwireWalletState }) {
       </div>
 
       <p className="mt-3 font-mono text-[9px] leading-relaxed tracking-[0.1em] text-[#5B6472]">
-        Rank reads the $TRIPWIRE balance in the connected wallet. Holding only — no burn and no
-        purchase is required to claim Quant Protocol access.
+        Rank reads the $TRIPWIRE balance in the connected wallet. Holding only. No burn is required
+        to read the rank.
       </p>
     </section>
   );

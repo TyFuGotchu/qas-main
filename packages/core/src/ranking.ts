@@ -105,7 +105,8 @@ export function profanitySqlPattern(): string {
 }
 
 export const CANONICAL_PREDICATE = "uri_rn = 1 AND ep_rn = 1";
-export const SCORED_PREDICATE = `${CANONICAL_PREDICATE} AND reg_status <> 'junk' AND score IS NOT NULL`;
+/** Scored public rows. `profane` exists only on the visibility CTE (`canon`). */
+export const SCORED_PREDICATE = `${CANONICAL_PREDICATE} AND reg_status <> 'junk' AND score IS NOT NULL AND profane = 0`;
 
 const RANK_ORDER =
   "score DESC NULLS LAST, check_count DESC, uptime_7d DESC NULLS LAST, latency_ms ASC NULLS LAST, agent_id ASC";

@@ -41,16 +41,13 @@ export default function GlobalError({
           <Button variant="primary" onClick={() => reset()}>
             Try again
           </Button>
-          <Link href="/login">
-            <Button variant="ghost">Go to login</Button>
-          </Link>
-          <Link href="/register">
-            <Button variant="ghost">Create profile</Button>
+          <Link href="/">
+            <Button variant="ghost">Back home</Button>
           </Link>
         </div>
       </div>
       <p className="absolute bottom-6 left-0 right-0 px-4 text-center font-mono text-[11px] leading-relaxed text-[#9AA3B2]">
-        Education and software only. Not financial advice. Trading carries substantial risk. Results are not guaranteed. Quicksilver is not a broker or prop firm.
+        Software and data tools only. Not financial advice. Crypto assets are volatile and can lose value. Quicksilver is not a broker, exchange or investment adviser.
       </p>
     </div>
   );

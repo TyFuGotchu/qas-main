@@ -19,7 +19,7 @@ export function PublicNav() {
   const pathname = usePathname();
   const { user } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navLinks = PUBLIC_NAV.filter((link) => !(user && link.href === "/login"));
+  const navLinks = PUBLIC_NAV;
 
   useEffect(() => {
     setMobileOpen(false);

@@ -122,11 +122,10 @@ export default function TripwirePage() {
               </p>
             </div>
             <div className="qs-panel p-3">
-              <h3 className="text-[15px] font-semibold text-white">Tier 13 · Quant Sentinel</h3>
+              <h3 className="text-[15px] font-semibold text-white">Tier 13 · Vault</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-[var(--qs-muted)]">
-                1,000,000 $TRIPWIRE unlocks the full holder-only preset and config vault and the
-                Quant Protocol claim for TradeLocker Desktop. Holding only — no burn is required.
-                Tiers 14 and 15 add priority onboarding and the founding engineering room.
+                1,000,000 $TRIPWIRE unlocks the holder-only preset vault. Holding only. No burn is
+                required to read the rank.
               </p>
             </div>
           </div>

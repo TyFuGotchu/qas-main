@@ -104,23 +104,20 @@ export function SupportContactPanel({
         <CardContent className="space-y-3 text-sm leading-relaxed text-slate-400">
           <p>
             Official support is <strong className="text-slate-200">email only</strong>{" "}
-            ({OFFICIAL_CONTACT_POLICY.email}). Log in only at{" "}
-            <a
-              href={OFFICIAL_CONTACT_POLICY.loginUrl}
-              className="text-cyan-accent hover:underline"
-            >
-              quicksilveralgo.com/login
+            ({OFFICIAL_CONTACT_POLICY.email}). The site is{" "}
+            <a href={OFFICIAL_CONTACT_POLICY.loginUrl} className="text-cyan-accent hover:underline">
+              quicksilveralgo.com
             </a>
             .
           </p>
           <p>
-            Paid 1-on-1s are <strong className="text-slate-200">{OFFICIAL_CONTACT_POLICY.oneOnOne}</strong>.
+            <strong className="text-slate-200">{OFFICIAL_CONTACT_POLICY.oneOnOne}</strong>.
             We will never cold-add you on Discord or send a Meet link you did not
             request by email.
           </p>
           <p>
             Anyone messaging you on {OFFICIAL_CONTACT_POLICY.never.slice(0, 4).join(", ")}{" "}
-            about billing, the bot, or access is <strong className="text-slate-200">not us</strong>.
+            about the site or a wallet is <strong className="text-slate-200">not us</strong>.
             Do not send money, passwords, or card details. Forward it to{" "}
             {SUPPORT_EMAIL}.
           </p>

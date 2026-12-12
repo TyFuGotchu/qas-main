@@ -10,7 +10,6 @@ import { X_TRIPWIRE_URL, X_TYFU_URL } from "@/config/site";
 
 export interface ShellNav {
   projects: NavItem[];
-  bot: NavItem;
   academy: NavItem;
   extras: NavItem[];
 }
@@ -34,9 +33,6 @@ interface SiteShellProps {
   nav: ShellNav;
   chips: ShellChip[];
   ticker: ShellTicker;
-  accountHref: string;
-  accountLabel: string;
-  showAffiliates: boolean;
   communityUrl: string;
   farcasterUrl: string;
   mainClassName?: string;
@@ -70,9 +66,6 @@ export function SiteShell({
   nav,
   chips,
   ticker,
-  accountHref,
-  accountLabel,
-  showAffiliates,
   communityUrl,
   farcasterUrl,
   mainClassName,
@@ -175,13 +168,6 @@ export function SiteShell({
           ))}
         </ul>
         <div className="my-2 border-t border-[var(--qs-border)]" />
-        <Group
-          item={nav.bot}
-          pathname={pathname}
-          collapsed={collapsed}
-          open={groups[nav.bot.id] !== false}
-          onToggle={() => toggleGroup(nav.bot.id)}
-        />
         <div className="mt-0.5">
           <ItemLink item={nav.academy} pathname={pathname} collapsed={collapsed} />
         </div>
@@ -211,10 +197,6 @@ export function SiteShell({
             <Link href="/legal" className={linkClass(active(pathname, "/legal"))}>Legal</Link>
           </div>
         )}
-        <Link href={accountHref} className={linkClass(active(pathname, accountHref))}>
-          <NavIcon id="account" />
-          {collapsed ? <span className="sr-only">{accountLabel}</span> : accountLabel}
-        </Link>
         <div className={`mt-2 flex gap-2 px-2 ${collapsed ? "flex-col" : ""}`}>
           <Social href={X_TYFU_URL} label="@tyfugotchu" />
           <Social href={X_TRIPWIRE_URL} label="@tripwirescanner" />
@@ -317,7 +299,7 @@ export function SiteShell({
           </div>
         </header>
         <main className={`flex-1 px-3 py-3 sm:px-4 ${mainClassName ?? ""}`}>{children}</main>
-        <SiteFooter showAffiliates={showAffiliates} communityUrl={communityUrl} />
+        <SiteFooter communityUrl={communityUrl} />
       </div>
     </div>
   );
@@ -369,46 +351,6 @@ function NavRow({
         </ul>
       )}
     </li>
-  );
-}
-
-function Group({
-  item,
-  pathname,
-  collapsed,
-  open,
-  onToggle,
-}: {
-  item: NavItem;
-  pathname: string;
-  collapsed: boolean;
-  open: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[13px] text-[var(--qs-text)] hover:bg-[var(--qs-panel-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--qs-accent)]"
-      >
-        <span className="flex min-w-0 items-center gap-2">
-          <NavIcon id={item.id} />
-          {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
-        </span>
-        {!collapsed && <span className="text-[11px] text-[var(--qs-muted)]">{open ? "−" : "+"}</span>}
-      </button>
-      {open && !collapsed && item.children && (
-        <ul className="ml-3 border-l border-[var(--qs-border)] pl-2">
-          {item.children.map((child) => (
-            <li key={child.href}>
-              <ChildLink link={child} pathname={pathname} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }
 

@@ -8,7 +8,7 @@ export async function GET() {
   const rows = await db.execute(
     `${visibilityCte()}
      SELECT agent_id, name, score, status_label, last_probed_at FROM canon
-     WHERE ${SCORED_PREDICATE}
+     WHERE ${SCORED_PREDICATE} AND profane = 0
      ORDER BY last_probed_at DESC NULLS LAST LIMIT 40`
   );
   const entries = rows.rows.map((row) => {

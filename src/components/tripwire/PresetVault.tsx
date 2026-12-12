@@ -168,11 +168,8 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
       </div>
 
       <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-[#9AA3B2]">
-        Starting configs for the six instruments the protocol runs: NAS100, US30, XAUUSD, XAGUSD,
-        USDCAD, and US Oil — ATR scaling, session filters, and risk sizing. Locked to wallets that
-        hold 1,000,000+ $TRIPWIRE (Tier 13+) with Quant Protocol access. Copy or download a card,
-        then verify every number against your own chart and broker specs before it touches a live
-        account.
+        Saved scanner presets for holders. Locked to wallets that hold 1,000,000+ $TRIPWIRE
+        (Tier 13+). A preset is a starting note. Check every figure yourself before you use it.
       </p>
 
       <p className="mt-2 max-w-3xl font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-[#5B6472]">
@@ -187,10 +184,9 @@ export function PresetVault({ wallet }: { wallet: TripwireWalletState }) {
             Vault locked
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-[#9AA3B2]">
-            Configs, presets, and previews require two things: hold{" "}
-            {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 13, Quant Sentinel) and
-            have Quicksilver Quant Protocol access. Current rank: Tier {wallet.tier.rank} ·{" "}
-            {wallet.tier.name}. Holding C3 in Sector Control never unlocks this vault.
+            Presets stay locked until the connected wallet holds{" "}
+            {QUANT_VAULT_MIN_TOKENS.toLocaleString("en-US")} $TRIPWIRE (Tier 13). Current rank: Tier{" "}
+            {wallet.tier.rank} · {wallet.tier.name}.
           </p>
         </div>
       ) : loading ? (

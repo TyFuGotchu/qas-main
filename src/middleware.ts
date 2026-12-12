@@ -49,12 +49,11 @@ const RETIRED_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Page removed | Quicksilver Algo</title>
+<title>Page removed | Quicksilver</title>
 </head>
 <body>
 <p>This page was removed.</p>
-<p><a href="/">Quicksilver Quant Protocol</a> is an automated trading bot for TradeLocker.</p>
-<p><a href="/pricing">Full access is $199 per month</a>.</p>
+<p><a href="/">Quicksilver</a> builds onchain tools on Base.</p>
 </body>
 </html>`;
 const AUTH_ROUTES = ["/login", "/register"];
@@ -167,17 +166,39 @@ export async function middleware(request: NextRequest) {
 
   const session = await getSessionFromRequest(request);
 
-  const removedHub =
-    pathname === "/prop-firm-trading" ||
-    pathname.startsWith("/prop-firm-trading/") ||
-    pathname === "/prop-firms" ||
-    pathname.startsWith("/prop-firms/") ||
-    pathname === "/strategies" ||
-    pathname.startsWith("/strategies/") ||
-    pathname === "/markets" ||
-    pathname.startsWith("/markets/");
-  if (removedHub) {
+  const retiredToHome = [
+    "/pricing",
+    "/mentorship",
+    "/custom-bots",
+    "/bot",
+    "/tradelocker-trading-bot",
+    "/quant-protocol",
+    "/prop-firm-trading",
+    "/prop-firms",
+    "/strategies",
+    "/markets",
+    "/dashboard",
+    "/onboarding",
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+    "/refund",
+    "/affiliates",
+  ];
+  if (retiredToHome.some((prefix) => matchesPrefix(pathname, prefix))) {
     return NextResponse.redirect(new URL("/", request.url), 301);
+  }
+  const hubChild: Array<[string, string]> = [
+    ["/academy/", "/academy"],
+    ["/briefs/", "/briefs"],
+    ["/glossary/", "/glossary"],
+    ["/faq/", "/faq"],
+    ["/about/", "/about"],
+  ];
+  const hub = hubChild.find(([prefix]) => pathname.startsWith(prefix));
+  if (hub) {
+    return NextResponse.redirect(new URL(hub[1], request.url), 301);
   }
 
   if (process.env.FEATURE_DROPX !== "true" && (pathname === "/dropx" || pathname.startsWith("/dropx/"))) {
@@ -201,6 +222,23 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  const agentPage = pathname.match(/^\/valid8\/agents\/(\d+)$/);
+  if (agentPage) {
+    try {
+      const lookup = new URL("/api/v1/agent-target", request.url);
+      lookup.searchParams.set("id", agentPage[1]);
+      const response = await fetch(lookup, { cache: "no-store", signal: AbortSignal.timeout(2000) });
+      if (response.ok) {
+        const body = (await response.json()) as { to?: number | null };
+        if (body.to != null && String(body.to) !== agentPage[1]) {
+          return NextResponse.redirect(new URL(`/valid8/agents/${body.to}`, request.url), 301);
+        }
+      }
+    } catch {
+      // The agent page falls back to a permanent redirect.
+    }
+  }
+
   if (isRetiredPublicPath(pathname)) {
     return new NextResponse(RETIRED_HTML, {
       status: 410,
@@ -212,14 +250,8 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  if (pathname === "/dashboard/bot" || pathname.startsWith("/dashboard/bot/")) {
-    return NextResponse.redirect(
-      new URL("/dashboard/trading-bots/quant-protocol", request.url)
-    );
-  }
-
   if (isRetiredDashboardPath(pathname)) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/", request.url), 301);
   }
 
   if (
@@ -267,13 +299,8 @@ export async function middleware(request: NextRequest) {
   }
 
   if (isAdminRoute(pathname)) {
-    if (!session) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(loginUrl);
-    }
-    if (!session.isAdmin) {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+    if (!session || !session.isAdmin) {
+      return NextResponse.redirect(new URL("/", request.url));
     }
     return NextResponse.next();
   }
@@ -340,9 +367,7 @@ export async function middleware(request: NextRequest) {
       if (pathname.startsWith("/api/")) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(loginUrl);
+      return NextResponse.redirect(new URL("/", request.url));
     }
 
     // Onboarding gate is enforced in dashboard layout via DB-backed session.

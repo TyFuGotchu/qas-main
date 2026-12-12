@@ -49,7 +49,7 @@ export function pageMetadata(input: {
       description,
       url,
       type: "website",
-      siteName: "Quicksilver Algo Systems",
+      siteName: "Quicksilver",
       locale: "en_US",
       images: [{ url: image, width: 1200, height: 630, alt: title }],
     },

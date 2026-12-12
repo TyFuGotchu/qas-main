@@ -119,6 +119,21 @@ export async function persistProbe(
   );
 }
 
+async function markDegraded(db: Client, agentId: number, now: () => number): Promise<void> {
+  const stamp = Math.floor(now() / 1000);
+  try {
+    await db.execute({
+      sql: "UPDATE agents SET status_label = 'Degraded', last_probed_at = ? WHERE agent_id = ?",
+      args: [stamp, agentId],
+    });
+  } catch (error) {
+    logEvent("probe_degraded_failed", {
+      agentId,
+      message: error instanceof Error ? error.message : "error",
+    });
+  }
+}
+
 async function probeOne(
   db: Client,
   agentId: number,
@@ -138,7 +153,7 @@ async function probeOne(
         fetcher,
       }),
       new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error("timeout")), 25_000);
+        timer = setTimeout(() => reject(new Error("timeout")), 12_000);
       }),
     ]);
     await persistProbe(db, agentId, result);
@@ -148,6 +163,7 @@ async function probeOne(
       agentId,
       message: error instanceof Error ? error.message : "error",
     });
+    await markDegraded(db, agentId, now);
     return false;
   } finally {
     if (timer) clearTimeout(timer);
@@ -184,7 +200,7 @@ export async function probeTopRanked(
   db: Client,
   deadline: number,
   now: () => number = Date.now,
-  concurrency = 4
+  concurrency = 8
 ): Promise<number> {
   if (now() >= deadline) return 0;
   const listed = await db.execute(leaderboardStatement("agent_id, agent_uri, last_probed_at", "all"));
@@ -194,10 +210,15 @@ export async function probeTopRanked(
       uri: String(row.agent_uri ?? ""),
       probedAt: row.last_probed_at == null ? 0 : Number(row.last_probed_at),
     }))
-    .filter((item) => item.uri)
     .sort((left, right) => left.probedAt - right.probedAt);
   const fetcher = liveFetcher();
-  const probed = await runPool(todo, concurrency, deadline, now, (item) => probeOne(db, item.agentId, item.uri, fetcher, now));
+  const probed = await runPool(todo, concurrency, deadline, now, async (item) => {
+    if (!item.uri) {
+      await markDegraded(db, item.agentId, now);
+      return false;
+    }
+    return probeOne(db, item.agentId, item.uri, fetcher, now);
+  });
   logEvent("probe_top", { selected: todo.length, probed });
   return probed;
 }
@@ -279,6 +300,7 @@ export async function probeQueued(
         agentId: item.agentId,
         message: error instanceof Error ? error.message : "error",
       });
+      await markDegraded(db, item.agentId, now);
       if (item.jobId != null) {
         await db.execute({
           sql: "UPDATE jobs SET status = 'error', last_error = ?, updated_at = ? WHERE id = ?",

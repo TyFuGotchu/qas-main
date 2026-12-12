@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { DISCLAIMER } from "@/config/brand";
 import { tokenAddress, tokenLaunched } from "@/config/site";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { sparkline, ago, num } from "@/lib/valid8/format";
-import { getAgent, scoreHistory } from "@/lib/valid8/queries";
+import { resolveAgent, scoreHistory } from "@/lib/valid8/queries";
 import { RequestValidation } from "@/components/valid8/RequestValidation";
 
 export const dynamic = "force-dynamic";
@@ -16,8 +16,9 @@ type Params = { id: string };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const id = Number(params.id);
-  const agent = Number.isInteger(id) ? await getAgent(id) : null;
-  const name = agent?.name || `Agent ${id}`;
+  const gate = Number.isInteger(id) ? await resolveAgent(id) : null;
+  const agent = gate?.kind === "ok" ? gate.agent : null;
+  const name = agent?.name || "Agent";
   const score = agent?.score == null ? "unscored" : String(Math.round(agent.score));
   return pageMetadata({
     title: `${name} score ${score} | Valid8`,
@@ -31,7 +32,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function AgentProfile({ params }: { params: Params }) {
   const id = Number(params.id);
   if (!Number.isInteger(id) || id < 0) notFound();
-  const agent = await getAgent(id);
+  const gate = await resolveAgent(id);
+  if (gate.kind === "redirect") permanentRedirect(`/valid8/agents/${gate.id}`);
+  if (gate.kind === "hidden") notFound();
+  const agent = gate.kind === "ok" ? gate.agent : null;
   if (!agent) {
     return (
       <div>
@@ -111,9 +115,10 @@ export default async function AgentProfile({ params }: { params: Params }) {
 
 function ownerNode(owner: string) {
   if (!/^0x[0-9a-fA-F]{40}$/.test(owner) || /^0x0{40}$/i.test(owner)) return "—";
+  const short = `${owner.slice(0, 6)}…${owner.slice(-4)}`;
   return (
     <a className="font-mono text-[#4c8dff]" href={`https://basescan.org/address/${owner}`}>
-      {owner}
+      {short}
     </a>
   );
 }

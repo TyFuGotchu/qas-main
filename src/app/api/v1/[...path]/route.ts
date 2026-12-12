@@ -6,7 +6,7 @@ import { liveFetcher, persistProbe } from "../../../../../apps/worker/src/probe-
 import { companionAddress, tokenAddress, tokenLaunched, tokenPhase } from "@/config/site";
 import { nextTier, tierForBalance, tokensToWei } from "@/config/tiers";
 import { cachedTokenBalance, isAddress, readBurnReceipt, writerEthBalance } from "@/lib/valid8/gating";
-import { database, getAgent, leaderboard, listAgents, scoreHistory, stats } from "@/lib/valid8/queries";
+import { database, leaderboard, listAgents, resolveAgent, scoreHistory, stats, type AgentRow } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +53,7 @@ async function allow(key: string, perMinute: number): Promise<boolean> {
   return true;
 }
 
-function scorePayload(agent: NonNullable<Awaited<ReturnType<typeof getAgent>>>) {
+function scorePayload(agent: AgentRow) {
   return {
     agentId: agent.agent_id,
     name: agent.name,
@@ -213,14 +213,22 @@ export async function GET(request: Request, { params }: { params: { path: string
   }
   const agentMatch = path.match(/^agents\/(\d+)$/);
   if (agentMatch) {
-    const agent = await getAgent(Number(agentMatch[1]));
-    if (!agent) return fail("not_found", "Agent is not indexed", 404);
-    return json(publicPayload({ ...scorePayload(agent), disclaimer: DISCLAIMER }));
+    const gate = await resolveAgent(Number(agentMatch[1]));
+    if (gate.kind === "redirect") {
+      return NextResponse.redirect(new URL(`/api/v1/agents/${gate.id}`, request.url), 301);
+    }
+    if (gate.kind !== "ok") return fail("not_found", "Agent is not indexed", 404);
+    return json(publicPayload({ ...scorePayload(gate.agent), disclaimer: DISCLAIMER }));
   }
   const historyMatch = path.match(/^agents\/(\d+)\/history$/);
   if (historyMatch) {
+    const gate = await resolveAgent(Number(historyMatch[1]));
+    if (gate.kind === "redirect") {
+      return NextResponse.redirect(new URL(`/api/v1/agents/${gate.id}/history`, request.url), 301);
+    }
+    if (gate.kind !== "ok") return fail("not_found", "Agent is not indexed", 404);
     const days = Math.min(90, Math.max(1, Number(url.searchParams.get("days") || 30)));
-    return json({ agentId: Number(historyMatch[1]), days, points: await scoreHistory(Number(historyMatch[1]), days), rubric: RUBRIC_ID, disclaimer: DISCLAIMER });
+    return json({ agentId: gate.agent.agent_id, days, points: await scoreHistory(gate.agent.agent_id, days), rubric: RUBRIC_ID, disclaimer: DISCLAIMER });
   }
   return fail("not_found", "Unknown API path", 404);
 }
@@ -357,8 +365,9 @@ export async function POST(request: Request, { params }: { params: { path: strin
     const agentId = Number(body.agentId);
     if (!Number.isInteger(agentId) || agentId < 0) return fail("bad_agent", "agentId required", 400);
     if (!(await allow(`val:${ipOf(request)}`, 10))) return fail("rate_limited", "Too many validations", 429);
-    const agent = await getAgent(agentId);
-    if (!agent) return fail("not_found", "Agent is not indexed", 404);
+    const gate = await resolveAgent(agentId);
+    if (gate.kind !== "ok") return fail("not_found", "Agent is not indexed", 404);
+    const agent = gate.agent;
     if (agent.opt_out) return fail("opt_out", "This host opted out of probing", 403);
     const now = Math.floor(Date.now() / 1000);
     if (agent.last_probed_at && now - agent.last_probed_at < 600) {

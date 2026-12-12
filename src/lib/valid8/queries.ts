@@ -1,4 +1,4 @@
-import { CANONICAL_PREDICATE, SCORED_PREDICATE, leaderboardStatement, migrate, openDatabase, visibilityCte } from "@valid8/core";
+import { CANONICAL_PREDICATE, SCORED_PREDICATE, leaderboardStatement, migrate, nameHitsBlocklist, openDatabase, visibilityCte } from "@valid8/core";
 import type { Client } from "@libsql/client";
 
 let ready: Promise<Client> | null = null;
@@ -83,6 +83,40 @@ export async function getAgent(id: number): Promise<AgentRow | null> {
   return row ? mapAgent(row as unknown as Record<string, unknown>) : null;
 }
 
+export type AgentGate =
+  | { kind: "missing" }
+  | { kind: "redirect"; id: number }
+  | { kind: "hidden" }
+  | { kind: "ok"; agent: AgentRow };
+
+/** Public agent read. Duplicate ids redirect to the kept id. Profane names stay hidden. */
+export async function resolveAgent(id: number): Promise<AgentGate> {
+  const db = await database();
+  const result = await db.execute({
+    sql: `${visibilityCte()}
+      SELECT ${COLUMNS}, profane, uri_key,
+        MIN(agent_id) OVER (PARTITION BY uri_key) AS uri_keep,
+        MIN(agent_id) OVER (PARTITION BY endpoint_key) AS ep_keep
+      FROM canon WHERE agent_id = ?`,
+    args: [id],
+  });
+  const row = result.rows[0] as Record<string, unknown> | undefined;
+  if (!row) return { kind: "missing" };
+  const self = Number(row.agent_id);
+  const uriKey = String(row.uri_key ?? "");
+  const uriKeep = Number(row.uri_keep);
+  const epKeep = Number(row.ep_keep);
+  if (!uriKey.startsWith("id:") && Number.isInteger(uriKeep) && uriKeep !== self) {
+    return { kind: "redirect", id: uriKeep };
+  }
+  if (Number.isInteger(epKeep) && epKeep !== self) {
+    return { kind: "redirect", id: epKeep };
+  }
+  const name = String(row.name ?? "");
+  if (Number(row.profane) === 1 || nameHitsBlocklist(name)) return { kind: "hidden" };
+  return { kind: "ok", agent: mapAgent(row) };
+}
+
 export interface AgentQuery {
   q?: string;
   protocol?: string;
@@ -97,7 +131,7 @@ export interface AgentQuery {
 
 export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[]; total: number }> {
   const db = await database();
-  const where: string[] = [query.includeBulk ? CANONICAL_PREDICATE : SCORED_PREDICATE];
+  const where: string[] = [query.includeBulk ? `${CANONICAL_PREDICATE} AND profane = 0` : SCORED_PREDICATE];
   const args: Array<string | number> = [];
   if (query.protocol) {
     where.push("protocols LIKE ?");
@@ -144,7 +178,10 @@ export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[];
     sql: `${visibilityCte()} SELECT ${COLUMNS} FROM canon ${clause} ORDER BY ${order} LIMIT 50 OFFSET ?`,
     args: [...args, offset],
   });
-  return { rows: result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>)), total };
+  const rows = result.rows
+    .map((row) => mapAgent(row as unknown as Record<string, unknown>))
+    .filter((row) => !nameHitsBlocklist(row.name));
+  return { rows, total };
 }
 
 export async function leaderboard(kind: string): Promise<AgentRow[]> {

@@ -21,8 +21,8 @@ export const SUPPORT_HOURS = "Monday–Friday, 9:00 AM – 6:00 PM ET";
 /** Public anti-impersonation policy. Do not add Discord/Telegram as official support. */
 export const OFFICIAL_CONTACT_POLICY = {
   email: CANONICAL_SUPPORT_EMAIL,
-  loginUrl: "https://quicksilveralgo.com/login",
-  oneOnOne: "Google Meet only, scheduled by email after you are a client",
+  loginUrl: "https://quicksilveralgo.com/",
+  oneOnOne: "Email only. Quicksilver does not book paid sessions from this site",
   never: [
     "Discord",
     "Telegram",
@@ -44,35 +44,35 @@ export interface FaqItem {
   answer: string;
 }
 
-export const FAQ_CATEGORIES = ["Bot", "Billing", "Account"] as const;
+export const FAQ_CATEGORIES = ["Studio", "Valid8", "Tripwire"] as const;
 
 export const SITE_FAQS: FaqItem[] = [
   {
     id: "what-is-quicksilver",
-    category: "Bot",
+    category: "Studio",
     question: "What is Quicksilver?",
     answer:
-      "Quicksilver Quant Protocol is an automated trading bot for TradeLocker. It is $199 every 30 days, or $1,499 for 12 months as one payment with no auto-renewal. Purchases are on Whop.",
+      "Quicksilver is an independent dev studio building onchain tools on Base: Valid8 agent health scores, Tripwire token scanning, and the $VLD8 token.",
   },
   {
     id: "where-it-runs",
-    category: "Bot",
-    question: "Where does the bot run?",
+    category: "Valid8",
+    question: "What does Valid8 score?",
     answer:
-      "The bot is available on TradeLocker. Quicksilver is not a broker. You use your own TradeLocker account.",
+      "Valid8 scores public ERC-8004 agent endpoints on Base. A score is an automated health check. It is not an audit or an endorsement.",
   },
   {
-    id: "price",
-    category: "Billing",
-    question: "How much does it cost?",
+    id: "tripwire",
+    category: "Tripwire",
+    question: "What does Tripwire scan?",
     answer:
-      "Quant Protocol is $199 every 30 days, or $1,499 for 12 months (one payment, no auto-renewal). 1-on-1 Trading Mentorship is $179 one-time for two private 1-hour sessions. Quant Protocol + Setup & Guidance Session is $297 at checkout ($98 setup session plus your first $199 month), then $199 every 30 days. Custom bots start at $349 by inquiry. Prop Firm Protocol is free. Paid plans are on Whop.",
+      "Tripwire scans token contracts on Base. A scan is a filter. It is not a price and not a recommendation.",
   },
   {
     id: "contact-support",
-    category: "Account",
+    category: "Studio",
     question: "How do I contact support?",
-    answer: `Email ${SUPPORT_EMAIL}. Official support is email only. Log in at https://quicksilveralgo.com/login.`,
+    answer: `Email ${SUPPORT_EMAIL}. Official support is email only.`,
   },
 ];
 
@@ -82,19 +82,19 @@ export function getFaqsByCategory(category: string): FaqItem[] {
 
 export const SUPPORT_TOPICS = [
   {
-    title: "Bot access",
-    description: "Quicksilver Quant Protocol on TradeLocker",
-    subject: "TradeLocker bot",
+    title: "Valid8",
+    description: "Agent scores, the API, badges, and the leaderboard",
+    subject: "Valid8",
   },
   {
-    title: "Billing",
-    description: "Billing is handled on Whop, including the $199 monthly Quant Protocol plan",
-    subject: "Billing",
+    title: "Tripwire",
+    description: "Token scans on Base",
+    subject: "Tripwire",
   },
   {
-    title: "Login",
-    description: "Account access and password help",
-    subject: "Account",
+    title: "$VLD8",
+    description: "The Valid8 token on Base via Mint Club",
+    subject: "VLD8",
   },
 ] as const;
 

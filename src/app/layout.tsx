@@ -17,28 +17,30 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const HOME_TITLE = "Quicksilver Algo Systems";
-const HOME_DESCRIPTION = "Onchain AI tools and trading algos on Base.";
+const HOME_TITLE = "Quicksilver | Onchain tools built on Base";
+const HOME_DESCRIPTION =
+  "Quicksilver builds open onchain infrastructure on Base: Valid8 agent health scores, Tripwire token scanning and the $VLD8 token.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: HOME_TITLE,
-    template: "%s | Quicksilver Algo",
+    template: "%s | Quicksilver",
   },
   description: HOME_DESCRIPTION,
-  applicationName: "Quicksilver Algo Systems",
-  authors: [{ name: "Quicksilver Algo Systems", url: SITE_ORIGIN }],
-  creator: "Quicksilver Algo Systems",
-  publisher: "Quicksilver Algo Systems",
-  category: "Finance",
+  applicationName: "Quicksilver",
+  authors: [{ name: "Quicksilver", url: SITE_ORIGIN }],
+  creator: "Quicksilver",
+  publisher: "Quicksilver",
+  category: "Software",
   keywords: [
-    "Quicksilver Algo Systems",
+    "Quicksilver",
     "Valid8",
+    "Tripwire",
     "ERC-8004",
+    "x402",
     "Base",
-    "TradeLocker bot",
-    "Quicksilver Quant Protocol",
+    "$VLD8",
   ],
   icons: {
     icon: [
@@ -52,12 +54,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_ORIGIN,
-    siteName: "Quicksilver Algo Systems",
+    siteName: "Quicksilver",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     images: [
       {
-        url: "/og?title=Quicksilver%20Algo%20Systems",
+        url: "/og?title=Quicksilver%20%7C%20Onchain%20tools%20built%20on%20Base",
         width: 1200,
         height: 630,
         alt: HOME_TITLE,
@@ -69,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/og?title=Quicksilver%20Algo%20Systems"],
+    images: ["/og?title=Quicksilver%20%7C%20Onchain%20tools%20built%20on%20Base"],
   },
   robots: {
     index: true,

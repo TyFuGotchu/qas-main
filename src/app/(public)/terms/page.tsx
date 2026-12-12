@@ -3,14 +3,12 @@ import Link from "next/link";
 import { LegalDraft } from "@/components/legal/LegalDraft";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/support";
-import { WHOP_LINKS } from "@/lib/whop";
 
-const TITLE = "Terms of Service | Quicksilver Algo";
 const DESCRIPTION =
-  "Quicksilver Algo terms. Education and software only. Not financial advice. Purchases and billing are handled through Whop.";
+  "Terms for Quicksilver software and data tools on Base. Not financial advice. Quicksilver is not a broker, exchange or investment adviser.";
 
 export const metadata: Metadata = pageMetadata({
-  title: TITLE,
+  title: "Terms of Service | Quicksilver",
   description: DESCRIPTION,
   path: "/terms",
 });
@@ -24,45 +22,18 @@ export default function TermsPage() {
         { name: "Terms", path: "/terms" },
       ]}
     >
-      <p>Last updated December 4, 2026.</p>
+      <p>Last updated December 11, 2026.</p>
       <p>
-        Quicksilver Algo Systems provides education and software, including the
-        Quicksilver Quant Protocol bot for TradeLocker. The software is a tool.
-        It is not a broker, a prop firm, an investment adviser, or a signal
-        service.
+        Quicksilver builds software and data tools, including Valid8 agent health scores, Tripwire token scans, and pages about the $VLD8 token on Base. The tools read public onchain data and public endpoints. They are not a broker, an exchange, or an investment adviser.
       </p>
       <p>
-        Nothing on this site is financial, investment, tax, or trading advice.
-        You are responsible for your own decisions. Trading carries substantial
-        risk, and you can lose some or all of the money in an account you
-        connect. Past performance and examples are not future results. Results
-        are not guaranteed.
+        Nothing on this site is financial, investment, or tax advice. Crypto assets are volatile and can lose value. You can lose what you commit to a token, an agent, or a transaction. A score, a scan, or a countdown is not a promise of profit.
       </p>
       <p>
-        Purchases and billing are handled through Whop, not through this
-        website. The store is{" "}
-        <a
-          href={WHOP_LINKS.store}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#7FE7DC] hover:underline"
-        >
-          {WHOP_LINKS.store}
-        </a>
-        . Whop&apos;s checkout terms apply to payment, renewal, and cancellation
-        for products sold there. Quant Protocol 12 months is one payment and
-        does not auto-renew. Custom bot builds are quotes from an inquiry form
-        and are not a checkout on this site.
+        Valid8 scores are automated technical checks. They are not an audit, an endorsement, or a statement about an agent owner. Tripwire scans are filters built on third-party and onchain data. A clean reading is not a safety guarantee. Quicksilver does not custody tokens and does not hold customer funds.
       </p>
       <p>
-        An account on quicksilveralgo.com is separate from a Whop membership.
-        Existing accounts on this site stay as they are. Community access,
-        courses, and briefs are on Whop.
-      </p>
-      <p>
-        You may not misuse the software, resell access, or present Quicksilver
-        as a promise of profit. We may suspend site access that breaks these
-        terms or the law.
+        You may not misuse the site, scrape it in a way that degrades the service, or present Quicksilver as a promise of profit. We may suspend access that breaks these terms or the law.
       </p>
       <p>
         Questions:{" "}
@@ -70,23 +41,9 @@ export default function TermsPage() {
           {SUPPORT_EMAIL}
         </a>
         . See also{" "}
-        <Link href="/privacy" className="text-[#7FE7DC] hover:underline">
-          Privacy
-        </Link>{" "}
-        and{" "}
-        <Link href="/refund" className="text-[#7FE7DC] hover:underline">
-          Refunds
-        </Link>
-        .
-      </p>
-      <h2>Valid8</h2>
-      <p>
-        Valid8 scores are automated technical checks of
-        agent endpoints. They are not an audit, an endorsement, or a statement
-        about an agent owner. Quicksilver does not custody tokens. VLD8, when it
-        exists, is access, burn, and status only. A validation credit stored by
-        the site is an off-chain counter. It is not transferable and it is not
-        redeemable for cash.
+        <Link href="/privacy" className="text-[#7FE7DC] hover:underline">Privacy</Link>
+        {" "}and{" "}
+        <Link href="/legal" className="text-[#7FE7DC] hover:underline">Legal</Link>.
       </p>
     </LegalDraft>
   );

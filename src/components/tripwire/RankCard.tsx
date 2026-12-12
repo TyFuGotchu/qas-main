@@ -78,7 +78,7 @@ export function RankCard({ wallet }: { wallet: TripwireWalletState }) {
                 {wallet.isConnected ? `${formatExactTokens(balanceTokens)}` : "—"}
               </p>
               <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5B6472]">
-                {quantUnlocked ? "Quant Protocol unlocked" : "Quant Protocol locked"}
+                {quantUnlocked ? "Holder vault open" : "Holder vault locked"}
               </p>
             </div>
           </div>

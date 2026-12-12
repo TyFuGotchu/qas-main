@@ -25,14 +25,9 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { id: "dashboard", href: "/dashboard", label: "Home", icon: LayoutDashboard },
-  {
-    id: "bot",
-    href: TRADING_BOTS_NAV.quantProtocol,
-    label: "Bot",
-    icon: Zap,
-  },
-  { id: "pricing", href: "/pricing", label: "Pricing", icon: LayoutDashboard },
+  { id: "home", href: "/", label: "Home", icon: LayoutDashboard },
+  { id: "valid8", href: "/valid8", label: "Valid8", icon: Zap },
+  { id: "tripwire", href: "/tripwire", label: "Tripwire", icon: LayoutDashboard },
   { id: "support", href: "/support", label: "Support", icon: LayoutDashboard },
 ];
 
@@ -202,7 +197,7 @@ export function Sidebar({ mobileOpen = false, onNavigate }: SidebarProps) {
               QS<span className="text-cyan-400">.ALGO</span>
             </span>
             <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">
-              TradeLocker bot
+              Onchain tools
             </span>
           </div>
         </div>

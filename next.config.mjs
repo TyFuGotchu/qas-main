@@ -34,18 +34,43 @@ const nextConfig = {
     serverComponentsExternalPackages: ["pg"],
   },
   async redirects() {
-    const bot = "/tradelocker-trading-bot";
     const prop = "/";
     const moved = (source, destination) => ({
       source,
       destination,
       statusCode: 301,
     });
+    const home = "/";
+    const prefixes = [
+      "/pricing",
+      "/mentorship",
+      "/custom-bots",
+      "/bot",
+      "/tradelocker-trading-bot",
+      "/quant-protocol",
+      "/prop-firm-trading",
+      "/prop-firms",
+      "/strategies",
+      "/markets",
+      "/dashboard",
+      "/onboarding",
+      "/login",
+      "/register",
+      "/forgot-password",
+      "/reset-password",
+      "/refund",
+      "/affiliates",
+    ];
+    const hubs = [
+      ["/academy/:path*", "/academy"],
+      ["/briefs/:path*", "/briefs"],
+      ["/glossary/:path*", "/glossary"],
+      ["/faq/:path*", "/faq"],
+      ["/about/:path*", "/about"],
+    ];
     return [
-      moved("/bot", bot),
-      moved("/bot/:path*", bot),
-      moved("/quant-protocol", bot),
-      moved("/quant-protocol/:path*", bot),
+      ...prefixes.flatMap((source) => [moved(source, home), moved(`${source}/:path*`, home)]),
+      ...hubs.map(([source, destination]) => moved(source, destination)),
       moved("/prop-firm", prop),
       moved("/prop-firm/:path*", prop),
       moved("/launch", prop),

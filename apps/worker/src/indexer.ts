@@ -38,7 +38,7 @@ export async function backfillOwners(
   db: Client,
   deadline: number,
   now: () => number = Date.now,
-  limit = 800
+  limit = 2000
 ): Promise<number> {
   if (now() >= deadline) return 0;
   const urls = await filterLiveRpcs(rpcUrlsFromEnv());
@@ -46,8 +46,9 @@ export async function backfillOwners(
   const client = makePublicClient(urls);
   const missing = await db.execute({
     sql: `SELECT agent_id FROM agents
-      WHERE owner IS NULL OR btrim(owner) = ''
-      ORDER BY CASE WHEN score IS NOT NULL THEN 0 ELSE 1 END, agent_id ASC
+      WHERE score IS NOT NULL
+        AND (owner IS NULL OR btrim(owner) = '')
+      ORDER BY score DESC NULLS LAST, agent_id ASC
       LIMIT ?`,
     args: [limit],
   });
