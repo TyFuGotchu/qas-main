@@ -11,10 +11,11 @@ import { getProjects } from "@/config/projects";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { tokenPageMetadata } from "@/lib/seo/metadata";
+import { OfficialLinks } from "@/components/valid8/OfficialLinks";
 import { formatLaunchEt, formatLaunchUtc } from "@/lib/valid8/format";
 import { stats } from "@/lib/valid8/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const valid8Token = getProjects().find((project) => project.slug === "valid8");
 
@@ -24,7 +25,12 @@ export const metadata: Metadata = tokenPageMetadata(
 );
 
 export default async function TokenPage() {
-  const live = await stats();
+  let live = { indexed: 0, scored: 0, healthy: 0, burned: null as string | null };
+  try {
+    live = await stats();
+  } catch {
+    live = { indexed: 0, scored: 0, healthy: 0, burned: null };
+  }
   const phase = tokenPhase();
   const address = tokenAddress();
   const launch = launchAt();
@@ -42,6 +48,7 @@ export default async function TokenPage() {
       ])}
     />
     <div className="max-w-3xl space-y-3 text-[14px]">
+      <OfficialLinks />
       {phase === "unset" || !address ? (
         <p className="qs-panel px-3 py-2">Token not launched yet. Reads and badges stay free.</p>
       ) : launched ? (

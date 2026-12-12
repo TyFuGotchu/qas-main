@@ -1,6 +1,7 @@
 import { getNav } from "@/config/nav";
 import { getProjects } from "@/config/projects";
-import { COMMUNITY_URL, FARCASTER_URL, tokenLaunched } from "@/config/site";
+import { COMMUNITY_URL, FARCASTER_PROFILE_URL, FARCASTER_URL, tokenLaunched } from "@/config/site";
+import { agentIndexLine } from "@/lib/valid8/format";
 import { stats } from "@/lib/valid8/queries";
 import { SiteShell, type ShellChip, type ShellTicker } from "@/components/shell/SiteShell";
 
@@ -19,7 +20,7 @@ export async function AppFrame({
       chips={chips}
       ticker={ticker}
       communityUrl={COMMUNITY_URL}
-      farcasterUrl={FARCASTER_URL}
+      farcasterUrl={FARCASTER_URL || FARCASTER_PROFILE_URL}
       mainClassName={mainClassName}
     >
       {children}
@@ -49,7 +50,7 @@ async function loadTicker(): Promise<ShellTicker> {
     const live = await stats();
     const healthyPct = live.scored > 0 ? Math.round((live.healthy / live.scored) * 100) : null;
     return {
-      indexed: live.indexed.toLocaleString("en-US"),
+      indexed: agentIndexLine(live.indexed),
       scored: live.scored.toLocaleString("en-US"),
       healthy: healthyPct == null ? "—" : `${healthyPct}%`,
       burned: tokenLaunched() && live.burned ? live.burned : "—",

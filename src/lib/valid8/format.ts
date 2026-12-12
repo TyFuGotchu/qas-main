@@ -1,3 +1,15 @@
+/** Public index stat. The 50K figure is agents in the registry, not health scores. */
+export function agentIndexLine(indexed: number): string {
+  if (Number.isFinite(indexed) && indexed >= 50_000) return "50K+ agents indexed";
+  if (!Number.isFinite(indexed) || indexed < 0) return "Agents indexed";
+  return `${indexed.toLocaleString("en-US")} agents indexed`;
+}
+
+export function scoredLine(scored: number): string {
+  const count = Number.isFinite(scored) && scored >= 0 ? scored : 0;
+  return `${count.toLocaleString("en-US")} scored`;
+}
+
 export function formatLaunchEt(iso: string): string {
   const date = new Date(iso);
   if (!Number.isFinite(date.getTime())) return "—";

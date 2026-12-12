@@ -291,8 +291,8 @@ export function SiteShell({
             })}
           </div>
           <div className="flex gap-4 overflow-x-auto border-t border-[var(--qs-border)] px-3 py-1 text-[11px] text-[var(--qs-muted)]">
-            <TickerItem label="Agents indexed" value={ticker.indexed} />
-            <TickerItem label="Scored" value={ticker.scored} />
+            <TickerItem label="" value={ticker.indexed} />
+            <TickerItem label="" value={`${ticker.scored} scored`} />
             <TickerItem label="Healthy" value={ticker.healthy} />
             <TickerItem label="$VLD8 burned" value={ticker.burned} />
             <TickerItem label="Tripwire scans" value={ticker.scans} />
@@ -308,7 +308,8 @@ export function SiteShell({
 function TickerItem({ label, value }: { label: string; value: string }) {
   return (
     <span className="shrink-0">
-      {label} <strong className="font-semibold text-white">{value}</strong>
+      {label ? `${label} ` : null}
+      <strong className="font-semibold text-white">{value}</strong>
     </span>
   );
 }

@@ -5,6 +5,7 @@ import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { X_TRIPWIRE_URL, X_TYFU_URL, launchAt } from "@/config/site";
 import { organizationJsonLd, tripwireAppJsonLd, valid8AppJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { agentIndexLine, scoredLine } from "@/lib/valid8/format";
 import { stats } from "@/lib/valid8/queries";
 
 const TITLE = "Quicksilver | Onchain tools built on Base";
@@ -22,16 +23,14 @@ export const revalidate = 60;
 const COMING_NETWORKS = ["Ethereum", "Arbitrum", "Optimism", "Solana"];
 
 export default async function HomePage() {
-  let indexed = "—";
-  let scored = "—";
-  let healthy = "—";
+  let indexedLine = "Agents indexed";
+  let scored = "— scored";
   try {
     const live = await stats();
-    indexed = live.indexed.toLocaleString("en-US");
-    scored = live.scored.toLocaleString("en-US");
-    healthy = live.healthy.toLocaleString("en-US");
+    indexedLine = agentIndexLine(live.indexed);
+    scored = scoredLine(live.scored);
   } catch {
-    // The cards keep their height when the index is unreachable.
+    // The card keeps its height when the index is unreachable.
   }
 
   return (
@@ -81,11 +80,8 @@ export default async function HomePage() {
             <p className="mt-2 text-[13px] leading-relaxed text-[var(--qs-muted)]">
               Health scores for every ERC-8004 agent on Base.
             </p>
-            <dl className="mt-4 grid grid-cols-3 gap-2 text-[12px]">
-              <Count label="Indexed" value={indexed} />
-              <Count label="Scored" value={scored} />
-              <Count label="Healthy" value={healthy} />
-            </dl>
+            <p className="mt-4 text-[14px] font-medium text-white">{indexedLine}</p>
+            <p className="mt-1 font-mono text-[13px] tabular-nums text-[var(--qs-muted)]">{scored}</p>
             <Link href="/valid8" className="mt-auto pt-4 text-[13px] text-[var(--qs-accent-2)]">
               Open Valid8
             </Link>
@@ -158,15 +154,6 @@ export default async function HomePage() {
           </Link>
         </p>
       </section>
-    </div>
-  );
-}
-
-function Count({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-[10px] uppercase tracking-wide text-[var(--qs-muted)]">{label}</dt>
-      <dd className="font-mono text-[16px] tabular-nums text-white">{value}</dd>
     </div>
   );
 }

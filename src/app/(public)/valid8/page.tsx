@@ -9,10 +9,11 @@ import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { valid8AppJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { OverviewBoard, type BoardAgent } from "@/components/valid8/OverviewBoard";
-import { formatLaunchEt, formatLaunchUtc } from "@/lib/valid8/format";
+import { OfficialLinks } from "@/components/valid8/OfficialLinks";
+import { agentIndexLine, formatLaunchEt, formatLaunchUtc, scoredLine } from "@/lib/valid8/format";
 import { leaderboard, listAgents, stats, type AgentRow } from "@/lib/valid8/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "Valid8: AI Agent Health Scores on Base | ERC-8004",
@@ -36,12 +37,25 @@ function toBoard(agent: AgentRow): BoardAgent {
 }
 
 export default async function Valid8Page() {
-  const [live, top, recent, fresh] = await Promise.all([
-    stats(),
-    leaderboard("all"),
-    leaderboard("newest"),
-    listAgents({ sort: "id", page: 1 }),
-  ]);
+  let live = { indexed: 0, scored: 0, healthy: 0, burned: null as string | null };
+  let top: AgentRow[] = [];
+  let recent: AgentRow[] = [];
+  let fresh: AgentRow[] = [];
+  let unavailable = false;
+  try {
+    const [statsRow, all, newest, listed] = await Promise.all([
+      stats(),
+      leaderboard("all"),
+      leaderboard("newest"),
+      listAgents({ sort: "id", page: 1 }),
+    ]);
+    live = statsRow;
+    top = all;
+    recent = newest;
+    fresh = listed.rows;
+  } catch {
+    unavailable = true;
+  }
   const phase = tokenPhase();
   const address = tokenAddress();
   const launch = launchAt();
@@ -54,15 +68,23 @@ export default async function Valid8Page() {
         <p className="mt-1 max-w-2xl text-[13px] text-[var(--qs-muted)]">
           {BRAND_SUBTITLE}. A public technical-health checker for ERC-8004 agents on Base. Scores, badges, a token-gated API, and an MCP server.
         </p>
+        {unavailable ? null : (
+          <p className="mt-2 text-[13px] text-white">
+            {agentIndexLine(live.indexed)}
+            <span className="text-[var(--qs-muted)]"> · {scoredLine(live.scored)}</span>
+          </p>
+        )}
       </header>
+      <OfficialLinks />
+      {unavailable ? <p className="qs-panel px-3 py-2 text-[13px] text-[var(--qs-muted)]">The index is refreshing. Try again in a moment.</p> : null}
       <TokenStatus phase={phase} address={address} launch={launch} />
-      {empty ? (
-        <FirstRun />
+      {unavailable || empty ? (
+        unavailable ? null : <FirstRun />
       ) : (
         <OverviewBoard
           top={top.slice(0, 15).map(toBoard)}
           recent={recent.slice(0, 15).map(toBoard)}
-          fresh={fresh.rows.slice(0, 15).map(toBoard)}
+          fresh={fresh.slice(0, 15).map(toBoard)}
           rows={top.map(toBoard)}
         />
       )}

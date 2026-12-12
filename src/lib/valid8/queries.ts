@@ -1,5 +1,6 @@
 import { CANONICAL_PREDICATE, SCORED_PREDICATE, leaderboardStatement, migrate, nameHitsBlocklist, openDatabase, visibilityCte } from "@valid8/core";
 import type { Client } from "@libsql/client";
+import { remember } from "@/lib/valid8/cache";
 
 let ready: Promise<Client> | null = null;
 
@@ -133,7 +134,25 @@ export interface AgentQuery {
   page?: number;
 }
 
-export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[]; total: number }> {
+function agentCacheKey(query: AgentQuery): string {
+  return [
+    query.q ?? "",
+    query.protocol ?? "",
+    query.status ?? "",
+    query.minScore ?? "",
+    query.founding ? "1" : "0",
+    query.x402 ? "1" : "0",
+    query.includeBulk ? "1" : "0",
+    query.sort ?? "score",
+    query.page ?? 1,
+  ].join("|");
+}
+
+export function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[]; total: number }> {
+  return remember(`agents:${agentCacheKey(query)}`, () => loadAgents(query));
+}
+
+async function loadAgents(query: AgentQuery): Promise<{ rows: AgentRow[]; total: number }> {
   const db = await database();
   const where: string[] = [query.includeBulk ? `${CANONICAL_PREDICATE} AND profane = 0` : SCORED_PREDICATE];
   const args: Array<string | number> = [];
@@ -188,12 +207,16 @@ export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[];
   return { rows, total };
 }
 
-export async function leaderboard(kind: string): Promise<AgentRow[]> {
-  const db = await database();
+export function leaderboard(kind: string): Promise<AgentRow[]> {
   const tab = kind === "week" || kind === "newest" ? kind : "all";
+  return remember(`leaderboard:${tab}`, () => loadLeaderboard(tab));
+}
+
+async function loadLeaderboard(tab: string): Promise<AgentRow[]> {
+  const db = await database();
   const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600;
   const result = await db.execute({
-    sql: leaderboardStatement(COLUMNS, tab),
+    sql: leaderboardStatement(COLUMNS, tab as "all" | "week" | "newest"),
     args: tab === "week" ? [since] : [],
   });
   return result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>));
@@ -209,7 +232,16 @@ export async function scoreHistory(agentId: number, days: number): Promise<Array
   return result.rows.map((row) => ({ t: Number(row.probed_at), score: Number(row.score) }));
 }
 
-export async function stats(): Promise<{
+export function stats(): Promise<{
+  indexed: number;
+  scored: number;
+  healthy: number;
+  burned: string | null;
+}> {
+  return remember("stats", loadStats);
+}
+
+async function loadStats(): Promise<{
   indexed: number;
   scored: number;
   healthy: number;

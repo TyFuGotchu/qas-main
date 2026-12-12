@@ -62,14 +62,30 @@ const nextConfig = {
       "/affiliates",
     ];
     const hubs = [
-      ["/academy/:path*", "/academy"],
-      ["/briefs/:path*", "/briefs"],
-      ["/glossary/:path*", "/glossary"],
-      ["/faq/:path*", "/faq"],
-      ["/about/:path*", "/about"],
+      ["/academy/:path+", "/academy"],
+      ["/briefs/:path+", "/briefs"],
+      ["/glossary/:path+", "/glossary"],
+      ["/faq/:path+", "/faq"],
+      ["/about/:path+", "/about"],
     ];
+    const canonicalHost = {
+      type: "host",
+      value: "www.quicksilveralgo.com",
+    };
     return [
-      ...prefixes.flatMap((source) => [moved(source, home), moved(`${source}/:path*`, home)]),
+      {
+        source: "/:path+",
+        has: [canonicalHost],
+        destination: "https://quicksilveralgo.com/:path+",
+        statusCode: 301,
+      },
+      {
+        source: "/",
+        has: [canonicalHost],
+        destination: "https://quicksilveralgo.com",
+        statusCode: 301,
+      },
+      ...prefixes.flatMap((source) => [moved(source, home), moved(`${source}/:path+`, home)]),
       ...hubs.map(([source, destination]) => moved(source, destination)),
       moved("/prop-firm", prop),
       moved("/prop-firm/:path*", prop),

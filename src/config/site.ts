@@ -20,6 +20,12 @@ export const FEATURE_DROPX = process.env.FEATURE_DROPX === "true";
 
 export const X_TYFU_URL = "https://x.com/tyfugotchu";
 export const X_TRIPWIRE_URL = "https://x.com/tripwirescanner";
+export const FARCASTER_PROFILE_URL = "https://farcaster.xyz/tyfugotchu";
+export const GITHUB_REPO_URL = "https://github.com/TyFuGotchu/qas-main";
+export const SUPPORT_EMAIL = "supportteam@quicksilveralgo.com";
+export const VLD8_CONTRACT = "0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2";
+export const VLD8_MINT_URL = "https://mint.club/token/base/VLD8";
+export const VLD8_BASESCAN_URL = `https://basescan.org/token/${VLD8_CONTRACT}`;
 
 /** Used when LAUNCH_AT is unset. Saturday Dec 12, 2026, 4:00 PM ET. */
 export const DEFAULT_LAUNCH_AT = "2026-12-12T21:00:00Z";

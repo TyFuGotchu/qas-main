@@ -5,10 +5,10 @@ import { DISCLAIMER } from "@/config/brand";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { agentsDatasetJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { ago, num } from "@/lib/valid8/format";
-import { listAgents, stats, type AgentQuery } from "@/lib/valid8/queries";
+import { agentIndexLine, ago, num, scoredLine } from "@/lib/valid8/format";
+import { listAgents, stats, type AgentQuery, type AgentRow } from "@/lib/valid8/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "ERC-8004 Agent Index on Base | Valid8",
@@ -42,7 +42,22 @@ export default async function AgentsPage({
   searchParams: Record<string, string | string[] | undefined>;
 }) {
   const query = queryFrom(searchParams);
-  const [{ rows, total }, live] = await Promise.all([listAgents(query), stats()]);
+  let rows: AgentRow[] = [];
+  let total = 0;
+  let live = { indexed: 0, scored: 0 };
+  try {
+    const [listed, statsRow] = await Promise.all([listAgents(query), stats()]);
+    rows = listed.rows;
+    total = listed.total;
+    live = statsRow;
+  } catch {
+    return (
+      <div className="space-y-3">
+        <h1 className="text-[28px] font-bold text-white">ERC-8004 agents on Base</h1>
+        <p className="text-[13px] text-[#7d8590]">The index is refreshing. Try again in a moment.</p>
+      </div>
+    );
+  }
   const page = query.page ?? 1;
   const pages = Math.max(1, Math.ceil(total / 50));
   if (live.indexed === 0) {
@@ -58,6 +73,10 @@ export default async function AgentsPage({
     <div>
       <JsonLdScript data={agentsDatasetJsonLd()} />
       <h1 className="text-[28px] font-bold text-white">ERC-8004 agents on Base</h1>
+      <p className="mt-1 text-[13px] text-white">
+        {agentIndexLine(live.indexed)}
+        <span className="text-[#7d8590]"> · {scoredLine(live.scored)}</span>
+      </p>
       <p className="mt-1 text-[13px] text-[#7d8590]">{total.toLocaleString("en-US")} matching. Duplicate registrations are hidden. Junk and unscored rows are hidden unless included.</p>
       <form className="mt-3 flex flex-wrap gap-2 text-[13px]" action="/valid8/agents">
         <input name="q" aria-label="Search agents" defaultValue={query.q} placeholder="Name, id, owner, host" className="rounded border border-[#1b222c] bg-[#0d1117] px-2 py-1" />

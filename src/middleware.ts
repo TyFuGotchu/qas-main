@@ -150,7 +150,21 @@ function isDashboardRoute(pathname: string): boolean {
   return pathname.startsWith("/dashboard");
 }
 
+function canonicalHostRedirect(request: NextRequest): NextResponse | null {
+  const forwarded = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() || "";
+  const host = (forwarded || request.headers.get("host") || "").split(",")[0].trim().replace(/:\d+$/, "").toLowerCase();
+  const proto = (request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https").toLowerCase();
+  const apex = host === "quicksilveralgo.com" || host === "www.quicksilveralgo.com";
+  if (!apex) return null;
+  if (host === "quicksilveralgo.com" && proto === "https") return null;
+  const dest = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://quicksilveralgo.com");
+  return NextResponse.redirect(dest, 301);
+}
+
 export async function middleware(request: NextRequest) {
+  const canonical = canonicalHostRedirect(request);
+  if (canonical) return canonical;
+
   const { pathname } = request.nextUrl;
 
   if (pathname.length > 1 && pathname.endsWith("/") && !pathname.startsWith("/api")) {
@@ -199,7 +213,7 @@ export async function middleware(request: NextRequest) {
   ];
   const hub = hubChild.find(([prefix]) => pathname.startsWith(prefix));
   if (hub) {
-    return NextResponse.redirect(new URL(hub[1], request.url), 301);
+    return NextResponse.redirect(new URL(hub[1], publicOrigin(request)), 301);
   }
 
   if (process.env.FEATURE_DROPX !== "true" && (pathname === "/dropx" || pathname.startsWith("/dropx/"))) {
