@@ -55,7 +55,7 @@ export async function runTick(options?: {
     } catch (error) {
       logEvent("index_failed", { message: error instanceof Error ? error.message : "error" });
     }
-    probed += await probeTopRanked(db, deadline, clock);
+    probed += await probeTopRanked(db, clock() + 60_000, clock, 8, Math.floor(started / 1000));
     probed += await probeQueued(db, deadline, clock);
   } finally {
     await releaseLease(db, owner);

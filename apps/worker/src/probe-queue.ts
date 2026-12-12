@@ -204,10 +204,11 @@ export async function probeTopRanked(
   db: Client,
   deadline: number,
   now: () => number = Date.now,
-  concurrency = 8
+  concurrency = 8,
+  onlyBefore?: number
 ): Promise<number> {
   if (now() >= deadline) return 0;
-  const tickStart = Math.floor(now() / 1000);
+  const tickStart = onlyBefore ?? Math.floor(now() / 1000);
   const fetcher = liveFetcher();
   let probed = 0;
   let selected = 0;
@@ -219,7 +220,7 @@ export async function probeTopRanked(
         uri: String(row.agent_uri ?? ""),
         probedAt: row.last_probed_at == null ? 0 : Number(row.last_probed_at),
       }))
-      .filter((row) => pass === 0 || row.probedAt < tickStart)
+      .filter((row) => (onlyBefore != null || pass > 0 ? row.probedAt < tickStart : true))
       .sort((left, right) => left.probedAt - right.probedAt);
     if (pass === 0) selected = todo.length;
     if (todo.length === 0) break;
@@ -235,7 +236,7 @@ export async function probeTopRanked(
       if (!attempted.has(item.agentId)) await markDegraded(db, item.agentId, now);
     }
   }
-  logEvent("probe_top", { selected, probed });
+  logEvent("probe_top", { selected, probed, staleOnly: onlyBefore != null });
   return probed;
 }
 
