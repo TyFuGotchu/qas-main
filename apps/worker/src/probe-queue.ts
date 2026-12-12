@@ -176,25 +176,29 @@ async function runPool(
   deadline: number,
   now: () => number,
   worker: (item: { agentId: number; uri: string }) => Promise<boolean>
-): Promise<number> {
+): Promise<{ ok: number; attempted: Set<number> }> {
   let cursor = 0;
   let ok = 0;
+  const attempted = new Set<number>();
   const lanes = Math.min(concurrency, items.length);
   await Promise.all(
     Array.from({ length: lanes }, async () => {
       while (cursor < items.length && now() < deadline) {
         const item = items[cursor];
         cursor += 1;
+        attempted.add(item.agentId);
         if (await worker(item)) ok += 1;
       }
     })
   );
-  return ok;
+  return { ok, attempted };
 }
 
 /**
  * Re-probe the current public top 100 on every tick.
- * The recent-probe skip does not apply here, so Last checked stays under an hour.
+ * Score updates can pull a new row into the top 100, so a later pass
+ * probes anyone still older than this tick. A row the deadline skips is
+ * marked Degraded instead of keeping the previous result.
  */
 export async function probeTopRanked(
   db: Client,
@@ -203,23 +207,35 @@ export async function probeTopRanked(
   concurrency = 8
 ): Promise<number> {
   if (now() >= deadline) return 0;
-  const listed = await db.execute(leaderboardStatement("agent_id, agent_uri, last_probed_at", "all"));
-  const todo = listed.rows
-    .map((row) => ({
-      agentId: Number(row.agent_id),
-      uri: String(row.agent_uri ?? ""),
-      probedAt: row.last_probed_at == null ? 0 : Number(row.last_probed_at),
-    }))
-    .sort((left, right) => left.probedAt - right.probedAt);
+  const tickStart = Math.floor(now() / 1000);
   const fetcher = liveFetcher();
-  const probed = await runPool(todo, concurrency, deadline, now, async (item) => {
-    if (!item.uri) {
-      await markDegraded(db, item.agentId, now);
-      return false;
+  let probed = 0;
+  let selected = 0;
+  for (let pass = 0; pass < 3 && now() < deadline; pass += 1) {
+    const listed = await db.execute(leaderboardStatement("agent_id, agent_uri, last_probed_at", "all"));
+    const todo = listed.rows
+      .map((row) => ({
+        agentId: Number(row.agent_id),
+        uri: String(row.agent_uri ?? ""),
+        probedAt: row.last_probed_at == null ? 0 : Number(row.last_probed_at),
+      }))
+      .filter((row) => pass === 0 || row.probedAt < tickStart)
+      .sort((left, right) => left.probedAt - right.probedAt);
+    if (pass === 0) selected = todo.length;
+    if (todo.length === 0) break;
+    const { ok, attempted } = await runPool(todo, concurrency, deadline, now, async (item) => {
+      if (!item.uri) {
+        await markDegraded(db, item.agentId, now);
+        return false;
+      }
+      return probeOne(db, item.agentId, item.uri, fetcher, now);
+    });
+    probed += ok;
+    for (const item of todo) {
+      if (!attempted.has(item.agentId)) await markDegraded(db, item.agentId, now);
     }
-    return probeOne(db, item.agentId, item.uri, fetcher, now);
-  });
-  logEvent("probe_top", { selected: todo.length, probed });
+  }
+  logEvent("probe_top", { selected, probed });
   return probed;
 }
 
