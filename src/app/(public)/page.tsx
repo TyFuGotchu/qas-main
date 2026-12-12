@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Vld8Launch } from "@/components/home/Vld8Launch";
+import { BuyVld8 } from "@/components/valid8/BuyVld8";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { X_TRIPWIRE_URL, X_TYFU_URL, launchAt } from "@/config/site";
 import { organizationJsonLd, tripwireAppJsonLd, valid8AppJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
@@ -51,6 +52,7 @@ export default async function HomePage() {
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--qs-muted)]">
           Quicksilver is an independent dev studio shipping open infrastructure for AI agents, tokens and traders onchain. Live on Base, expanding to other networks.
         </p>
+        <BuyVld8 launchAt={launchAt()} className="mt-5 flex w-full flex-col items-stretch gap-2" />
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/valid8"

@@ -5,7 +5,7 @@ import { TokenChip } from "@/components/valid8/TokenChip";
 import { WalletPanel } from "@/components/valid8/WalletPanel";
 import { TICKER_DISPLAY } from "@/config/brand";
 import { TIERS } from "@/config/tiers";
-import { companionAddress, launchAt, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
+import { companionAddress, launchAt, launchReached, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
 import { TokenProject } from "@/components/tokens/TokenProject";
 import { getProjects } from "@/config/projects";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
@@ -63,7 +63,7 @@ export default async function TokenPage() {
           <TokenChip address={address} />
         </div>
       )}
-      {phase !== "live" && (
+      {launchReached() ? null : (
         <p>
           <Link href="/valid8/waitlist" className="qs-link">Get notified when Valid8 opens</Link>
         </p>

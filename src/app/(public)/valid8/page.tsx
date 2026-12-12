@@ -4,7 +4,7 @@ import { FollowOnX } from "@/components/brand/FollowOnX";
 import { FirstRun } from "@/components/valid8/FirstRun";
 import { TokenChip } from "@/components/valid8/TokenChip";
 import { BRAND_SUBTITLE, DISCLAIMER, TICKER_DISPLAY } from "@/config/brand";
-import { launchAt, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
+import { launchAt, launchReached, tokenAddress, tokenPhase, X_TYFU_URL } from "@/config/site";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { valid8AppJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -127,7 +127,9 @@ function TokenStatus({ phase, address, launch }: { phase: ReturnType<typeof toke
         <TokenChip address={address} />
         <p className="flex flex-wrap items-center gap-3">
           <FollowOnX href={X_TYFU_URL} />
-          <Link href="/valid8/waitlist" className="qs-link">Get notified when Valid8 opens</Link>
+          {launchReached() ? null : (
+            <Link href="/valid8/waitlist" className="qs-link">Get notified when Valid8 opens</Link>
+          )}
         </p>
       </div>
     );
@@ -137,7 +139,9 @@ function TokenStatus({ phase, address, launch }: { phase: ReturnType<typeof toke
       <p>Token not launched yet. Reads and badges stay free.</p>
       <p className="flex flex-wrap items-center gap-3">
         <FollowOnX href={X_TYFU_URL} />
-        <Link href="/valid8/waitlist" className="qs-link">Get notified when Valid8 opens</Link>
+        {launchReached() ? null : (
+          <Link href="/valid8/waitlist" className="qs-link">Get notified when Valid8 opens</Link>
+        )}
       </p>
     </div>
   );

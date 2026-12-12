@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { foundingWindow, launchAt } from "@/config/site";
+import { foundingWindow, launchAt, launchReached } from "@/config/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatLaunchEt, formatLaunchUtc, ago } from "@/lib/valid8/format";
 import { database } from "@/lib/valid8/queries";
@@ -35,7 +35,7 @@ export default async function FoundingPage() {
             ? ` Founding Validator window is open until ${formatLaunchEt(new Date(window.endsAt).toISOString())}.`
             : " Founding Validator window is closed."}
       </p>
-      {before && (
+      {before && !launchReached() && (
         <p className="mt-2 text-[13px]">
           <Link href="/valid8/waitlist" className="text-[#4c8dff]">Get notified when Valid8 opens</Link>
         </p>

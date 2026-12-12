@@ -56,6 +56,12 @@ export function tokenLaunched(now = Date.now()): boolean {
   return tokenPhase(now) === "live";
 }
 
+/** True once LAUNCH_AT has been reached. Public buy and waitlist UI follow this clock. */
+export function launchReached(now = Date.now()): boolean {
+  const start = Date.parse(launchAt());
+  return Number.isFinite(start) && now >= start;
+}
+
 export const FOUNDING_WINDOW_MS = 48 * 60 * 60 * 1000;
 
 export function foundingWindow(now = Date.now()): { open: boolean; endsAt: number | null; startsAt: number | null } {
