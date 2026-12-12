@@ -6,6 +6,7 @@ import { liveFetcher, persistProbe } from "../../../../../apps/worker/src/probe-
 import { companionAddress, tokenAddress, tokenLaunched, tokenPhase } from "@/config/site";
 import { nextTier, tierForBalance, tokensToWei } from "@/config/tiers";
 import { cachedTokenBalance, isAddress, readBurnReceipt, writerEthBalance } from "@/lib/valid8/gating";
+import { publicOrigin } from "@/lib/http/public-origin";
 import { database, leaderboard, listAgents, resolveAgent, scoreHistory, stats, type AgentRow } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
@@ -215,7 +216,7 @@ export async function GET(request: Request, { params }: { params: { path: string
   if (agentMatch) {
     const gate = await resolveAgent(Number(agentMatch[1]));
     if (gate.kind === "redirect") {
-      return NextResponse.redirect(new URL(`/api/v1/agents/${gate.id}`, request.url), 301);
+      return NextResponse.redirect(new URL(`/api/v1/agents/${gate.id}`, publicOrigin(request)), 301);
     }
     if (gate.kind !== "ok") return fail("not_found", "Agent is not indexed", 404);
     return json(publicPayload({ ...scorePayload(gate.agent), disclaimer: DISCLAIMER }));
@@ -224,7 +225,7 @@ export async function GET(request: Request, { params }: { params: { path: string
   if (historyMatch) {
     const gate = await resolveAgent(Number(historyMatch[1]));
     if (gate.kind === "redirect") {
-      return NextResponse.redirect(new URL(`/api/v1/agents/${gate.id}/history`, request.url), 301);
+      return NextResponse.redirect(new URL(`/api/v1/agents/${gate.id}/history`, publicOrigin(request)), 301);
     }
     if (gate.kind !== "ok") return fail("not_found", "Agent is not indexed", 404);
     const days = Math.min(90, Math.max(1, Number(url.searchParams.get("days") || 30)));

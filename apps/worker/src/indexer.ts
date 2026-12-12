@@ -11,7 +11,15 @@ import { metaGet, metaSet } from "../../../packages/core/src/db";
 import { logEvent } from "../../../packages/core/src/log";
 import { hostOf, isJunkHost } from "../../../packages/core/src/probe";
 
+function cleanText(value: string | null | undefined): string | null {
+  if (value == null) return null;
+  const cleaned = value.replace(/\u0000/g, "").trim();
+  return cleaned.length ? cleaned : null;
+}
+
 async function upsertUri(db: Client, id: number, uri: string | null, owner: string | null, now: number): Promise<void> {
+  uri = cleanText(uri);
+  owner = cleanText(owner);
   const host = hostOf(uri);
   const junk = !uri || isJunkHost(host);
   await db.execute({
@@ -62,7 +70,7 @@ export async function backfillOwners(
       .filter((row): row is { id: number; owner: string } => Boolean(row.owner))
       .map((row) => ({
         sql: "UPDATE agents SET owner = ? WHERE agent_id = ? AND (owner IS NULL OR btrim(owner) = '')",
-        args: [row.owner, row.id],
+        args: [cleanText(row.owner), row.id],
       }));
     if (statements.length === 0) continue;
     await db.batch(statements, "write");

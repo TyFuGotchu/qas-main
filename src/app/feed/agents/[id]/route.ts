@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { publicOrigin } from "@/lib/http/public-origin";
 import { resolveAgent } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
@@ -6,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request, { params }: { params: { id: string } }) {
   const gate = await resolveAgent(Number(params.id));
   if (gate.kind === "redirect") {
-    return NextResponse.redirect(new URL(`/feed/agents/${gate.id}`, request.url), 301);
+    return NextResponse.redirect(new URL(`/feed/agents/${gate.id}`, publicOrigin(request)), 301);
   }
   if (gate.kind !== "ok") return new Response("Not found", { status: 404 });
   const agent = gate.agent;

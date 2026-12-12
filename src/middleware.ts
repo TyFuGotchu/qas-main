@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 import { type AccountTier, type SubscriptionTier } from "@/types";
 import { getAuthSecret, validateCoreProductionEnv } from "@/lib/env";
+import { publicOrigin } from "@/lib/http/public-origin";
 import { PUBLIC_CONTENT_PREFIXES } from "@/lib/seo/public-paths";
 
 const PUBLIC_ROUTES = ["/", ...PUBLIC_CONTENT_PREFIXES];
@@ -225,13 +226,14 @@ export async function middleware(request: NextRequest) {
   const agentPage = pathname.match(/^\/valid8\/agents\/(\d+)$/);
   if (agentPage) {
     try {
-      const lookup = new URL("/api/v1/agent-target", request.url);
+      const port = process.env.PORT || "3000";
+      const lookup = new URL(`http://127.0.0.1:${port}/api/v1/agent-target`);
       lookup.searchParams.set("id", agentPage[1]);
-      const response = await fetch(lookup, { cache: "no-store", signal: AbortSignal.timeout(2000) });
+      const response = await fetch(lookup, { cache: "no-store", signal: AbortSignal.timeout(4000) });
       if (response.ok) {
         const body = (await response.json()) as { to?: number | null };
         if (body.to != null && String(body.to) !== agentPage[1]) {
-          return NextResponse.redirect(new URL(`/valid8/agents/${body.to}`, request.url), 301);
+          return NextResponse.redirect(new URL(`/valid8/agents/${body.to}`, publicOrigin(request)), 301);
         }
       }
     } catch {

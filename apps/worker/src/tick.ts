@@ -50,7 +50,12 @@ export async function runTick(options?: {
       logEvent("owners_backfill_failed", { message: error instanceof Error ? error.message : "error" });
     }
     logEvent("owners_backfill", { updated: owners });
-    indexed = await indexSlice(db, deadline, clock);
+    try {
+      indexed = await indexSlice(db, deadline, clock);
+    } catch (error) {
+      logEvent("index_failed", { message: error instanceof Error ? error.message : "error" });
+    }
+    probed += await probeTopRanked(db, deadline, clock);
     probed += await probeQueued(db, deadline, clock);
   } finally {
     await releaseLease(db, owner);

@@ -80,6 +80,7 @@ const nextConfig = {
       moved("/guides/pillar/ultimate-7-day-prop-firm-playbook", prop),
       moved("/guides/pillar/mathematical-prop-firm-model", prop),
       moved("/guides/prop-firm-one-week", prop),
+      moved("/valid8/agents/1230264", "/valid8/agents/1230263"),
     ];
   },
   async rewrites() {
