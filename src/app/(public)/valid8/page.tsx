@@ -31,6 +31,7 @@ function toBoard(agent: AgentRow): BoardAgent {
     uptime_7d: agent.uptime_7d,
     last_probed_at: agent.last_probed_at,
     protocols: agent.protocols,
+    latency_ms: agent.latency_ms,
   };
 }
 

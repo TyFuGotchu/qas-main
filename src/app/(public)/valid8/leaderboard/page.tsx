@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Valid8 Leaderboard | ERC-8004 Scores",
-  description: "Highest Valid8 health scores for ERC-8004 agents on Base, ranked by score, uptime, and latency.",
+  description: "Highest Valid8 health scores for ERC-8004 agents on Base, ranked by score, then checks, uptime, and latency.",
   path: "/valid8/leaderboard",
 });
 
@@ -33,6 +33,7 @@ export default async function LeaderboardPage({
     return (
       <div className="space-y-3">
         <h1 className="text-[28px] font-bold text-white">Valid8 leaderboard</h1>
+        <p className="mt-1 text-[12px] text-[#7d8590]">tiebreak: checks, uptime, speed</p>
         <FirstRun />
       </div>
     );
@@ -40,7 +41,8 @@ export default async function LeaderboardPage({
   return (
     <div>
       <h1 className="text-[28px] font-bold text-white">Valid8 leaderboard</h1>
-      <p className="mt-1 text-[13px] text-[#7d8590]">Bulk registrations and junk are excluded. Rank change needs a prior score, so new rows show no arrow.</p>
+      <p className="mt-1 text-[12px] text-[#7d8590]">tiebreak: checks, uptime, speed</p>
+      <p className="mt-1 text-[13px] text-[#7d8590]">Duplicate cards are hidden. At most three agents from one host or card template are ranked. Junk is excluded. Rank change needs a prior score, so new rows show no arrow.</p>
       <div className="mt-3 flex gap-2 text-[13px]">
         {TABS.map((item) => (
           <Link key={item.id} href={`/valid8/leaderboard?tab=${item.id}`} className={item.id === kind ? "text-[#4c8dff]" : "text-[#7d8590]"} aria-current={item.id === kind ? "page" : undefined}>

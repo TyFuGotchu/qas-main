@@ -3,6 +3,7 @@ import { USER_AGENT } from "../../../packages/core/src/constants";
 import { metaGet } from "../../../packages/core/src/db";
 import { logEvent } from "../../../packages/core/src/log";
 import { probeAgent, type ProbeFetcher } from "../../../packages/core/src/probe";
+import { leaderboardStatement, publicPayload } from "../../../packages/core/src/ranking";
 import { safeFetch } from "../../../packages/core/src/ssrf";
 
 export function liveFetcher(): ProbeFetcher {
@@ -67,7 +68,7 @@ export async function persistProbe(
           live,
           probed.score.breakdown.latency,
           probed.protocols[0] ?? "none",
-          JSON.stringify(probed.evidence.measurements),
+          JSON.stringify(publicPayload(probed.evidence.measurements)),
         ],
       },
       {
@@ -100,7 +101,7 @@ export async function persistProbe(
           probed.name,
           probed.description,
           probed.regStatus,
-          JSON.stringify(probed.evidence.measurements),
+          JSON.stringify(publicPayload(probed.evidence.measurements)),
           probed.x402 ? 1 : 0,
           probed.protocols.join(","),
           probed.score.score,
@@ -116,6 +117,89 @@ export async function persistProbe(
     ],
     "write"
   );
+}
+
+async function probeOne(
+  db: Client,
+  agentId: number,
+  uri: string,
+  fetcher: ProbeFetcher,
+  now: () => number
+): Promise<boolean> {
+  const stamp = Math.floor(now() / 1000);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const result = await Promise.race([
+      probeAgent({
+        agentId,
+        agentURI: uri,
+        probedAt: stamp,
+        historyLiveness: await historyFor(db, agentId),
+        fetcher,
+      }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), 25_000);
+      }),
+    ]);
+    await persistProbe(db, agentId, result);
+    return true;
+  } catch (error) {
+    logEvent("probe_failed", {
+      agentId,
+      message: error instanceof Error ? error.message : "error",
+    });
+    return false;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function runPool(
+  items: Array<{ agentId: number; uri: string }>,
+  concurrency: number,
+  deadline: number,
+  now: () => number,
+  worker: (item: { agentId: number; uri: string }) => Promise<boolean>
+): Promise<number> {
+  let cursor = 0;
+  let ok = 0;
+  const lanes = Math.min(concurrency, items.length);
+  await Promise.all(
+    Array.from({ length: lanes }, async () => {
+      while (cursor < items.length && now() < deadline) {
+        const item = items[cursor];
+        cursor += 1;
+        if (await worker(item)) ok += 1;
+      }
+    })
+  );
+  return ok;
+}
+
+/**
+ * Re-probe the current public top 100 on every tick.
+ * The recent-probe skip does not apply here, so Last checked stays under an hour.
+ */
+export async function probeTopRanked(
+  db: Client,
+  deadline: number,
+  now: () => number = Date.now,
+  concurrency = 4
+): Promise<number> {
+  if (now() >= deadline) return 0;
+  const listed = await db.execute(leaderboardStatement("agent_id, agent_uri, last_probed_at", "all"));
+  const todo = listed.rows
+    .map((row) => ({
+      agentId: Number(row.agent_id),
+      uri: String(row.agent_uri ?? ""),
+      probedAt: row.last_probed_at == null ? 0 : Number(row.last_probed_at),
+    }))
+    .filter((item) => item.uri)
+    .sort((left, right) => left.probedAt - right.probedAt);
+  const fetcher = liveFetcher();
+  const probed = await runPool(todo, concurrency, deadline, now, (item) => probeOne(db, item.agentId, item.uri, fetcher, now));
+  logEvent("probe_top", { selected: todo.length, probed });
+  return probed;
 }
 
 /**
@@ -140,7 +224,17 @@ export async function probeQueued(
   const agents = await db.execute({
     sql: `SELECT agent_id, agent_uri FROM agents
       WHERE last_probed_at IS NULL AND opt_out = 0 AND reg_status != 'junk'
-        AND (bulk_group IS NULL)
+        AND (
+          bulk_group IS NULL
+          OR agent_id IN (
+            SELECT agent_id FROM (
+              SELECT agent_id, ROW_NUMBER() OVER (PARTITION BY lower(btrim(uri_host)) ORDER BY agent_id ASC) AS rn
+              FROM agents
+              WHERE uri_host IS NOT NULL AND btrim(uri_host) <> ''
+            ) oldest
+            WHERE rn <= 3
+          )
+        )
       ORDER BY agent_id DESC
       LIMIT ?`,
     args: [limit],

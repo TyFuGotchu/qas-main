@@ -37,7 +37,7 @@ export default function MethodologyPage() {
       </p>
       <h2 className="text-[16px] font-medium">On-chain</h2>
       <p>Scores are written to the Quicksilver validation registry when that contract is live and the writer wallet is funded. Until then on-chain publishing is coming soon. The response URI is the evidence JSON for the response hash.</p>
-      <p>In the default tick schedule, non-bulk agents are rechecked about every 6 hours and the top of the leaderboard about every 2 hours. The timestamp on each row is the real last check.</p>
+      <p>In the default tick schedule, the current top 100 are rechecked on every run, so their last check stays under an hour. The timestamp on each row is the real last check.</p>
     </article>
   );
 }

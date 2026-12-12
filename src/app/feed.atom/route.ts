@@ -1,3 +1,4 @@
+import { SCORED_PREDICATE, visibilityCte } from "@valid8/core";
 import { database } from "@/lib/valid8/queries";
 
 export const dynamic = "force-dynamic";
@@ -5,9 +6,10 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const db = await database();
   const rows = await db.execute(
-    `SELECT agent_id, name, score, status_label, last_probed_at FROM agents
-     WHERE bulk_group IS NULL AND reg_status != 'junk' AND last_probed_at IS NOT NULL
-     ORDER BY last_probed_at DESC LIMIT 40`
+    `${visibilityCte()}
+     SELECT agent_id, name, score, status_label, last_probed_at FROM canon
+     WHERE ${SCORED_PREDICATE}
+     ORDER BY last_probed_at DESC NULLS LAST LIMIT 40`
   );
   const entries = rows.rows.map((row) => {
     const id = String(row.agent_id);

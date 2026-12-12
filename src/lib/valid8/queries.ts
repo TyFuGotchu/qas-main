@@ -1,4 +1,4 @@
-import { migrate, openDatabase } from "@valid8/core";
+import { CANONICAL_PREDICATE, SCORED_PREDICATE, leaderboardStatement, migrate, openDatabase, visibilityCte } from "@valid8/core";
 import type { Client } from "@libsql/client";
 
 let ready: Promise<Client> | null = null;
@@ -43,7 +43,6 @@ export interface AgentRow {
   bulk_group: string | null;
   reg_status: string;
   opt_out: number;
-  services_json: string | null;
 }
 
 function mapAgent(row: Record<string, unknown>): AgentRow {
@@ -72,11 +71,10 @@ function mapAgent(row: Record<string, unknown>): AgentRow {
     bulk_group: row.bulk_group ? safeText(row.bulk_group, 120) : null,
     reg_status: safeText(row.reg_status, 32) || "pending",
     opt_out: Number(row.opt_out ?? 0),
-    services_json: row.services_json == null ? null : String(row.services_json).slice(0, 8000),
   };
 }
 
-const COLUMNS = `agent_id, name, description, owner, uri_host, agent_uri, score, status_label, latency_ms, uptime_7d, last_probed_at, founding, protocols, x402, onchain_tx, bulk_group, reg_status, opt_out, services_json`;
+const COLUMNS = `agent_id, name, description, owner, uri_host, agent_uri, score, status_label, latency_ms, uptime_7d, last_probed_at, founding, protocols, x402, onchain_tx, bulk_group, reg_status, opt_out`;
 
 export async function getAgent(id: number): Promise<AgentRow | null> {
   const db = await database();
@@ -99,12 +97,8 @@ export interface AgentQuery {
 
 export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[]; total: number }> {
   const db = await database();
-  const where: string[] = [];
+  const where: string[] = [query.includeBulk ? CANONICAL_PREDICATE : SCORED_PREDICATE];
   const args: Array<string | number> = [];
-  if (!query.includeBulk) {
-    where.push("bulk_group IS NULL");
-    where.push("reg_status != 'junk'");
-  }
   if (query.protocol) {
     where.push("protocols LIKE ?");
     args.push(`%${query.protocol.slice(0, 20)}%`);
@@ -130,9 +124,9 @@ export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[];
       args.push(like, like, like);
     }
   }
-  const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const clause = `WHERE ${where.join(" AND ")}`;
   const sortMap: Record<string, string> = {
-    score: "score DESC NULLS LAST",
+    score: "score DESC NULLS LAST, check_count DESC, uptime_7d DESC NULLS LAST, latency_ms ASC NULLS LAST, agent_id ASC",
     latency: "latency_ms ASC NULLS LAST",
     uptime: "uptime_7d DESC NULLS LAST",
     checked: "last_probed_at DESC NULLS LAST",
@@ -141,10 +135,13 @@ export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[];
   const order = sortMap[query.sort ?? "score"] ?? sortMap.score;
   const page = Math.max(1, query.page ?? 1);
   const offset = (page - 1) * 50;
-  const totalRow = await db.execute({ sql: `SELECT COUNT(*) AS c FROM agents ${clause}`, args });
+  const totalRow = await db.execute({
+    sql: `${visibilityCte()} SELECT COUNT(*) AS c FROM canon ${clause}`,
+    args,
+  });
   const total = Number(totalRow.rows[0]?.c ?? 0);
   const result = await db.execute({
-    sql: `SELECT ${COLUMNS} FROM agents ${clause} ORDER BY ${order} LIMIT 50 OFFSET ?`,
+    sql: `${visibilityCte()} SELECT ${COLUMNS} FROM canon ${clause} ORDER BY ${order} LIMIT 50 OFFSET ?`,
     args: [...args, offset],
   });
   return { rows: result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>)), total };
@@ -152,24 +149,12 @@ export async function listAgents(query: AgentQuery): Promise<{ rows: AgentRow[];
 
 export async function leaderboard(kind: string): Promise<AgentRow[]> {
   const db = await database();
-  const base = "bulk_group IS NULL AND reg_status != 'junk' AND score IS NOT NULL";
-  if (kind === "newest") {
-    const result = await db.execute(
-      `SELECT ${COLUMNS} FROM agents WHERE ${base} ORDER BY last_probed_at DESC LIMIT 100`
-    );
-    return result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>));
-  }
-  if (kind === "week") {
-    const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600;
-    const result = await db.execute({
-      sql: `SELECT ${COLUMNS} FROM agents WHERE ${base} AND last_probed_at >= ? ORDER BY score DESC NULLS LAST, uptime_7d DESC NULLS LAST, latency_ms ASC NULLS LAST LIMIT 100`,
-      args: [since],
-    });
-    return result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>));
-  }
-  const result = await db.execute(
-    `SELECT ${COLUMNS} FROM agents WHERE ${base} ORDER BY score DESC NULLS LAST, uptime_7d DESC NULLS LAST, latency_ms ASC NULLS LAST LIMIT 100`
-  );
+  const tab = kind === "week" || kind === "newest" ? kind : "all";
+  const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600;
+  const result = await db.execute({
+    sql: leaderboardStatement(COLUMNS, tab),
+    args: tab === "week" ? [since] : [],
+  });
   return result.rows.map((row) => mapAgent(row as unknown as Record<string, unknown>));
 }
 
@@ -191,11 +176,11 @@ export async function stats(): Promise<{
 }> {
   const db = await database();
   const counts = await db.execute(
-    `SELECT
-      COUNT(*) AS indexed,
-      SUM(CASE WHEN last_probed_at IS NOT NULL THEN 1 ELSE 0 END) AS scored,
-      SUM(CASE WHEN status_label = 'Healthy' AND bulk_group IS NULL AND reg_status != 'junk' THEN 1 ELSE 0 END) AS healthy
-     FROM agents`
+    `${visibilityCte()}
+     SELECT
+       (SELECT COUNT(*) FROM agents) AS indexed,
+       (SELECT COUNT(*) FROM canon WHERE ${SCORED_PREDICATE}) AS scored,
+       (SELECT COUNT(*) FROM canon WHERE ${SCORED_PREDICATE} AND status_label = 'Healthy') AS healthy`
   );
   const burned = await db.execute("SELECT amount FROM burn_totals ORDER BY updated_at DESC LIMIT 1");
   const row = counts.rows[0] ?? {};
@@ -212,11 +197,11 @@ export async function topAgents(limit = 10): Promise<AgentRow[]> {
   return rows.slice(0, limit);
 }
 
-/** Scored public agents for the sitemap. Same visibility filter as the leaderboard. */
+/** Canonical scored agents. Exact card duplicates are omitted. */
 export async function sitemapAgents(): Promise<Array<{ agent_id: number; last_probed_at: number | null }>> {
   const db = await database();
   const result = await db.execute(
-    `SELECT agent_id, last_probed_at FROM agents WHERE score IS NOT NULL AND bulk_group IS NULL AND reg_status != 'junk' ORDER BY agent_id ASC`
+    `${visibilityCte()} SELECT agent_id, last_probed_at FROM canon WHERE ${SCORED_PREDICATE} ORDER BY agent_id ASC`
   );
   return result.rows.map((row) => ({
     agent_id: Number(row.agent_id),

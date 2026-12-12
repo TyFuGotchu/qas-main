@@ -83,7 +83,7 @@ export default async function AgentProfile({ params }: { params: Params }) {
       <section className="rounded border border-[#1b222c] bg-[#0d1117] p-3 text-[13px]">
         <h2 className="font-medium">Registration</h2>
         <p className="mt-1 break-all text-[#7d8590]">{agent.agent_uri || "—"}</p>
-        <p className="mt-1">Owner {agent.owner || "—"}</p>
+        <p className="mt-1 break-all">Owner {ownerNode(agent.owner)}</p>
         <p className="mt-1">Protocols {agent.protocols || "—"} {agent.x402 ? "· x402 support declared" : ""}</p>
         <p className="mt-1">Status file {agent.reg_status}</p>
       </section>
@@ -106,6 +106,15 @@ export default async function AgentProfile({ params }: { params: Params }) {
       />
       <p className="text-[12px] text-[#7d8590]">{DISCLAIMER}</p>
     </article>
+  );
+}
+
+function ownerNode(owner: string) {
+  if (!/^0x[0-9a-fA-F]{40}$/.test(owner) || /^0x0{40}$/i.test(owner)) return "—";
+  return (
+    <a className="font-mono text-[#4c8dff]" href={`https://basescan.org/address/${owner}`}>
+      {owner}
+    </a>
   );
 }
 

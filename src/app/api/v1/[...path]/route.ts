@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { verifyMessage } from "viem";
-import { burnPriceWei, DISCLAIMER, probeAgent, RUBRIC_ID, verifyBurnTransfer } from "@valid8/core";
+import { burnPriceWei, DISCLAIMER, probeAgent, publicPayload, RUBRIC_ID, verifyBurnTransfer } from "@valid8/core";
 import { liveFetcher, persistProbe } from "../../../../../apps/worker/src/probe-queue";
 import { companionAddress, tokenAddress, tokenLaunched, tokenPhase } from "@/config/site";
 import { nextTier, tierForBalance, tokensToWei } from "@/config/tiers";
@@ -188,7 +188,9 @@ export async function GET(request: Request, { params }: { params: { path: string
     return json({ count: n >= 50 ? n : null });
   }
   if (path === "stats") return json(await stats());
-  if (path === "leaderboard") return json({ agents: await leaderboard(url.searchParams.get("tab") || "all"), rubric: RUBRIC_ID, disclaimer: DISCLAIMER });
+  if (path === "leaderboard") {
+    return json(publicPayload({ agents: await leaderboard(url.searchParams.get("tab") || "all"), rubric: RUBRIC_ID, disclaimer: DISCLAIMER }));
+  }
   if (path === "agents") {
     const min = Number(url.searchParams.get("minScore"));
     const result = await listAgents({
@@ -202,7 +204,7 @@ export async function GET(request: Request, { params }: { params: { path: string
       sort: url.searchParams.get("sort") || "score",
       page: Number(url.searchParams.get("page") || 1),
     });
-    return json({ ...result, rows: result.rows.map(scorePayload), rubric: RUBRIC_ID, disclaimer: DISCLAIMER });
+    return json(publicPayload({ ...result, rows: result.rows.map(scorePayload), rubric: RUBRIC_ID, disclaimer: DISCLAIMER }));
   }
   if (path === "me") {
     const wallet = await walletFromAuth(request);
@@ -213,7 +215,7 @@ export async function GET(request: Request, { params }: { params: { path: string
   if (agentMatch) {
     const agent = await getAgent(Number(agentMatch[1]));
     if (!agent) return fail("not_found", "Agent is not indexed", 404);
-    return json({ ...scorePayload(agent), disclaimer: DISCLAIMER });
+    return json(publicPayload({ ...scorePayload(agent), disclaimer: DISCLAIMER }));
   }
   const historyMatch = path.match(/^agents\/(\d+)\/history$/);
   if (historyMatch) {

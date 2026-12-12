@@ -1,8 +1,8 @@
 import type { Client } from "@libsql/client";
 import { acquireLease, migrate, openDatabase, releaseLease } from "../../../packages/core/src/db";
 import { logEvent } from "../../../packages/core/src/log";
-import { indexSlice } from "./indexer";
-import { probeQueued } from "./probe-queue";
+import { backfillOwners, indexSlice } from "./indexer";
+import { probeQueued, probeTopRanked } from "./probe-queue";
 
 export interface TickResult {
   skipped: boolean;
@@ -42,8 +42,16 @@ export async function runTick(options?: {
     if (!process.env.COMPANION_ADDRESS) {
       logEvent("chain_writer_skipped", { reason: "COMPANION_ADDRESS unset" });
     }
+    let owners = 0;
+    try {
+      owners = await backfillOwners(db, Math.min(deadline, clock() + 20_000), clock);
+    } catch (error) {
+      logEvent("owners_backfill_failed", { message: error instanceof Error ? error.message : "error" });
+    }
+    logEvent("owners_backfill", { updated: owners });
+    probed = await probeTopRanked(db, deadline, clock);
     indexed = await indexSlice(db, deadline, clock);
-    probed = await probeQueued(db, deadline, clock);
+    probed += await probeQueued(db, deadline, clock);
   } finally {
     await releaseLease(db, owner);
   }

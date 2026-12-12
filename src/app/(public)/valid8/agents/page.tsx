@@ -58,7 +58,7 @@ export default async function AgentsPage({
     <div>
       <JsonLdScript data={agentsDatasetJsonLd()} />
       <h1 className="text-[28px] font-bold text-white">ERC-8004 agents on Base</h1>
-      <p className="mt-1 text-[13px] text-[#7d8590]">{total.toLocaleString("en-US")} matching. Bulk and junk are hidden unless included.</p>
+      <p className="mt-1 text-[13px] text-[#7d8590]">{total.toLocaleString("en-US")} matching. Duplicate registrations are hidden. Junk and unscored rows are hidden unless included.</p>
       <form className="mt-3 flex flex-wrap gap-2 text-[13px]" action="/valid8/agents">
         <input name="q" aria-label="Search agents" defaultValue={query.q} placeholder="Name, id, owner, host" className="rounded border border-[#1b222c] bg-[#0d1117] px-2 py-1" />
         <select name="protocol" aria-label="Protocol" defaultValue={query.protocol ?? ""} className="rounded border border-[#1b222c] bg-[#0d1117] px-2 py-1">
@@ -78,7 +78,7 @@ export default async function AgentsPage({
         <input name="minScore" aria-label="Minimum score" defaultValue={query.minScore ?? ""} inputMode="numeric" placeholder="Min score" className="w-24 rounded border border-[#1b222c] bg-[#0d1117] px-2 py-1 font-mono tabular-nums" />
         <label className="flex items-center gap-1"><input type="checkbox" name="founding" value="1" defaultChecked={query.founding} /> Founding</label>
         <label className="flex items-center gap-1"><input type="checkbox" name="x402" value="1" defaultChecked={query.x402} /> x402</label>
-        <label className="flex items-center gap-1"><input type="checkbox" name="include" value="1" defaultChecked={query.includeBulk} /> Include bulk and junk</label>
+        <label className="flex items-center gap-1"><input type="checkbox" name="include" value="1" defaultChecked={query.includeBulk} /> Include junk and unscored</label>
         <input type="hidden" name="sort" value={query.sort} />
         <button className="rounded bg-[#4c8dff] px-2 py-1 text-[#07090c]" type="submit">Filter</button>
       </form>

@@ -3,6 +3,7 @@ import {
   discoverMaxAgentId,
   filterLiveRpcs,
   makePublicClient,
+  readOwners,
   readTokenUris,
   rpcUrlsFromEnv,
 } from "../../../packages/core/src/chain";
@@ -10,26 +11,78 @@ import { metaGet, metaSet } from "../../../packages/core/src/db";
 import { logEvent } from "../../../packages/core/src/log";
 import { hostOf, isJunkHost } from "../../../packages/core/src/probe";
 
-async function upsertUri(db: Client, id: number, uri: string | null, now: number): Promise<void> {
+async function upsertUri(db: Client, id: number, uri: string | null, owner: string | null, now: number): Promise<void> {
   const host = hostOf(uri);
   const junk = !uri || isJunkHost(host);
   await db.execute({
     sql: `INSERT INTO agents (
-        agent_id, agent_uri, uri_host, reg_status, first_seen, last_indexed
-      ) VALUES (?, ?, ?, ?, ?, ?)
+        agent_id, agent_uri, uri_host, owner, reg_status, first_seen, last_indexed
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(agent_id) DO UPDATE SET
         agent_uri = excluded.agent_uri,
         uri_host = excluded.uri_host,
         last_indexed = excluded.last_indexed,
+        owner = CASE
+          WHEN excluded.owner IS NOT NULL AND btrim(excluded.owner) <> '' THEN excluded.owner
+          ELSE agents.owner
+        END,
         reg_status = CASE
           WHEN agents.reg_status IN ('ok', 'junk') AND agents.last_probed_at IS NOT NULL THEN agents.reg_status
           ELSE excluded.reg_status
         END`,
-    args: [id, uri, host, junk ? "junk" : "pending", now, now],
+    args: [id, uri, host, owner, junk ? "junk" : "pending", now, now],
   });
 }
 
+export async function backfillOwners(
+  db: Client,
+  deadline: number,
+  now: () => number = Date.now,
+  limit = 800
+): Promise<number> {
+  if (now() >= deadline) return 0;
+  const urls = await filterLiveRpcs(rpcUrlsFromEnv());
+  if (urls.length === 0 || now() >= deadline) return 0;
+  const client = makePublicClient(urls);
+  const missing = await db.execute({
+    sql: `SELECT agent_id FROM agents
+      WHERE owner IS NULL OR btrim(owner) = ''
+      ORDER BY CASE WHEN score IS NOT NULL THEN 0 ELSE 1 END, agent_id ASC
+      LIMIT ?`,
+    args: [limit],
+  });
+  const ids = missing.rows.map((row) => Number(row.agent_id)).filter((id) => Number.isInteger(id));
+  let updated = 0;
+  for (let offset = 0; offset < ids.length; offset += 100) {
+    if (now() >= deadline) break;
+    const slice = ids.slice(offset, offset + 100);
+    const owners = await readOwners(client, slice);
+    const statements = owners
+      .filter((row): row is { id: number; owner: string } => Boolean(row.owner))
+      .map((row) => ({
+        sql: "UPDATE agents SET owner = ? WHERE agent_id = ? AND (owner IS NULL OR btrim(owner) = '')",
+        args: [row.owner, row.id],
+      }));
+    if (statements.length === 0) continue;
+    await db.batch(statements, "write");
+    updated += statements.length;
+  }
+  return updated;
+}
+
 export async function markBulkHosts(db: Client, threshold = 500): Promise<number> {
+  await db.execute(
+    `UPDATE agents SET bulk_group = NULL
+     WHERE bulk_group IS NOT NULL
+       AND agent_id IN (
+         SELECT agent_id FROM (
+           SELECT agent_id, ROW_NUMBER() OVER (PARTITION BY lower(btrim(uri_host)) ORDER BY agent_id ASC) AS rn
+           FROM agents
+           WHERE uri_host IS NOT NULL AND btrim(uri_host) <> ''
+         ) oldest
+         WHERE rn <= 3
+       )`
+  );
   const result = await db.execute({
     sql: `UPDATE agents SET bulk_group = uri_host
       WHERE uri_host IN (
@@ -37,6 +90,14 @@ export async function markBulkHosts(db: Client, threshold = 500): Promise<number
         WHERE uri_host IS NOT NULL AND uri_host != ''
         GROUP BY uri_host
         HAVING COUNT(*) > ?
+      )
+      AND agent_id NOT IN (
+        SELECT agent_id FROM (
+          SELECT agent_id, ROW_NUMBER() OVER (PARTITION BY lower(btrim(uri_host)) ORDER BY agent_id ASC) AS rn
+          FROM agents
+          WHERE uri_host IS NOT NULL AND btrim(uri_host) <> ''
+        ) oldest
+        WHERE rn <= 3
       )`,
     args: [threshold],
   });
@@ -112,7 +173,9 @@ export async function indexSlice(
     }
 
     const rows = await readTokenUris(client, ids);
-    for (const row of rows) await upsertUri(db, row.id, row.uri, stamp);
+    const owners = await readOwners(client, ids);
+    const ownerById = new Map(owners.map((row) => [row.id, row.owner]));
+    for (const row of rows) await upsertUri(db, row.id, row.uri, ownerById.get(row.id) ?? null, stamp);
     indexed += rows.length;
     if (indexed >= maxIds) break;
     const last = ids[ids.length - 1];

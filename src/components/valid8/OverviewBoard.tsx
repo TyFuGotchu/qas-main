@@ -12,6 +12,7 @@ export interface BoardAgent {
   uptime_7d: number | null;
   last_probed_at: number | null;
   protocols: string;
+  latency_ms?: number | null;
 }
 
 const WINDOWS = [
@@ -25,9 +26,7 @@ type WindowId = (typeof WINDOWS)[number]["id"];
 type SortKey = "rank" | "score" | "uptime" | "checks" | "checked";
 
 function checksOf(agent: BoardAgent): number {
-  const protocols = agent.protocols.split(/[,\s]+/).filter(Boolean).length;
-  if (protocols > 0) return protocols;
-  return [agent.score, agent.status_label, agent.uptime_7d, agent.last_probed_at].filter((value) => value != null && value !== "").length;
+  return agent.protocols.split(/[,\s]+/).filter(Boolean).length;
 }
 
 function healthy(agent: BoardAgent): boolean {
@@ -123,6 +122,17 @@ function AgentTable({ rows }: { rows: BoardAgent[] }) {
     ranked.sort((a, b) => {
       const dir = sortDir === "asc" ? 1 : -1;
       if (sortKey === "rank") return (a.index - b.index) * dir;
+      if (sortKey === "score") {
+        const scoreDiff = ((a.agent.score ?? -1) - (b.agent.score ?? -1)) * dir;
+        if (scoreDiff !== 0) return scoreDiff;
+        const checksDiff = checksOf(b.agent) - checksOf(a.agent);
+        if (checksDiff !== 0) return checksDiff;
+        const uptimeDiff = (b.agent.uptime_7d ?? -1) - (a.agent.uptime_7d ?? -1);
+        if (uptimeDiff !== 0) return uptimeDiff;
+        const latencyDiff = (a.agent.latency_ms ?? Number.POSITIVE_INFINITY) - (b.agent.latency_ms ?? Number.POSITIVE_INFINITY);
+        if (latencyDiff !== 0) return latencyDiff;
+        return a.index - b.index;
+      }
       const value = (agent: BoardAgent) => {
         if (sortKey === "uptime") return agent.uptime_7d ?? -1;
         if (sortKey === "checks") return checksOf(agent);

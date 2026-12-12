@@ -206,6 +206,65 @@ export async function readTokenUris(
   return out;
 }
 
+export async function readOwners(
+  client: ChainClient,
+  ids: number[],
+  registry: `0x${string}` = IDENTITY_REGISTRY
+): Promise<Array<{ id: number; owner: string | null }>> {
+  if (ids.length === 0) return [];
+  let size = Math.min(ids.length, 100);
+  let offset = 0;
+  const out: Array<{ id: number; owner: string | null }> = [];
+  while (offset < ids.length) {
+    const slice = ids.slice(offset, offset + size);
+    try {
+      const calls = slice.map((id) => ({
+        target: registry,
+        allowFailure: true,
+        callData: encodeFunctionData({
+          abi: identityAbi,
+          functionName: "ownerOf",
+          args: [BigInt(id)],
+        }),
+      }));
+      const results = await client.readContract({
+        address: MULTICALL3,
+        abi: multicallAbi,
+        functionName: "aggregate3",
+        args: [calls],
+      });
+      results.forEach((result, index) => {
+        if (!result.success || result.returnData === "0x") {
+          out.push({ id: slice[index], owner: null });
+          return;
+        }
+        try {
+          const owner = decodeFunctionResult({
+            abi: identityAbi,
+            functionName: "ownerOf",
+            data: result.returnData,
+          });
+          const address = owner.toLowerCase();
+          out.push({ id: slice[index], owner: /^0x[0-9a-f]{40}$/.test(address) ? address : null });
+        } catch {
+          out.push({ id: slice[index], owner: null });
+        }
+      });
+      offset += slice.length;
+      size = Math.min(100, size);
+    } catch {
+      if (size <= 1) {
+        out.push({ id: slice[0], owner: null });
+        offset += 1;
+        size = 1;
+      } else {
+        size = Math.max(1, Math.floor(size / 2));
+      }
+    }
+  }
+  return out;
+}
+
 export async function discoverMaxAgentId(
   client: ChainClient,
   registry: `0x${string}` = IDENTITY_REGISTRY

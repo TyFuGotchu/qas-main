@@ -250,7 +250,6 @@ export async function probeAgent(input: {
 }): Promise<ProbeOutput> {
   const measurements: Record<string, unknown> = {
     userAgent: USER_AGENT,
-    requestHeaders: { accept: "*/*", "user-agent": USER_AGENT },
   };
   const uriHost = hostOf(input.agentURI);
   const junkHost = isJunkHost(uriHost) || !input.agentURI.trim();
